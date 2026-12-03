@@ -1,3 +1,5 @@
+**NOW (user, 3 Dec 21:21): only COLLECT comments — do NOT build any new version (Android or web) until the user says.**
+
 **RULE (user, 3 Dec): every comment the user sends applies to BOTH systems — Android (AAB/APK) and iPhone (Safari web: github.com/daikm-app/daikm → https://daikm-app.github.io/daikm/). Record it here, and do it only when the user says. When building: same index.html goes to both; push web to GitHub, give AAB/APK zip.**
 
 # Daikm — pending notes (recreated 30 Nov 2026 after workspace reset)
