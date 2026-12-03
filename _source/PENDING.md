@@ -1,3 +1,5 @@
+**RULE (user, 3 Dec): every comment the user sends applies to BOTH systems — Android (AAB/APK) and iPhone (Safari web: github.com/daikm-app/daikm → https://daikm-app.github.io/daikm/). Record it here, and do it only when the user says. When building: same index.html goes to both; push web to GitHub, give AAB/APK zip.**
+
 # Daikm — pending notes (recreated 30 Nov 2026 after workspace reset)
 - 30 Nov: ADD hadiths on following the imam: «إِنَّمَا جُعِلَ الْإِمَامُ لِيُؤْتَمَّ بِهِ…» (البخاري ٧٢٢ · مسلم ٤١٤); «أَمَا يَخْشَى الَّذِي يَرْفَعُ رَأْسَهُ قَبْلَ الْإِمَامِ…» (البخاري ٦٩١ · مسلم ٤٢٧). Place: prayer/congregation (library + prayText note).
 - 30 Nov: BUG kids letters — when repeating a letter / moving to next letter it often stops.
