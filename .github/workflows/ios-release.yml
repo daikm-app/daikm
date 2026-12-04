@@ -3,7 +3,7 @@ name: iPhone app — send to App Store (TestFlight)
 #   APPLE_TEAM_ID       Team ID from developer.apple.com → Membership
 #   ASC_KEY_ID          App Store Connect API key ID (Users and Access → Integrations → Keys, role Admin)
 #   ASC_ISSUER_ID       Issuer ID shown on the same page
-#   ASC_KEY_P8_BASE64   the downloaded AuthKey_XXXX.p8 file, base64-encoded
+#   ASC_KEY_P8          the whole text of the downloaded AuthKey_XXXX.p8 file (open it, copy everything)
 on:
   workflow_dispatch:
 permissions:
@@ -20,10 +20,10 @@ jobs:
         run: brew install xcodegen && cd ios && xcodegen generate
       - name: API key
         env:
-          P8: ${{ secrets.ASC_KEY_P8_BASE64 }}
+          P8: ${{ secrets.ASC_KEY_P8 }}
         run: |
           mkdir -p ~/private_keys
-          echo "$P8" | base64 --decode > ~/private_keys/AuthKey_${{ secrets.ASC_KEY_ID }}.p8
+          printf "%s\n" "$P8" > ~/private_keys/AuthKey_${{ secrets.ASC_KEY_ID }}.p8
       - name: Archive
         run: |
           set -o pipefail
