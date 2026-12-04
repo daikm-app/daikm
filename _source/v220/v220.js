@@ -158,13 +158,16 @@ try{LIB.forEach(sec=>sec.items.forEach(it=>{if(it&&Array.isArray(it.t)&&it.t[1]=
 try{const _tts=speakTTS;speakTTS=function(t,l){return _tts(String(t).replace(/ّٰ/g,"َّ").replace(/[ﷲ]/g,"الله").replace(/ﷻ/g,"جل جلاله"),l)}}catch(_){}
 
 /* ---------- 7. adhan of Sheikh Nasser Al-Qatami (bundled on iPhone; Android gets it with its sound file) ---------- */
-try{if(window.__ios||window.__adhanQatami){const i=ADHANS.findIndex(x=>x[0]==="beep");ADHANS.splice(i<0?ADHANS.length:i,0,["qatami",["ناصر القطامي","Sheikh Nasser Al-Qatami","الشيخ ناصر القطامي"]])}}catch(_){}
+try{if(window.__ios||window.NoorAdhan){const i=ADHANS.findIndex(x=>x[0]==="beep");ADHANS.splice(i<0?ADHANS.length:i,0,["qatami",["ناصر القطامي","Sheikh Nasser Al-Qatami","الشيخ ناصر القطامي"]])}}catch(_){}
 
 /* ---------- 8. iPhone app extras ---------- */
 if(window.__ios){
  /* opening the adhan notification plays the whole adhan */
  window.__iosOpen=function(routeJson,snd){try{if(routeJson){const r=JSON.parse(routeJson);if(r&&r.n&&VIEWS[r.n])go(r)}}catch(_){}
   try{if(snd&&ADHANS.some(x=>x[0]===snd)&&!["beep","vib"].includes(snd)){window.NoorAdhan.test(snd);toast("🕌 "+S("adhan")+" — ⏹ "+S("stop"))}}catch(_){}};
+ /* the strip under the bottom bar takes the bar's colour (light / dark theme) */
+ let _nc="";const navCol=()=>{try{const n=document.querySelector(".nav");const c=n?getComputedStyle(n).backgroundColor:getComputedStyle(document.body).backgroundColor;if(c&&c!==_nc){_nc=c;window.webkit.messageHandlers.noor.postMessage({a:"bottom",c})}}catch(_){}};
+ const _rn=render;render=function(){const r=_rn.apply(this,arguments);setTimeout(navCol,30);return r};setTimeout(navCol,600);
  /* offline audio download is an Android feature: hide its buttons here */
  const c2=document.createElement("style");c2.textContent=`html.ios [data-dls],html.ios [data-dlj],html.ios [data-dldel],html.ios #shApk,html.ios #batBtn{display:none!important}`;document.head.appendChild(c2);
 }

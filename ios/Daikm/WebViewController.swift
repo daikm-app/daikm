@@ -26,6 +26,7 @@ final class WebViewController: UIViewController, WKNavigationDelegate, WKUIDeleg
     private var pendingOpen: (String, String)?
     private var loaded = false
     private var lightBar = true
+    private let bottomBand = UIView()
 
     override var preferredStatusBarStyle: UIStatusBarStyle { lightBar ? .lightContent : .darkContent }
 
@@ -47,7 +48,7 @@ final class WebViewController: UIViewController, WKNavigationDelegate, WKUIDeleg
         cfg.userContentController = uc
 
         web = WKWebView(frame: view.bounds, configuration: cfg)
-        web.autoresizingMask = [.flexibleWidth, .flexibleHeight]
+        web.translatesAutoresizingMaskIntoConstraints = false
         web.navigationDelegate = self
         web.uiDelegate = self
         web.isOpaque = false
@@ -56,6 +57,21 @@ final class WebViewController: UIViewController, WKNavigationDelegate, WKUIDeleg
         web.scrollView.contentInsetAdjustmentBehavior = .never
         web.allowsBackForwardNavigationGestures = false
         view.addSubview(web)
+        // like the Android app: the page sits between the status bar and the home indicator;
+        // the band above takes the header colour, the band below the bottom-bar colour
+        bottomBand.translatesAutoresizingMaskIntoConstraints = false
+        bottomBand.backgroundColor = UIColor(red: 0.99, green: 0.98, blue: 0.96, alpha: 1)
+        view.addSubview(bottomBand)
+        NSLayoutConstraint.activate([
+            web.topAnchor.constraint(equalTo: view.safeAreaLayoutGuide.topAnchor),
+            web.bottomAnchor.constraint(equalTo: view.safeAreaLayoutGuide.bottomAnchor),
+            web.leadingAnchor.constraint(equalTo: view.leadingAnchor),
+            web.trailingAnchor.constraint(equalTo: view.trailingAnchor),
+            bottomBand.topAnchor.constraint(equalTo: web.bottomAnchor),
+            bottomBand.bottomAnchor.constraint(equalTo: view.bottomAnchor),
+            bottomBand.leadingAnchor.constraint(equalTo: view.leadingAnchor),
+            bottomBand.trailingAnchor.constraint(equalTo: view.trailingAnchor)
+        ])
 
         for edge in [UIRectEdge.left, UIRectEdge.right] {
             let g = UIScreenEdgePanGestureRecognizer(target: self, action: #selector(edgeBack(_:)))
@@ -85,6 +101,7 @@ final class WebViewController: UIViewController, WKNavigationDelegate, WKUIDeleg
         case "fileOpen": openFile()
         case "net": net(s("u"), id: s("id"))
         case "bar": setBar(s("c"))
+        case "bottom": if let c = WebViewController.color(s("c")) { bottomBand.backgroundColor = c }
         default: break
         }
     }
@@ -215,14 +232,27 @@ final class WebViewController: UIViewController, WKNavigationDelegate, WKUIDeleg
     }
 
     // MARK: status bar colour follows the page header
-    private func setBar(_ hex: String) {
-        var h = hex.trimmingCharacters(in: .whitespaces)
-        if h.hasPrefix("#") { h.removeFirst() }
-        guard h.count == 6, let v = UInt32(h, radix: 16) else { return }
-        let r = CGFloat((v >> 16) & 0xff) / 255, g = CGFloat((v >> 8) & 0xff) / 255, b = CGFloat(v & 0xff) / 255
+    private func setBar(_ text: String) {
+        guard let c = WebViewController.color(text) else { return }
+        var r: CGFloat = 0, g: CGFloat = 0, b: CGFloat = 0, a: CGFloat = 0
+        c.getRed(&r, green: &g, blue: &b, alpha: &a)
         lightBar = (0.299 * r + 0.587 * g + 0.114 * b) < 0.62
-        view.backgroundColor = UIColor(red: r, green: g, blue: b, alpha: 1)
+        view.backgroundColor = c
         setNeedsStatusBarAppearanceUpdate()
+    }
+
+    /// "#rrggbb" or "rgb(r, g, b)" / "rgba(r, g, b, a)"
+    static func color(_ text: String) -> UIColor? {
+        var h = text.trimmingCharacters(in: .whitespaces).lowercased()
+        if h.hasPrefix("rgb") {
+            let nums = h.components(separatedBy: CharacterSet(charactersIn: "0123456789.").inverted).filter { !$0.isEmpty }.compactMap { Double($0) }
+            guard nums.count >= 3 else { return nil }
+            if nums.count >= 4 && nums[3] == 0 { return nil }
+            return UIColor(red: CGFloat(nums[0] / 255), green: CGFloat(nums[1] / 255), blue: CGFloat(nums[2] / 255), alpha: 1)
+        }
+        if h.hasPrefix("#") { h.removeFirst() }
+        guard h.count == 6, let v = UInt32(h, radix: 16) else { return nil }
+        return UIColor(red: CGFloat((v >> 16) & 0xff) / 255, green: CGFloat((v >> 8) & 0xff) / 255, blue: CGFloat(v & 0xff) / 255, alpha: 1)
     }
 
     @objc private func edgeBack(_ g: UIScreenEdgePanGestureRecognizer) {
