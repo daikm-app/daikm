@@ -12,7 +12,7 @@ concurrency:
 jobs:
   build:
     runs-on: macos-15
-    timeout-minutes: 60
+    timeout-minutes: 75
     steps:
       - uses: actions/checkout@v4
       - name: Web files into the app
@@ -20,6 +20,7 @@ jobs:
       - name: XcodeGen
         run: brew install xcodegen && cd ios && xcodegen generate
       - name: Build (simulator)
+        timeout-minutes: 30
         run: |
           set -o pipefail
           mkdir -p /tmp/res
@@ -28,6 +29,7 @@ jobs:
           xcodebuild -project Daikm.xcodeproj -scheme Daikm -configuration Release -sdk iphonesimulator \
             -destination 'generic/platform=iOS Simulator' -derivedDataPath build CODE_SIGNING_ALLOWED=NO build 2>&1 | tee /tmp/res/build.log | tail -n 60
       - name: Screenshots (iPhone 6.9-inch)
+        timeout-minutes: 20
         run: bash ios/scripts/shots.sh /tmp/res/shots 2>&1 | tee /tmp/res/shots.log
       - name: Save results to branch ci-results
         if: always()

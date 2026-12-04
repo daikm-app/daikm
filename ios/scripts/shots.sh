@@ -16,7 +16,7 @@ xcrun simctl install "$DEV" "$APP"
 shot(){ # name route lang
   xcrun simctl terminate "$DEV" com.daikm.app >/dev/null 2>&1 || true
   xcrun simctl launch "$DEV" com.daikm.app -shot "$2" -shotLang "$3" >/dev/null
-  sleep 10
+  sleep 9
   xcrun simctl io "$DEV" screenshot "$OUT/$3-$1.png" >/dev/null && echo "ok $3-$1"
 }
 for L in ku ar en; do
