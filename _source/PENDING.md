@@ -75,3 +75,8 @@
 - 3 Dec 22:39: user sent an mp3 (2:12, 128 kb/s) saved keep/assets/adhan-user-1.mp3 — probably an adhan for Qatami or Surayhi; ask which. Not pushed to public repo until confirmed.
   (3 Dec 23:19: confirmed — adhan-user-1.mp3 = Sheikh Nasser Al-Qatami adhan → renamed keep/assets/adhan-qatami.mp3; still need Surayhi file. At build: trim silence, normalize volume, add to adhan list (and as native adhan sound for Android res/raw if adhans are native), web: host in repo.)
 - 3 Dec 23:21: user has no better photo → I enhanced it: keep/assets/hands_960.jpg (from the 240 px original: denoise + Lanczos x4 + edge-preserving sharpen + light CLAHE, 133 KB). At build: use it for header avatar, welcome page, apple-touch-icon (180/512) and Android launcher/Play icons (re-make gold-ring icon from it).
+
+## App Store transition (user approved 4 Dec, do when App Store app is ready)
+- Web version: add a small banner «ئێستا لە App Store بەردەستە» + link (all 21 languages), dismissible.
+- Add "Transfer my data" (export/import bookmarks, recent reads, settings, progress) — code/file in web, import in App Store app.
+- Keep the web version online for those who don't install.
