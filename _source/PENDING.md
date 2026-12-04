@@ -1,4 +1,4 @@
-**NOW (user, 3 Dec 21:21): only COLLECT comments — do NOT build any new version (Android or web) until the user says.**
+**4 Dec 10:00: user said build the app (iPhone) with all comments as the latest version → BUILT 2.20.0 (Android AAB 59 + APK, web, iPhone app in ios/). From now: again only COLLECT comments until the user says.**
 
 **RULE (user, 3 Dec): every comment the user sends applies to BOTH systems — Android (AAB/APK) and iPhone (Safari web: github.com/daikm-app/daikm → https://daikm-app.github.io/daikm/). Record it here, and do it only when the user says. When building: same index.html goes to both; push web to GitHub, give AAB/APK zip.**
 
@@ -80,3 +80,16 @@
 - Web version: add a small banner «ئێستا لە App Store بەردەستە» + link (all 21 languages), dismissible.
 - Add "Transfer my data" (export/import bookmarks, recent reads, settings, progress) — code/file in web, import in App Store app.
 - Keep the web version online for those who don't install.
+
+## 4 Dec — DONE in 2.20.0 (both systems)
+- big countdown (home pill, prayer-page card); prayer page: 5 tiles under times, settings folded in "⚙ More settings", city = search + recent cities (st.rcC), cityBtn toggles panel
+- kids letters: new kidSay (Android: no stop before speak; web/iOS: stop+220ms+retry), 🔁 replay button
+- prayer lesson = user's picture: 14 poses cut (v220/pose, POSE_IMG), 18 frames incl. intention/tashahhud/salam, crossfade motion, auto-play, loop (st.lpLoop), man only
+- istiftah Muslim 601: card under step 3 (learn + prayText), full hadith in azkar item (21 langs)
+- names2.js (+35 Kurdish) + names3.js: 25 boys + 25 girls from the Prophet's time, spelled per language, role line in 21 langs (chip 📜)
+- Allah: اللَّه→اللّٰه (496) outside mushaf; Asma page title «ﷲ ﷻ»; TTS reads plain
+- Qatami adhan: iOS bundled; Android res/raw/adhan_qatami.mp3 added via rawadd.py (arsc) + pbraw.py (aab)
+- hands_960: in-app LOGO 384px, new launcher icons (Android mipmaps), iOS icon 1024, web apple-touch-icon + manifest
+- iPhone app: ios/ (XcodeGen, Swift WKWebView, daikm:// scheme, bridge noor: TTS/compass/geo/adhan notifications 29s wav + full mp3/share/file/net/bar/bottom), CI ios-build.yml (build+screenshots → branch ci-results), ios-release.yml (needs 4 secrets)
+- privacy.html, support.html on Pages
+- STILL OPEN: Surayhi adhan (no file), App Store account (user), widget on iOS, offline audio download on iOS (hidden)
