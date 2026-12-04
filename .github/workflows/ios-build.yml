@@ -1,0 +1,41 @@
+name: iPhone app — build check and screenshots
+on:
+  push:
+    branches: [main]
+    paths: ['ios/**', 'index.html', '.github/workflows/ios-build.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: ios-build
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: macos-15
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Web files into the app
+        run: bash ios/scripts/prepare_www.sh
+      - name: XcodeGen
+        run: brew install xcodegen && cd ios && xcodegen generate
+      - name: Build (simulator)
+        run: |
+          set -o pipefail
+          mkdir -p /tmp/res
+          cd ios
+          xcodebuild -version | tee /tmp/res/xcode.txt
+          xcodebuild -project Daikm.xcodeproj -scheme Daikm -configuration Release -sdk iphonesimulator \
+            -destination 'generic/platform=iOS Simulator' -derivedDataPath build CODE_SIGNING_ALLOWED=NO build 2>&1 | tee /tmp/res/build.log | tail -n 60
+      - name: Screenshots (iPhone 6.9-inch)
+        run: bash ios/scripts/shots.sh /tmp/res/shots 2>&1 | tee /tmp/res/shots.log
+      - name: Save results to branch ci-results
+        if: always()
+        run: |
+          mkdir -p /tmp/res
+          grep -E "error:|BUILD SUCCEEDED|BUILD FAILED|\*\* " /tmp/res/build.log | head -300 > /tmp/res/summary.txt 2>/dev/null || true
+          echo "${{ job.status }} ${{ github.sha }}" > /tmp/res/status.txt
+          cd /tmp/res
+          git init -q && git checkout -q -b ci-results
+          git add -A && git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm "iOS build ${{ github.sha }} ${{ job.status }}"
+          git push -qf "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" ci-results

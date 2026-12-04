@@ -1,0 +1,3 @@
+"CFBundleDisplayName" = "Daikm";
+"NSLocationWhenInUseUsageDescription" = "Konumunuz yalnızca bu telefonda namaz vakitlerini ve kıble yönünü göstermek için kullanılır, hiçbir yere gönderilmez.";
+"NSMicrophoneUsageDescription" = "Mikrofon yalnızca kendi Kuran tilavetinizi kaydedip dinlemek için kullanılır; kayıt telefonunuzda kalır.";

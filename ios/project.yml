@@ -1,0 +1,39 @@
+name: Daikm
+options:
+  bundleIdPrefix: com.daikm
+  deploymentTarget:
+    iOS: "15.0"
+  developmentLanguage: en
+settings:
+  base:
+    MARKETING_VERSION: "2.20.0"
+    CURRENT_PROJECT_VERSION: "1"
+targets:
+  Daikm:
+    type: application
+    platform: iOS
+    sources:
+      - path: Daikm
+        excludes:
+          - "www/**"
+          - "Adhan/**"
+      - path: Daikm/www
+        type: folder
+        buildPhase: resources
+      - path: Daikm/Adhan
+        type: folder
+        buildPhase: resources
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.daikm.app
+        PRODUCT_NAME: Daikm
+        INFOPLIST_FILE: Daikm/Info.plist
+        GENERATE_INFOPLIST_FILE: NO
+        TARGETED_DEVICE_FAMILY: "1"
+        SWIFT_VERSION: "5.0"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        CODE_SIGN_STYLE: Automatic
+        ENABLE_USER_SCRIPT_SANDBOXING: NO
+        SUPPORTS_MACCATALYST: NO
+        SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD: NO
+        SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD: NO
