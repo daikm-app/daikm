@@ -28,6 +28,10 @@ const ST=[
 ["salR",2,"سەلامدانەوە بۆ لای ڕاست","السَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللّٰهِ","سەرت بسووڕێنە بۆ لای ڕاست و بڵێ."],
 ["salL",2,"سەلامدانەوە بۆ لای چەپ","السَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللّٰهِ","پاشان بۆ لای چەپ. نوێژەکەت تەواو بوو — خوا لێت وەربگرێت 🤲"]
 ];
+const AKEY=[null,"takbir","open","fatiha","ruku","itidal","sujud","jalsa","sujud","takbir","fatiha","ruku","itidal","sujud","jalsa","sujud","tash","salaw",null,null];
+const AU=new Audio();AU.preload="auto";let unlocked=false;
+function unlock(){if(unlocked)return;unlocked=true;try{AU.src=PRAY_AUD.takbir;AU.muted=true;const p=AU.play();if(p)p.then(()=>{AU.pause();AU.muted=false}).catch(()=>{AU.muted=false})}catch(e){}}
+function playAud(k,cb){try{AU.pause()}catch(e){}if(!voice||!k||!window.PRAY_AUD||!PRAY_AUD[k]){cb&&cb(false);return}AU.muted=false;AU.src=PRAY_AUD[k];AU.playbackRate=slow?.85:1;AU.onended=()=>cb&&cb(true);const p=AU.play();if(p&&p.catch)p.catch(()=>cb&&cb(false))}
 const KD=n=>String(n).replace(/[0-9]/g,d=>"٠١٢٣٤٥٦٧٨٩"[d]);
 const PS={};for(const k in POSES)PS[k]=PrayFig.solve(POSES[k]);
 let curK="stand",cur=PS.stand,i=0,play=false,anim=null,holdT=null,slow=+(localStorage.getItem("pa_slow")||0),voice=+(localStorage.getItem("pa_voice")||1);
@@ -39,7 +43,7 @@ function moveTo(target,ms,done){cancelAnimationFrame(anim);const from=cur,t0=per
 function speak(t){if(!voice||!t)return;const x=t.replace(/[۝]/g,"،").replace(/\(.*?\)/g,"").replace(/ّٰ/g,"َّ");
  try{if(window.NoorTTS){NoorTTS.stop&&NoorTTS.stop();NoorTTS.speak(x,"ar");return}}catch(e){}
  try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(x);u.lang="ar-SA";u.rate=slow?.7:.85;speechSynthesis.speak(u)}catch(e){}}
-function stopSpeak(){try{window.NoorTTS?NoorTTS.stop():speechSynthesis.cancel()}catch(e){}}
+function stopSpeak(){try{AU.pause()}catch(e){}try{window.NoorTTS?NoorTTS.stop():speechSynthesis.cancel()}catch(e){}}
 function show(n,animate=true){clearTimeout(holdT);i=Math.max(0,Math.min(ST.length-1,n));const s=ST[i];
  $("#rak").textContent=s[1]===1?"ڕکاتی یەکەم":"ڕکاتی دووەم";$("#no").textContent=KD(i+1)+" / "+KD(ST.length);
  $("#tt").textContent=s[2];$("#ar").textContent=s[3];$("#ar").hidden=!s[3];$("#ku").textContent=s[4];
@@ -47,20 +51,22 @@ function show(n,animate=true){clearTimeout(holdT);i=Math.max(0,Math.min(ST.lengt
  document.querySelectorAll("#dots button").forEach((b,k)=>b.setAttribute("aria-current",k===i));
  const sal=$("#sal");sal.hidden=!(s[0]==="salR"||s[0]==="salL");sal.textContent=s[0]==="salR"?"→ السَّلَامُ عَلَيْكُمْ":"السَّلَامُ عَلَيْكُمْ ←";
  const tgt=PS[s[0]],dur=slow?1700:1100;
- const after=()=>{speak(s[3]);if(play){const hold=Math.min(20000,(slow?4500:3200)+(s[3]||"").length*(slow?95:70));holdT=setTimeout(()=>{if(!play)return;if(i<ST.length-1)show(i+1);else{play=false;btn()}},hold)}};
+ const nextStep=()=>{if(!play)return;if(i<ST.length-1)show(i+1);else{play=false;btn()}};
+ const after=()=>{const k=AKEY[i];const timer=()=>{if(play){const hold=Math.min(20000,(slow?4500:3200)+(s[3]||"").length*(slow?95:70));holdT=setTimeout(nextStep,hold)}};
+  if(k&&voice){playAud(k,ok=>{if(ok){if(play)holdT=setTimeout(nextStep,slow?1600:900)}else{speak(s[3]);timer()}})}else{speak(s[3]);timer()}};
  const LOW=new Set(["sit","tash","salR","salL","sujud","kneel"]);const via=s[5]||(LOW.has(curK)!==LOW.has(s[0])?"kneel":null);curK=s[0];
  if(!animate){cur=tgt;draw(cur);return}
  stopSpeak();
  if(via)moveTo(PS[via],dur*.8,()=>moveTo(tgt,dur*.9,after));else moveTo(tgt,dur,after)}
 function btn(){$("#play").innerHTML=play?"⏸ وەستان":"▶ دەستپێکردن";$("#play").classList.toggle("on",play)}
-$("#play").onclick=()=>{play=!play;btn();if(play){if(i>=ST.length-1)show(0);else show(i)}else{clearTimeout(holdT);stopSpeak()}};
-$("#prev").onclick=()=>{play=false;btn();show(i-1)};
-$("#next").onclick=()=>{play=false;btn();show(i+1)};
+$("#play").onclick=()=>{unlock();play=!play;btn();if(play){if(i>=ST.length-1)show(0);else show(i)}else{clearTimeout(holdT);stopSpeak()}};
+$("#prev").onclick=()=>{unlock();play=false;btn();show(i-1)};
+$("#next").onclick=()=>{unlock();play=false;btn();show(i+1)};
 $("#slow").onclick=()=>{slow=slow?0:1;localStorage.setItem("pa_slow",slow);$("#slow").setAttribute("aria-pressed",!!slow)};
 $("#voice").onclick=()=>{voice=voice?0:1;localStorage.setItem("pa_voice",voice);$("#voice").textContent=voice?"🔊 دەنگ":"🔇 بێدەنگ";if(!voice)stopSpeak()};
-$("#rep").onclick=()=>speak(ST[i][3]);
+$("#rep").onclick=()=>{unlock();const k=AKEY[i];if(k&&voice)playAud(k,ok=>{if(!ok)speak(ST[i][3])});else speak(ST[i][3])};
 $("#dots").innerHTML=ST.map((s,k)=>`<button aria-label="${k+1}"></button>`).join("");
-document.querySelectorAll("#dots button").forEach((b,k)=>b.onclick=()=>{play=false;btn();show(k)});
+document.querySelectorAll("#dots button").forEach((b,k)=>b.onclick=()=>{unlock();play=false;btn();show(k)});
 $("#slow").setAttribute("aria-pressed",!!slow);$("#voice").textContent=voice?"🔊 دەنگ":"🔇 بێدەنگ";
 $("#defs").innerHTML=PrayFig.defs;$("#rug").innerHTML=PrayFig.rug();
 show(0,false);btn();
