@@ -105,3 +105,5 @@
   - Android: audio inside WebView needs user gesture — the ▶ tap covers it; check mediaPlaybackRequiresUserGesture. iOS: WKWebView mediaTypesRequiringUserActionForPlayback=[] fine; Web Audio works after tap.
   - Size: ~1.2 MB with embedded audio — OK; or reuse existing app audio files instead of data URIs.
   - All other RECORD comments above stay saved for the next version too.
+- 5 Dec 10:53 (user, both systems): SALAM steps (18–19) had no sound → use a MALE voice. Preview now: speechSynthesis with male Arabic voice preference (maleAr(), pitch .8). Next version: Android/iOS native TTS pick male Arabic voice (Android e.g. ar-xa-x-ard / arz; iOS Maged); best = human recording of «السلام عليكم ورحمة الله» (ask Mamosta Nezhad Nawroz to record it, plus any prayer phrase without human audio).
+- 5 Dec 10:53 (user): in TAHIYYAT audio "an adhan sound was mixed in". Checked: tash = Hisn 52.mp3 (al-Duraihim), correct file, no second voice in stereo side channel; its last part is the shahada «أشهد أن لا إله إلا الله، وأشهد أن محمدا عبده ورسوله» (same words as adhan). Asked user to confirm what they hear / at which second; fix at build if something else is found.

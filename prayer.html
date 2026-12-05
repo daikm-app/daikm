@@ -1,4 +1,4 @@
-<!doctype html><html lang="ckb" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"></head><body><title>فێربوونی نوێژ</title>
+<!DOCTYPE html><html lang="ckb" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>فێربوونی نوێژ</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700;800&family=Amiri:wght@400;700&display=swap">
 <style>
@@ -197,9 +197,13 @@ function draw(q){$("#fig").innerHTML=PrayFig.figure(q)}
 const ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
 function moveTo(target,ms,done){cancelAnimationFrame(anim);const from=cur,t0=performance.now();
  const f=now=>{const k=Math.min(1,(now-t0)/ms);cur=PrayFig.mix(from,target,ease(k));draw(cur);if(k<1)anim=requestAnimationFrame(f);else{cur=target;done&&done()}};anim=requestAnimationFrame(f)}
+function maleAr(){try{const vs=speechSynthesis.getVoices().filter(v=>/^ar/i.test(v.lang));if(!vs.length)return null;
+ const M=/male(?!.*female)|maged|naayf|hamed|shakir|hamdan|fahed|tarik|omar|zayd|majed|ard|arz|-ar-x-a[dz]|man\b/i,F=/female|laila|hoda|salma|zariyah|mariam|amina|fatima|sana|layla|are\b|arc\b/i;
+ return vs.find(v=>M.test(v.name)&&!F.test(v.name))||vs.find(v=>!F.test(v.name))||vs[0]}catch(e){return null}}
+try{speechSynthesis.getVoices();speechSynthesis.onvoiceschanged=()=>{}}catch(e){}
 function speak(t){if(!voice||!t)return;const x=t.replace(/[۝]/g,"،").replace(/\(.*?\)/g,"").replace(/ّٰ/g,"َّ");
  try{if(window.NoorTTS){NoorTTS.stop&&NoorTTS.stop();NoorTTS.speak(x,"ar");return}}catch(e){}
- try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(x);u.lang="ar-SA";u.rate=slow?.7:.85;speechSynthesis.speak(u)}catch(e){}}
+ try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(x);u.lang="ar-SA";const mv=maleAr();if(mv){u.voice=mv;u.lang=mv.lang}u.pitch=.8;u.rate=slow?.7:.85;speechSynthesis.speak(u)}catch(e){}}
 function stopSpeak(){stopAud();try{window.NoorTTS?NoorTTS.stop():speechSynthesis.cancel()}catch(e){}}
 function show(n,animate=true,early=false){clearTimeout(holdT);i=Math.max(0,Math.min(ST.length-1,n));const s=ST[i];
  $("#rak").textContent=s[1]===1?"ڕکاتی یەکەم":"ڕکاتی دووەم";$("#no").textContent=KD(i+1)+" / "+KD(ST.length);
@@ -230,4 +234,4 @@ $("#defs").innerHTML=PrayFig.defs;$("#rug").innerHTML=PrayFig.rug();
 show(0,false);btn();
 })();
 </script>
-</body></html>
+</html>
