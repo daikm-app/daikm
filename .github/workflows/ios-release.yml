@@ -7,7 +7,7 @@ name: iPhone app — send to App Store (TestFlight)
 on:
   workflow_dispatch:
 permissions:
-  contents: read
+  contents: write
 jobs:
   release:
     runs-on: macos-15
@@ -34,7 +34,7 @@ jobs:
             -authenticationKeyPath ~/private_keys/AuthKey_${{ secrets.ASC_KEY_ID }}.p8 \
             -authenticationKeyID ${{ secrets.ASC_KEY_ID }} -authenticationKeyIssuerID ${{ secrets.ASC_ISSUER_ID }} \
             DEVELOPMENT_TEAM=${{ secrets.APPLE_TEAM_ID }} CURRENT_PROJECT_VERSION=${{ github.run_number }} \
-            archive | tail -n 40
+            archive 2>&1 | tee /tmp/archive.log | tail -n 40
       - name: Upload to App Store Connect
         run: |
           set -o pipefail
@@ -42,7 +42,16 @@ jobs:
           xcodebuild -exportArchive -archivePath build/Daikm.xcarchive -exportOptionsPlist ExportOptions.plist \
             -exportPath build/export -allowProvisioningUpdates \
             -authenticationKeyPath ~/private_keys/AuthKey_${{ secrets.ASC_KEY_ID }}.p8 \
-            -authenticationKeyID ${{ secrets.ASC_KEY_ID }} -authenticationKeyIssuerID ${{ secrets.ASC_ISSUER_ID }} | tail -n 40
+            -authenticationKeyID ${{ secrets.ASC_KEY_ID }} -authenticationKeyIssuerID ${{ secrets.ASC_ISSUER_ID }} 2>&1 | tee /tmp/upload.log | tail -n 40
       - name: Remove key
         if: always()
         run: rm -rf ~/private_keys
+      - name: Save result to branch ci-release
+        if: always()
+        run: |
+          mkdir -p /tmp/res && cd /tmp/res
+          echo "${{ job.status }} run ${{ github.run_number }} ${{ github.sha }}" > status.txt
+          for f in archive upload; do [ -f /tmp/$f.log ] && grep -E "error|warning: .*sign|Upload|EXPORT|ARCHIVE|succeeded|failed|\*\* " /tmp/$f.log | grep -v "^\s*$" | head -200 > $f.txt; [ -f /tmp/$f.log ] && tail -n 60 /tmp/$f.log > $f-tail.txt; done
+          git init -q && git checkout -q -b ci-release
+          git add -A && git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm "release ${{ github.run_number }} ${{ job.status }}"
+          git push -qf "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" ci-release
