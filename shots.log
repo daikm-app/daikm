@@ -1,0 +1,103 @@
+device FD02B600-5405-4EAA-A0CC-D4380BE71419 app ios/build/Build/Products/Release-iphonesimulator/Daikm.app
+Monitoring boot status for iPhone 16 Pro Max (FD02B600-5405-4EAA-A0CC-D4380BE71419).
+[2026-12-05 22:03:12 +0000] Status=2, isTerminal=NO, Elapsed=00:55.
+	Waiting on Data Migration
+		Reason:Running plugin com.apple.-0LaunchServicesMigrator (00LaunchServicesMigrator.migrator, user-agnostic)
+		Migration Elapsed:00:48 seconds
+
+[2026-12-05 22:03:13 +0000] Status=2, isTerminal=NO, Elapsed=00:56.
+	Waiting on Data Migration
+		Reason:Running plugin com.apple.-0LaunchServicesMigrator (00LaunchServicesMigrator.migrator, user-agnostic)
+		Migration Elapsed:00:49 seconds
+
+[2026-12-05 22:03:19 +0000] Status=2, isTerminal=NO, Elapsed=01:01.
+	Waiting on Data Migration
+		Reason:Running plugin com.apple.securityd.KeychainMigrator (KeychainMigrator.migrator, user-agnostic)
+		Migration Elapsed:00:50 seconds
+
+[2026-12-05 22:03:21 +0000] Status=2, isTerminal=NO, Elapsed=01:03.
+	Waiting on Data Migration
+		Reason:Running plugin com.apple.managedconfiguration.migrator (MCProfile.migrator, user-agnostic)
+		Migration Elapsed:00:54 seconds
+
+[2026-12-05 22:03:25 +0000] Status=4, isTerminal=NO, Elapsed=01:07.
+	Waiting on System App
+
+[2026-12-05 22:03:26 +0000] Status=4, isTerminal=NO, Elapsed=01:08.
+	Waiting on System App
+
+[2026-12-05 22:03:27 +0000] Status=4, isTerminal=NO, Elapsed=01:09.
+	Waiting on System App
+
+[2026-12-05 22:03:27 +0000] Status=4, isTerminal=NO, Elapsed=01:10.
+	Waiting on System App
+
+[2026-12-05 22:03:29 +0000] Status=4, isTerminal=NO, Elapsed=01:11.
+	Waiting on System App
+
+[2026-12-05 22:03:29 +0000] Status=4, isTerminal=NO, Elapsed=01:11.
+	Waiting on System App
+
+[2026-12-05 22:03:30 +0000] Status=4, isTerminal=NO, Elapsed=01:12.
+	Waiting on System App
+
+[2026-12-05 22:03:31 +0000] Status=4, isTerminal=NO, Elapsed=01:14.
+	Waiting on System App
+
+[2026-12-05 22:03:39 +0000] Status=4294967295, isTerminal=YES, Elapsed=01:20.
+	Finished
+
+Detected file type 'PNG' from extension
+Wrote screenshot to: /tmp/res/shots/ku-1-home.png
+ok ku-1-home
+Detected file type 'PNG' from extension
+Wrote screenshot to: /tmp/res/shots/ku-2-prayer.png
+ok ku-2-prayer
+Detected file type 'PNG' from extension
+Wrote screenshot to: /tmp/res/shots/ku-3-quran.png
+ok ku-3-quran
+Detected file type 'PNG' from extension
+Wrote screenshot to: /tmp/res/shots/ku-4-learn.png
+ok ku-4-learn
+Detected file type 'PNG' from extension
+Wrote screenshot to: /tmp/res/shots/ku-5-tasbih.png
+ok ku-5-tasbih
+Detected file type 'PNG' from extension
+Wrote screenshot to: /tmp/res/shots/ku-6-kids.png
+ok ku-6-kids
+Detected file type 'PNG' from extension
+Wrote screenshot to: /tmp/res/shots/ar-1-home.png
+ok ar-1-home
+Detected file type 'PNG' from extension
+Wrote screenshot to: /tmp/res/shots/ar-2-prayer.png
+ok ar-2-prayer
+Detected file type 'PNG' from extension
+Wrote screenshot to: /tmp/res/shots/ar-3-quran.png
+ok ar-3-quran
+Detected file type 'PNG' from extension
+Wrote screenshot to: /tmp/res/shots/ar-4-learn.png
+ok ar-4-learn
+Detected file type 'PNG' from extension
+Wrote screenshot to: /tmp/res/shots/ar-5-tasbih.png
+ok ar-5-tasbih
+Detected file type 'PNG' from extension
+Wrote screenshot to: /tmp/res/shots/ar-6-kids.png
+ok ar-6-kids
+Detected file type 'PNG' from extension
+Wrote screenshot to: /tmp/res/shots/en-1-home.png
+ok en-1-home
+Detected file type 'PNG' from extension
+Wrote screenshot to: /tmp/res/shots/en-2-prayer.png
+ok en-2-prayer
+Detected file type 'PNG' from extension
+Wrote screenshot to: /tmp/res/shots/en-3-quran.png
+ok en-3-quran
+Detected file type 'PNG' from extension
+Wrote screenshot to: /tmp/res/shots/en-4-learn.png
+ok en-4-learn
+Detected file type 'PNG' from extension
+Wrote screenshot to: /tmp/res/shots/en-5-tasbih.png
+ok en-5-tasbih
+Detected file type 'PNG' from extension
+Wrote screenshot to: /tmp/res/shots/en-6-kids.png
+ok en-6-kids
