@@ -1,0 +1,13 @@
+window.POSES={
+stand:{hip:[0,-166],t:0,a:[2,-9],fa:90,hn:[8,-150],eb:1,kb:-1,hd:5},
+takbir:{hip:[0,-166],t:0,a:[2,-9],fa:90,hn:[38,-288],eb:-1,kb:-1,hd:0,ha:0},
+qiyam:{hip:[0,-166],t:0,a:[2,-9],fa:90,hn:[30,-228],eb:1,kb:-1,hd:12,ha:95},
+ruku:{hip:[-8,-166],t:90,a:[2,-9],fa:90,hn:[4,-92],eb:1,kb:-1,hd:0,ha:200},
+sujud:{hip:[40,-90],t:120,a:[-8,-34],fa:190,hn:[162,-5],eb:-1,kb:-1,hd:6,ha:95},
+sit:{hip:[0,-48],t:0,a:[-4,-18],fa:250,ffa:200,hn:[66,-60],eb:1,kb:-1,hd:8,ha:110},
+tash:{hip:[0,-48],t:0,a:[-4,-18],fa:250,ffa:200,hn:[68,-62],eb:1,kb:-1,hd:8,ha:110,pt:1},
+salR:{hip:[0,-48],t:0,a:[-4,-18],fa:250,ffa:200,hn:[66,-60],eb:1,kb:-1,hd:0,ha:110,yaw:1},
+salL:{hip:[0,-48],t:0,a:[-4,-18],fa:250,ffa:200,hn:[66,-60],eb:1,kb:-1,hd:0,ha:110,yaw:-1}
+};
+POSES.kneel={hip:[24,-84],t:28,a:[-36,-30],fa:200,hn:[76,-60],eb:1,kb:-1,hd:10,ha:150};
+POSES.takbir.hn=[40,-290];POSES.takbir.eb=1;POSES.sujud.hn=[124,-5];POSES.sujud.eb=-1;POSES.sujud.ha=90;

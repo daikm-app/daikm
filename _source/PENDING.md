@@ -93,3 +93,7 @@
 - iPhone app: ios/ (XcodeGen, Swift WKWebView, daikm:// scheme, bridge noor: TTS/compass/geo/adhan notifications 29s wav + full mp3/share/file/net/bar/bottom), CI ios-build.yml (build+screenshots → branch ci-results), ios-release.yml (needs 4 secrets)
 - privacy.html, support.html on Pages
 - STILL OPEN: Surayhi adhan (no file), App Store account (user), widget on iOS, offline audio download on iOS (hidden)
+
+## 5 Dec — NEW (both systems): animated prayer lesson with a man in Kurdish clothes
+- User asked (like a YouTube example) for a moving prayer-learning figure, man in Kurdish dress. Built preview: _source/prayanim (SVG rig, IK, smooth transitions, 2 rak'ahs, 20 steps, Arabic + Kurdish text, TTS, slow mode). Artifact: https://claude.ai/artifact/6GW3eMborftdxbLA77ys8T
+- When user approves: replace/extend Daikm learn view with it (all 21 languages for captions).
