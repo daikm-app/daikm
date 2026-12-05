@@ -97,3 +97,11 @@
 ## 5 Dec — NEW (both systems): animated prayer lesson with a man in Kurdish clothes
 - User asked (like a YouTube example) for a moving prayer-learning figure, man in Kurdish dress. Built preview: _source/prayanim (SVG rig, IK, smooth transitions, 2 rak'ahs, 20 steps, Arabic + Kurdish text, TTS, slow mode). Artifact: https://claude.ai/artifact/6GW3eMborftdxbLA77ys8T
 - When user approves: replace/extend Daikm learn view with it (all 21 languages for captions).
+- 5 Dec (user APPROVED, "very good") — SAVE for NEXT VERSION, both systems (Android + iPhone/web). Do not build until user says:
+  - Replace the 2.20 picture-based lesson (POSE_IMG crossfade) in VIEWS.learn with this animated SVG man (fig.js + poses.js + player.js from _source/prayanim): Kurdish dress, IK smooth motion via kneel, salam head turns.
+  - SOUND: human recordings embedded (audio.js: al-Duraihim dhikr + Alafasy Fatiha), Web Audio (AudioContext unlocked on first tap, decodeAudioData). Sound starts IMMEDIATELY on ▶: play starts at takbir (niyyah step silent, still reachable by arrows; takbir text says "make intention in heart first"); audio plays at once while figure moves (early flag).
+  - Steps 18–19 salam: find human recording (now TTS fallback).
+  - Captions/titles/notes into all 21 languages; Arabic texts with ﷲ spelling rule (اللّٰه); slow mode, voice on/off, repeat, dots, auto-advance on audio end.
+  - Android: audio inside WebView needs user gesture — the ▶ tap covers it; check mediaPlaybackRequiresUserGesture. iOS: WKWebView mediaTypesRequiringUserActionForPlayback=[] fine; Web Audio works after tap.
+  - Size: ~1.2 MB with embedded audio — OK; or reuse existing app audio files instead of data URIs.
+  - All other RECORD comments above stay saved for the next version too.
