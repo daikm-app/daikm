@@ -20,6 +20,7 @@
 	<key>UIStatusBarStyle</key><string>UIStatusBarStyleLightContent</string>
 	<key>UIViewControllerBasedStatusBarAppearance</key><true/>
 	<key>UISupportedInterfaceOrientations</key><array><string>UIInterfaceOrientationPortrait</string></array>
+	<key>UISupportedInterfaceOrientations~ipad</key><array><string>UIInterfaceOrientationPortrait</string><string>UIInterfaceOrientationPortraitUpsideDown</string></array>
 	<key>NSLocationWhenInUseUsageDescription</key><string>Your location is used only on this phone to show prayer times and the Qibla direction for where you are. It is never sent anywhere.</string>
 	<key>NSMicrophoneUsageDescription</key><string>The microphone is used only when you record your own Quran recitation to listen back to it. The recording stays on this phone.</string>
 </dict>
