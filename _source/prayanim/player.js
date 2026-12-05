@@ -29,9 +29,17 @@ const ST=[
 ["salL",2,"سەلامدانەوە بۆ لای چەپ","السَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللّٰهِ","پاشان بۆ لای چەپ. نوێژەکەت تەواو بوو — خوا لێت وەربگرێت 🤲"]
 ];
 const AKEY=[null,"takbir","open","fatiha","ruku","itidal","sujud","jalsa","sujud","takbir","fatiha","ruku","itidal","sujud","jalsa","sujud","tash","salaw",null,null];
-const AU=new Audio();AU.preload="auto";let unlocked=false;
-function unlock(){if(unlocked)return;unlocked=true;try{AU.src=PRAY_AUD.takbir;AU.muted=true;const p=AU.play();if(p)p.then(()=>{AU.pause();AU.muted=false}).catch(()=>{AU.muted=false})}catch(e){}}
-function playAud(k,cb){try{AU.pause()}catch(e){}if(!voice||!k||!window.PRAY_AUD||!PRAY_AUD[k]){cb&&cb(false);return}AU.muted=false;AU.src=PRAY_AUD[k];AU.playbackRate=slow?.85:1;AU.onended=()=>cb&&cb(true);const p=AU.play();if(p&&p.catch)p.catch(()=>cb&&cb(false))}
+let ctx=null,src=null;const BUF={};let unlocked=false;
+function b64buf(u){const b=atob(u.split(",")[1]);const a=new Uint8Array(b.length);for(let k=0;k<b.length;k++)a[k]=b.charCodeAt(k);return a.buffer}
+function loadBuf(k){if(BUF[k])return BUF[k];BUF[k]=new Promise((res,rej)=>{try{ctx.decodeAudioData(b64buf(PRAY_AUD[k]),res,rej)}catch(e){rej(e)}});return BUF[k]}
+function unlock(){try{if(!ctx){const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;ctx=new AC();
+  const o=ctx.createBuffer(1,1,22050),s0=ctx.createBufferSource();s0.buffer=o;s0.connect(ctx.destination);s0.start(0);
+  Object.keys(PRAY_AUD).forEach(k=>loadBuf(k).catch(()=>{}))}
+ if(ctx.state!=="running")ctx.resume();unlocked=true}catch(e){}}
+function stopAud(){try{if(src){src.onended=null;src.stop()}}catch(e){}src=null}
+function playAud(k,cb){stopAud();if(!voice||!k||!ctx||!window.PRAY_AUD||!PRAY_AUD[k]){cb&&cb(false);return}
+ if(ctx.state!=="running")try{ctx.resume()}catch(e){}
+ loadBuf(k).then(buf=>{stopAud();const s1=ctx.createBufferSource();s1.buffer=buf;s1.playbackRate.value=slow?.88:1;s1.connect(ctx.destination);s1.onended=()=>{if(src===s1){src=null;cb&&cb(true)}};src=s1;s1.start(0)}).catch(()=>cb&&cb(false))}
 const KD=n=>String(n).replace(/[0-9]/g,d=>"٠١٢٣٤٥٦٧٨٩"[d]);
 const PS={};for(const k in POSES)PS[k]=PrayFig.solve(POSES[k]);
 let curK="stand",cur=PS.stand,i=0,play=false,anim=null,holdT=null,slow=+(localStorage.getItem("pa_slow")||0),voice=+(localStorage.getItem("pa_voice")||1);
@@ -43,7 +51,7 @@ function moveTo(target,ms,done){cancelAnimationFrame(anim);const from=cur,t0=per
 function speak(t){if(!voice||!t)return;const x=t.replace(/[۝]/g,"،").replace(/\(.*?\)/g,"").replace(/ّٰ/g,"َّ");
  try{if(window.NoorTTS){NoorTTS.stop&&NoorTTS.stop();NoorTTS.speak(x,"ar");return}}catch(e){}
  try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(x);u.lang="ar-SA";u.rate=slow?.7:.85;speechSynthesis.speak(u)}catch(e){}}
-function stopSpeak(){try{AU.pause()}catch(e){}try{window.NoorTTS?NoorTTS.stop():speechSynthesis.cancel()}catch(e){}}
+function stopSpeak(){stopAud();try{window.NoorTTS?NoorTTS.stop():speechSynthesis.cancel()}catch(e){}}
 function show(n,animate=true){clearTimeout(holdT);i=Math.max(0,Math.min(ST.length-1,n));const s=ST[i];
  $("#rak").textContent=s[1]===1?"ڕکاتی یەکەم":"ڕکاتی دووەم";$("#no").textContent=KD(i+1)+" / "+KD(ST.length);
  $("#tt").textContent=s[2];$("#ar").textContent=s[3];$("#ar").hidden=!s[3];$("#ku").textContent=s[4];
