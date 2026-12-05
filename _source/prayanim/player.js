@@ -8,7 +8,7 @@ const R="سُبْحَانَ رَبِّيَ الْعَظِيمِ",SJ="سُبْح�
 /* [pose, rak'ah, title, arabic, kurdish, via-pose] */
 const ST=[
 ["stand",1,"ڕاوەستان و نیەت","","ڕوو لە قیبلە ڕاوەستە. لە دڵدا نیەتی ئەو نوێژە بهێنە کە دەیکەیت — پێویست ناکات بە دەم بیڵێیت."],
-["takbir",1,"تەکبیری دەستپێک",AK,"هەردوو دەست بەرز بکەرەوە بۆ ئاستی گوێ یان شان، لەپی دەست بەرەو قیبلە، و بڵێ: اللّٰه أكبر."],
+["takbir",1,"تەکبیری دەستپێک",AK,"هەردوو دەست بەرز بکەرەوە بۆ ئاستی گوێ یان شان، لەپی دەست بەرەو قیبلە، و بڵێ: اللّٰه أكبر. (پێش ئەمە لە دڵدا نیەت بهێنە)"],
 ["qiyam",1,"دوعای دەستپێک",OPEN,"دەستی ڕاست بخەرە سەر دەستی چەپ لەسەر سنگ، و سەیری شوێنی سوجدە بکە."],
 ["qiyam",1,"سورەتی فاتیحە",FAT,"فاتیحە بخوێنە و لە کۆتاییدا بڵێ «آمين»، پاشان سورەتێکی کورت بخوێنە."],
 ["ruku",1,"ڕکووع",R+" (٣ جار)","بە «اللّٰه أكبر» بچەمێوە، دەست لەسەر ئەژنۆ، پشت و سەر ڕاست و یەکسان بن."],
@@ -52,7 +52,7 @@ function speak(t){if(!voice||!t)return;const x=t.replace(/[۝]/g,"،").replace(/
  try{if(window.NoorTTS){NoorTTS.stop&&NoorTTS.stop();NoorTTS.speak(x,"ar");return}}catch(e){}
  try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(x);u.lang="ar-SA";u.rate=slow?.7:.85;speechSynthesis.speak(u)}catch(e){}}
 function stopSpeak(){stopAud();try{window.NoorTTS?NoorTTS.stop():speechSynthesis.cancel()}catch(e){}}
-function show(n,animate=true){clearTimeout(holdT);i=Math.max(0,Math.min(ST.length-1,n));const s=ST[i];
+function show(n,animate=true,early=false){clearTimeout(holdT);i=Math.max(0,Math.min(ST.length-1,n));const s=ST[i];
  $("#rak").textContent=s[1]===1?"ڕکاتی یەکەم":"ڕکاتی دووەم";$("#no").textContent=KD(i+1)+" / "+KD(ST.length);
  $("#tt").textContent=s[2];$("#ar").textContent=s[3];$("#ar").hidden=!s[3];$("#ku").textContent=s[4];
  $("#bar").style.width=((i+1)/ST.length*100)+"%";
@@ -65,9 +65,10 @@ function show(n,animate=true){clearTimeout(holdT);i=Math.max(0,Math.min(ST.lengt
  const LOW=new Set(["sit","tash","salR","salL","sujud","kneel"]);const via=s[5]||(LOW.has(curK)!==LOW.has(s[0])?"kneel":null);curK=s[0];
  if(!animate){cur=tgt;draw(cur);return}
  stopSpeak();
+ if(early){after();if(via)moveTo(PS[via],dur*.8,()=>moveTo(tgt,dur*.9,()=>{}));else moveTo(tgt,dur,()=>{});return}
  if(via)moveTo(PS[via],dur*.8,()=>moveTo(tgt,dur*.9,after));else moveTo(tgt,dur,after)}
 function btn(){$("#play").innerHTML=play?"⏸ وەستان":"▶ دەستپێکردن";$("#play").classList.toggle("on",play)}
-$("#play").onclick=()=>{unlock();play=!play;btn();if(play){if(i>=ST.length-1)show(0);else show(i)}else{clearTimeout(holdT);stopSpeak()}};
+$("#play").onclick=()=>{unlock();play=!play;btn();if(play){if(i===0||i>=ST.length-1)show(1,true,true);else show(i)}else{clearTimeout(holdT);stopSpeak()}};
 $("#prev").onclick=()=>{unlock();play=false;btn();show(i-1)};
 $("#next").onclick=()=>{unlock();play=false;btn();show(i+1)};
 $("#slow").onclick=()=>{slow=slow?0:1;localStorage.setItem("pa_slow",slow);$("#slow").setAttribute("aria-pressed",!!slow)};
