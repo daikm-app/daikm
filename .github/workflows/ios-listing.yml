@@ -1,0 +1,34 @@
+name: iPhone app — fill App Store page
+on:
+  workflow_dispatch:
+  push:
+    paths: [ "ios/asc/run.txt" ]
+permissions:
+  contents: write
+jobs:
+  fill:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fill listing via App Store Connect API
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+        run: |
+          pip install -q pyjwt cryptography requests
+          mkdir -p ~/private_keys
+          printf '%s\n' "$ASC_KEY_P8" > ~/private_keys/AuthKey_${ASC_KEY_ID}.p8
+          python3 ios/asc/fill.py
+      - name: Remove key
+        if: always()
+        run: rm -rf ~/private_keys
+      - name: Save result
+        if: always()
+        run: |
+          mkdir -p /tmp/res && cd /tmp/res
+          echo "${{ job.status }} run ${{ github.run_number }}" > status.txt
+          cp /tmp/asc.log asc.txt 2>/dev/null || true
+          git init -q && git checkout -q -b ci-asc
+          git add -A && git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm "asc ${{ github.run_number }}"
+          git push -qf "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" ci-asc
