@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ckb" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>دایکم — Daikm</title>
+<meta name="description" content="قورئان، کاتەکانی نوێژ، فەرموودە و زیکر — بێبەرامبەر و بێ ڕیکلام. Quran, prayer times, hadith & adhkar — free, no ads.">
+<meta property="og:title" content="دایکم — Daikm">
+<meta property="og:description" content="قورئان، کاتەکانی نوێژ، فەرموودە و زیکر — بێبەرامبەر و بێ ڕیکلام · ئەندرۆید و ئایفۆن">
+<meta property="og:image" content="https://daikm-app.github.io/daikm/icon-512.png">
+<meta property="og:url" content="https://daikm-app.github.io/daikm/get/">
+<meta name="theme-color" content="#0e4a52">
+<link rel="icon" href="../icon-192.png">
+<style>
+:root{--bg:#f3efe7;--fg:#1d2b2b;--mut:#6f6a5e;--card:#fffdf8;--line:#e2dccf;--teal:#0e4a52;--gold:#c99a3b}
+@media (prefers-color-scheme:dark){:root{--bg:#10181a;--fg:#eef2f0;--mut:#9aa6a4;--card:#1a2427;--line:#2c3a3d}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:"Noto Naskh Arabic",Vazirmatn,Tahoma,sans-serif;padding:max(18px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) 24px max(16px,env(safe-area-inset-left))}
+.w{max-width:520px;margin:0 auto;text-align:center}
+.logo{width:110px;height:110px;border-radius:50%;border:4px solid var(--gold);box-shadow:0 6px 18px #0003;margin-top:8px}
+h1{margin:10px 0 2px;font-size:34px;color:var(--teal)}
+@media (prefers-color-scheme:dark){h1{color:#7fd0c8}}
+.tag{color:var(--mut);margin:0 0 18px;line-height:1.8}
+.msg{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;margin-bottom:16px;font-size:15px}
+.btns{display:flex;flex-direction:column;gap:10px}
+a.b{display:flex;align-items:center;justify-content:center;gap:10px;text-decoration:none;border-radius:16px;padding:14px;font-weight:700;font-size:17px;color:#fff;background:var(--teal)}
+a.b.ios{background:#111}
+a.b small{font-weight:400;opacity:.8;font-size:13px}
+.qrs{display:grid;grid-template-columns:1fr;gap:14px;margin-top:20px}
+.q{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px}
+.q .img{width:200px;height:200px;margin:8px auto;background:#fff;padding:8px;border-radius:10px}
+.q .img img{width:100%;height:100%;display:block;image-rendering:pixelated}
+.ios-help{display:none;text-align:right;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 16px;margin-top:14px;line-height:1.9}
+.foot{color:var(--mut);font-size:12px;margin-top:22px}
+</style>
+</head>
+<body>
+<div class="w">
+ <img class="logo" src="../icon-512.png" alt="">
+ <h1>دایکم</h1>
+ <p class="tag" id="tag">قورئان، کاتەکانی نوێژ، فەرموودە و زیکر<br>بێبەرامبەر · بێ ڕیکلام · ٢١ زمان</p>
+ <div class="msg" id="msg">…</div>
+ <div class="btns">
+  <a class="b" id="and" href="https://play.google.com/store/apps/details?id=com.daikm">🤖 ئەندرۆید <small>Google Play</small></a>
+  <a class="b ios" id="ios" href="../">🍎 ئایفۆن و iPad <small id="iosSub">وەشانی وێب</small></a>
+ </div>
+ <div class="ios-help" id="help">
+  <b>بۆ دانانی لەسەر شاشەی ئایفۆن:</b><br>
+  ١. لە Safari بیکەرەوە<br>
+  ٢. لە دوگمەی هاوبەشکردن <b>⬆️</b> بدە<br>
+  ٣. <b>Add to Home Screen</b> هەڵبژێرە
+ </div>
+ <div class="qrs">
+  <div class="q"><b>بە مۆبایل سکانی بکە</b><div class="img" id="qr"></div><div style="color:var(--mut);font-size:13px">ئەندرۆید و ئایفۆن — یەک کۆد</div></div>
+ </div>
+ <p class="foot">daikm-app.github.io/daikm/get</p>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script>
+// ---- change this ONE line when Apple approves the app ----
+var IOS_LIVE = false, IOS_URL = "https://apps.apple.com/app/id6843467354";
+var PLAY = "https://play.google.com/store/apps/details?id=com.daikm", WEB = "https://daikm-app.github.io/daikm/";
+var ua = navigator.userAgent || "", isAnd = /Android/i.test(ua),
+    isIOS = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+var stay = /[?&]stay/.test(location.search);
+var msg = document.getElementById("msg"), iosA = document.getElementById("ios");
+if (IOS_LIVE) { iosA.href = IOS_URL; document.getElementById("iosSub").textContent = "App Store"; }
+if (isAnd) {
+  msg.textContent = "دەچێتە Google Play…";
+  if (!stay) setTimeout(function(){ location.href = PLAY; }, 600);
+} else if (isIOS) {
+  if (IOS_LIVE) { msg.textContent = "دەچێتە App Store…"; if (!stay) setTimeout(function(){ location.href = IOS_URL; }, 600); }
+  else { msg.innerHTML = "وەشانی ئایفۆن بەم زووانە لە App Store دەبێت.<br>ئێستا وەشانی وێب بەکاربهێنە 👇"; document.getElementById("help").style.display = "block"; }
+} else {
+  msg.textContent = "بە مۆبایلەکەت کۆدەکە سکان بکە، یان یەکێک لە دوگمەکان هەڵبژێرە.";
+}
+try { var q = qrcode(0, "M"); q.addData("https://daikm-app.github.io/daikm/get/"); q.make();
+  document.getElementById("qr").innerHTML = q.createImgTag(6, 0); } catch (e) {}
+</script>
+</body>
+</html>
