@@ -55,9 +55,9 @@ const hm=m=>{m=((m%1440)+1440)%1440;let h=Math.floor(m/60),mi=Math.floor(m%60);c
 function nowMin(){const d=new Date();if(mode==="live")return d.getHours()*60+d.getMinutes()+d.getSeconds()/60;if(mode==="fast")return (fastStart+(performance.now()/1000)*48)%1440;return simT}
 const rnd=(s=>()=>(s=(s*16807)%2147483647)/2147483647)(42);
 const stars=Array.from({length:110},()=>({x:rnd()*W,y:rnd()*H*.62,r:.8+rnd()*2.2,p:rnd()*6.28,s:.6+rnd()*1.6}));
-const clouds=Array.from({length:6},(_,i)=>({x:rnd()*W,y:80+rnd()*300,s:4+rnd()*8,w:120+rnd()*120}));
+const clouds=Array.from({length:6},(_,i)=>({x:rnd()*W,y:150+rnd()*90,s:4+rnd()*8,w:120+rnd()*120}));
 let shoot=null;
-function skyCols(m){const K=[[0,[8,14,40],[20,24,60]],[300,[10,16,48],[30,30,70]],[345,[45,40,95],[200,110,120]],[415,[120,170,230],[255,190,140]],[480,[90,160,230],[190,225,250]],[900,[80,150,225],[200,230,250]],[985,[90,110,190],[250,170,110]],[1020,[60,45,100],[230,110,90]],[1070,[20,22,60],[60,40,90]],[1140,[8,14,40],[20,24,60]],[1440,[8,14,40],[20,24,60]]];
+function skyCols(m){const K=[[0,[8,14,40],[20,24,60]],[300,[10,16,48],[30,30,70]],[345,[40,36,90],[150,80,110]],[415,[40,90,160],[200,120,90]],[480,[28,92,160],[40,120,170]],[900,[26,88,155],[40,118,165]],[985,[45,70,140],[200,110,80]],[1020,[50,35,90],[170,80,70]],[1070,[20,22,60],[60,40,90]],[1140,[8,14,40],[20,24,60]],[1440,[8,14,40],[20,24,60]]];
  for(let i=0;i<K.length-1;i++)if(m>=K[i][0]&&m<=K[i+1][0]){const t=(m-K[i][0])/(K[i+1][0]-K[i][0]),f=(a,b)=>a.map((v,j)=>Math.round(v+(b[j]-v)*t));return[f(K[i][1],K[i+1][1]),f(K[i][2],K[i+1][2])]}return[[8,14,40],[20,24,60]]}
 const rgb=a=>`rgb(${a.join()})`;
 function nextP(m){for(const p of P)if(p[1]>m)return p;return P[0]}
@@ -71,7 +71,7 @@ function frame(now){const m=nowMin(),T=now/1000;tx+=(tiltX-tx)*.05;ty+=(tiltY-ty
   if(!shoot&&Math.random()<.004)shoot={x:100+Math.random()*500,y:40+Math.random()*200,t:0};
   if(shoot){shoot.t+=.025;const L=shoot.t;x.strokeStyle=`rgba(255,255,255,${(1-L)*night})`;x.lineWidth=3;x.beginPath();x.moveTo(shoot.x+L*260,shoot.y+L*110);x.lineTo(shoot.x+L*260-90,shoot.y+L*110-38);x.stroke();if(L>=1)shoot=null}}
  // clouds by day
- const day=1-night;if(day>0)clouds.forEach(c=>{c.x-=c.s*.03;if(c.x<-c.w*2)c.x=W+c.w;x.fillStyle=`rgba(255,255,255,${.55*day})`;x.beginPath();x.ellipse(c.x+tx*10,c.y,c.w,c.w*.28,0,0,7);x.ellipse(c.x+c.w*.5+tx*10,c.y-18,c.w*.6,c.w*.25,0,0,7);x.fill()});
+ const day=1-night;if(day>0)clouds.forEach(c=>{c.x-=c.s*.03;if(c.x<-c.w*2)c.x=W+c.w;x.fillStyle=`rgba(255,255,255,${.28*day})`;x.beginPath();x.ellipse(c.x+tx*10,c.y,c.w,c.w*.28,0,0,7);x.ellipse(c.x+c.w*.5+tx*10,c.y-18,c.w*.6,c.w*.25,0,0,7);x.fill()});
  // arc + sun/moon
  const ax=390,ay=1080,R=330,a0=Math.PI*1.18,a1=Math.PI*1.82;
  x.setLineDash([8,10]);x.strokeStyle="rgba(255,255,255,.45)";x.lineWidth=3;x.beginPath();for(let i=0;i<=40;i++){const q=i/40,X=110+560*q,Y=905-115*Math.sin(Math.PI*q);i?x.lineTo(X,Y):x.moveTo(X,Y)}x.stroke();x.setLineDash([]);
@@ -88,6 +88,8 @@ function frame(now){const m=nowMin(),T=now/1000;tx+=(tiltX-tx)*.05;ty+=(tiltY-ty
  if(near){const r=(T*90)%300;x.strokeStyle=`rgba(255,220,140,${1-r/300})`;x.lineWidth=3;x.beginPath();x.ellipse(390,600,120+r,80+r*.6,0,0,7);x.stroke()}
  // silhouette
  x.fillStyle="rgba(5,10,30,.55)";x.beginPath();x.moveTo(0,H);x.lineTo(0,960);x.quadraticCurveTo(80,900,140,960);x.lineTo(140,H);x.fill();x.fillRect(560,930,40,190);x.beginPath();x.moveTo(560,930);x.lineTo(580,880);x.lineTo(600,930);x.fill();
+ {const sg=x.createLinearGradient(0,H*.68,0,H);sg.addColorStop(0,"rgba(4,14,30,0)");sg.addColorStop(1,"rgba(4,14,30,.65)");x.fillStyle=sg;x.fillRect(0,H*.68,W,H*.32);
+  const rg=x.createRadialGradient(390,470,40,390,470,330);rg.addColorStop(0,`rgba(4,14,30,${.18+.22*day})`);rg.addColorStop(1,"rgba(4,14,30,0)");x.fillStyle=rg;x.fillRect(0,150,W,650);}
  // ramadan lanterns
  if(ram){[[150,0],[390,1],[630,2]].forEach(([lx,i])=>{const sw=Math.sin(T*1.2+i)*.12;x.save();x.translate(lx,0);x.rotate(sw);x.strokeStyle="#c99a3b";x.lineWidth=2;x.beginPath();x.moveTo(0,0);x.lineTo(0,120);x.stroke();const lg=x.createRadialGradient(0,150,4,0,150,70);lg.addColorStop(0,"rgba(255,200,100,.7)");lg.addColorStop(1,"rgba(255,200,100,0)");x.fillStyle=lg;x.beginPath();x.arc(0,150,70,0,7);x.fill();x.fillStyle="#d9a441";x.beginPath();x.moveTo(-18,125);x.lineTo(18,125);x.lineTo(24,170);x.lineTo(0,188);x.lineTo(-24,170);x.closePath();x.fill();x.fillStyle="#ffe7a8";x.fillRect(-9,138,18,26);x.restore()})}
  // UI
