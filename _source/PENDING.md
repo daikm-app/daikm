@@ -147,3 +147,4 @@
   • دعاء للوالدين → warm house light at dusk
   • default/other → calm sky.
   Respect reduce-motion & elderly mode (static image). ALSO BUG in same screen: the yellow «سفرکردنەوە» (reset) pill OVERLAPS the big orange count button → move reset to a small separate button (top corner of the counter or below it) — see C3 no-overlap rule.
+- C12b tasbih button feedback: soft SOUND per scene on every tap (rain → water drop, tree → wooden tick, flowers → soft bell, stars → tiny chime, birds → chirp, lamps → warm tick) + light HAPTIC (10–15 ms; native Vibrator/UIImpactFeedbackGenerator .light); on reaching the target: gentle 3-note chime + double vibration. Both toggles (🔊 / 📳) beside the counter, remembered. Approved demo: _source/mockups/tasbih.html (artifact "Daikm — دیمەنەکانی تەسبیح"). Today slider demo: _source/mockups/today.html.

@@ -1,0 +1,60 @@
+<title>Daikm — ئەمڕۆ</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+:root{--bg:#f3efe7;--fg:#1d2b2b;--mut:#7b7466;--card:#fffdf8;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121a1c;--fg:#eef2f0;--mut:#9aa6a4;--card:#1b2427;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#121a1c;--fg:#eef2f0;--mut:#9aa6a4;--card:#1b2427;color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:"Noto Naskh Arabic","Vazirmatn",Tahoma,sans-serif;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:14px}
+.wrap{max-width:420px;margin:0 auto}
+.bar{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+h2{margin:0;font-size:20px}
+.lang{display:flex;gap:6px}.lang button{border:1px solid #d8d0c2;background:var(--card);color:var(--fg);border-radius:20px;padding:4px 12px;font:inherit;font-size:13px}
+.lang button.on{background:#1e7a4a;color:#fff;border-color:#1e7a4a}
+.vp{overflow:hidden;border-radius:26px}
+.track{display:flex;transition:transform .8s cubic-bezier(.65,0,.35,1)}
+.c{flex:0 0 100%;box-sizing:border-box;padding:0 2px}
+.in{height:300px;border-radius:26px;color:#fff;padding:20px 20px 16px;box-sizing:border-box;display:flex;flex-direction:column;gap:8px;box-shadow:0 8px 20px #0002}
+.t{font-weight:700;font-size:18px}.s{opacity:.85;font-size:13px}
+.m{font-size:17px;line-height:1.75;flex:1;display:flex;align-items:center}
+.src{font-size:12px;opacity:.75;border-top:1px dashed #fff6;padding-top:6px}
+.btns{display:flex;gap:8px}.btns span{flex:1;text-align:center;border-radius:14px;padding:9px 4px;font-weight:700;font-size:14px;background:#fff;color:#123}
+.btns span.o{background:#fff2;color:#fff;border:1px solid #fff7}
+.dots{display:flex;justify-content:center;gap:7px;margin-top:14px}
+.dots i{height:8px;width:8px;border-radius:8px;opacity:.35;transition:all .5s}
+.dots i.on{width:28px;opacity:1}
+.note{color:var(--mut);font-size:13px;text-align:center;margin-top:14px;line-height:1.7}
+</style>
+<div class="wrap" id="w">
+ <div class="bar"><h2 id="h">☀️ ئەمڕۆ</h2><div class="lang"><button class="on" data-l="ku">کوردی</button><button data-l="en">English</button></div></div>
+ <div class="vp" id="vp"><div class="track" id="tr"></div></div>
+ <div class="dots" id="dots"></div>
+ <p class="note" id="note">خۆی دەڕوات هەر ٦ چرکە · دەست لێبدە بۆ ڕاگرتن</p>
+</div>
+<script>
+const C={ku:[
+ ["#1f7a78","🌙 سورەتی مولک پێش خەوتن","🔥 ٣ شەو لە سەر یەک","«سورەتێک لە قورئان سی ئایەتە، تکای بۆ پیاوێک کرد تا لێی خۆشبوو»","الترمذي ٢٨٩١",["📖 خوێندنەوە","✓ خوێندمەوە"]],
+ ["#4b3a9a","📝 ئەمڕۆ چیت کرد؟","لێپرسینەوەی ڕۆژانە","لاپەڕەکانی قورئان، زیکری بەیانی و ئێوارە و کارە چاکەکانی ئەمڕۆت تۆمار بکە","",["🧾 لێپرسینەوە"]],
+ ["#b8691e","☀️ زیکری ئێستا","زیکری ئێوارە · ٢٩","چەند خولەکێک زیکر بۆ پاراستن و ئارامی دڵ و بەرەکەتی ڕۆژەکەت","حصن المسلم",["▶ دەستپێکردن"]],
+ ["#2d7a4b","📖 ئایەتی ڕۆژ","البقرة ١٥٢","﴿فَاذْكُرُونِي أَذْكُرْكُمْ وَاشْكُرُوا لِي وَلَا تَكْفُرُونِ﴾","یادم بکەن یادتان دەکەم، سوپاسم بکەن و ناسوپاسی مەکەن",["🔊 گوێگرتن","🔗 هاوبەشکردن"]],
+ ["#2f56a6","💬 فەرموودەی ڕۆژ","ڕەوشت","«الكَلِمَةُ الطَّيِّبَةُ صَدَقَةٌ» — قسەی خۆش خێرە","البخاري ٢٩٨٩ · مسلم ١٠٠٩",["🔗 هاوبەشکردن"]]],
+en:[
+ ["#1f7a78","🌙 Surah al-Mulk before sleep","🔥 3 nights in a row","“A surah of thirty verses interceded for a man until he was forgiven.”","Tirmidhi 2891",["📖 Read","✓ I read it"]],
+ ["#4b3a9a","📝 What did you do today?","Daily self-review","Log your Quran pages, morning and evening adhkar and today's good deeds.","",["🧾 Self-review"]],
+ ["#b8691e","☀️ Adhkar for now","Evening adhkar · 29","A few minutes of dhikr for protection, a calm heart and a blessed day.","Hisn al-Muslim",["▶ Start"]],
+ ["#2d7a4b","📖 Verse of the day","Al-Baqarah 152","﴿فَاذْكُرُونِي أَذْكُرْكُمْ وَاشْكُرُوا لِي وَلَا تَكْفُرُونِ﴾","Remember Me; I will remember you. Be grateful to Me.",["🔊 Listen","🔗 Share"]],
+ ["#2f56a6","💬 Hadith of the day","Manners","“A good word is charity.”","Bukhari 2989 · Muslim 1009",["🔗 Share"]]]};
+let L="ku",i=0,timer=null,pausedUntil=0;
+const tr=document.getElementById('tr'),dots=document.getElementById('dots'),w=document.getElementById('w');
+function build(){const rtl=L==="ku";document.documentElement.dir=rtl?"rtl":"ltr";document.documentElement.lang=L;
+ document.getElementById('h').textContent=rtl?"☀️ ئەمڕۆ":"☀️ Today";
+ document.getElementById('note').textContent=rtl?"خۆی دەڕوات هەر ٦ چرکە · لە چەپەوە بۆ ڕاست · دەست لێبدە بۆ ڕاگرتن":"Auto-slides every 6 s · right to left · tap to pause";
+ tr.innerHTML=C[L].map(c=>`<div class="c"><div class="in" style="background:linear-gradient(135deg,${c[0]},${c[0]}cc)"><div class="t">${c[1]}</div><div class="s">${c[2]}</div><div class="m">${c[3]}</div>${c[4]?`<div class="src">${c[4]}</div>`:""}<div class="btns">${c[5].map((b,k)=>`<span class="${k?'o':''}">${b}</span>`).join("")}</div></div></div>`).join("");
+ dots.innerHTML=C[L].map(c=>`<i style="background:${c[0]}"></i>`).join("");i=0;go(0)}
+function go(n){i=(n+C[L].length)%C[L].length;const rtl=L==="ku";tr.style.transform=`translateX(${(rtl?1:-1)*i*100}%)`;[...dots.children].forEach((d,k)=>d.classList.toggle('on',k===i))}
+function tick(){if(Date.now()<pausedUntil||document.hidden)return;go(i+1)}
+timer=setInterval(tick,6000);
+document.getElementById('vp').addEventListener('pointerdown',()=>{pausedUntil=Date.now()+10000});
+dots.addEventListener('click',e=>{const k=[...dots.children].indexOf(e.target);if(k>=0){pausedUntil=Date.now()+10000;go(k)}});
+document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.lang button').forEach(x=>x.classList.toggle('on',x===b));L=b.dataset.l;build()});
+build();
+</script>
