@@ -71,12 +71,7 @@ def upload_set(dtype,files):
         log('shot',dtype,os.path.basename(f))
 upload_set('APP_IPHONE_67',sorted(glob.glob('ios/asc/shots/iphone/*.png')))
 upload_set('APP_IPAD_PRO_3GEN_129',sorted(glob.glob('ios/asc/shots/ipad/*.png')))
-# list display types present + try duo guesses
-for g in ['APP_IPHONE_DUO','APP_IPHONE_FOLD','APP_IPHONE_FOLDABLE']:
-    r=req('POST','/appScreenshotSets',{'data':{'type':'appScreenshotSets','attributes':{'screenshotDisplayType':g},'relationships':{'appStoreVersionLocalization':{'data':{'type':'appStoreVersionLocalizations','id':LID}}}}})
-    if r:
-        log('duo type',g);req('DELETE',f'/appScreenshotSets/{r["data"]["id"]}')
-        upload_set(g,sorted(glob.glob('ios/asc/shots/duo/*.png')));break
+upload_set('APP_IPHONE_DUO',sorted(glob.glob('ios/asc/shots/duo/*.png')))
 time.sleep(20)
 for x in req('GET',f'/appStoreVersionLocalizations/{LID}/appScreenshotSets?include=appScreenshots')['data']:
     log('SET',x['attributes']['screenshotDisplayType'])
