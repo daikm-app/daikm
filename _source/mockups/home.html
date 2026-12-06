@@ -1,0 +1,112 @@
+<title>Daikm — ماڵەوەی جووڵاو</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+:root{--bg:#f3efe7;--fg:#1d2b2b;--mut:#7b7466;--card:#fffdf8;--line:#e2dccf;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1416;--fg:#eef2f0;--mut:#9aa6a4;--card:#1a2427;--line:#2c3a3d;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e1416;--fg:#eef2f0;--mut:#9aa6a4;--card:#1a2427;--line:#2c3a3d;color-scheme:dark}
+html{direction:rtl}
+body{background:var(--bg);color:var(--fg);font-family:"Noto Naskh Arabic",Vazirmatn,Tahoma,sans-serif;padding-left:max(12px,env(safe-area-inset-left,0px));padding-right:max(12px,env(safe-area-inset-right,0px));padding-block:10px}
+.w{max-width:440px;margin:0 auto}
+.hero{position:relative;border-radius:0 0 34px 34px;overflow:hidden;box-shadow:0 10px 24px #0003;touch-action:pan-y}
+canvas{display:block;width:100%;aspect-ratio:390/560}
+.ui{position:absolute;inset:0;pointer-events:none;color:#fff;text-align:center;text-shadow:0 1px 3px #0008,0 0 12px #0005}
+.clock{position:absolute;top:13%;left:50%;transform:translateX(-50%);border:1.5px solid #c99a3b99;border-radius:30px;padding:2px 22px;background:#0006;font:700 32px/1.3 Tahoma,sans-serif;color:#ffd77a;white-space:nowrap}
+.clock small{font-size:15px}
+.nx{position:absolute;top:30%;width:100%;font-size:14px;opacity:.9}
+.pn{position:absolute;top:34%;width:100%;font-size:44px;font-weight:700;text-shadow:0 2px 10px #0006}
+.pt{position:absolute;top:45%;width:100%;font:700 28px Tahoma,sans-serif;color:#ffd77a}
+.left{position:absolute;top:53%;width:100%;font-size:15px;opacity:.9}
+.title{position:absolute;top:2.5%;right:6%;font-size:30px;font-weight:700}
+.row{position:absolute;bottom:3%;left:3%;right:3%;display:flex;justify-content:space-between;font-size:12px}
+.row div{flex:1;padding:6px 0;border-radius:12px}
+.row b{display:block;font:700 14px Tahoma,sans-serif;margin-top:2px}
+.row .on{background:#c99a3b;color:#1d1405}
+.ctl{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px 14px;margin-top:14px}
+.ctl label{display:flex;justify-content:space-between;font-size:14px;margin-bottom:6px}
+input[type=range]{width:100%;accent-color:#c99a3b}
+.bt{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.bt button{border:1.3px solid var(--line);background:var(--card);color:var(--fg);border-radius:18px;padding:6px 12px;font:inherit;font-size:13px}
+.bt button.on{background:#1e7a4a;color:#fff;border-color:#1e7a4a}
+.note{color:var(--mut);font-size:12.5px;line-height:1.8;margin-top:8px}
+</style>
+<div class="w">
+ <div class="hero" id="hero"><canvas id="cv" width="780" height="1120"></canvas>
+  <div class="ui">
+   <div class="title">دایکم</div>
+   <div class="clock" id="clk"></div>
+   <div class="nx">نوێژی داهاتوو · سلێمانی</div>
+   <div class="pn" id="pn"></div><div class="pt" id="pt"></div><div class="left" id="left"></div>
+   <div class="row" id="row"></div>
+  </div>
+ </div>
+ <div class="ctl">
+  <label><span>⏱ کات (بۆ پیشاندان)</span><b id="tl"></b></label>
+  <input type="range" id="t" min="0" max="1439" step="1">
+  <div class="bt"><button id="live" class="on">🕐 کاتی ڕاستەقینە</button><button id="fast">⏩ ڕۆژێک لە ٣٠ چرکەدا</button><button id="near">🕌 ١٥ خولەک بۆ نوێژ</button><button id="ram">🏮 ڕەمەزان</button></div>
+  <p class="note">ئاسمان بەپێی کات دەگۆڕێت · خۆر و مانگ لەسەر کەوانەکە دەجووڵێن · مانگ شێوەی ڕاستەقینەی ئەمشەوە · ئەستێرە دەدرەوشێنەوە · مۆبایلەکە کەمێک بجووڵێنە یان پەنجە بخشێنە بۆ قووڵایی</p>
+ </div>
+</div>
+<script>
+const P=[["بەیانی",329],["خۆرهەڵات",415],["نیوەڕۆ",717],["عەسر",868],["ئێوارە",1014],["خەوتنان",1094]];
+const cv=document.getElementById('cv'),x=cv.getContext('2d'),W=780,H=1120;
+let mode="live",simT=0,fastStart=0,nearOn=false,ram=false,tiltX=0,tiltY=0,tx=0,ty=0;
+const AR=[n=>n.toString().replace(/\d/g,d=>"٠١٢٣٤٥٦٧٨٩"[d])][0];
+const hm=m=>{m=((m%1440)+1440)%1440;let h=Math.floor(m/60),mi=Math.floor(m%60);const ap=h<12?"پ.ن":"د.ن";h=h%12||12;return AR(String(h).padStart(2,"0")+":"+String(mi).padStart(2,"0"))+" "+ap};
+function nowMin(){const d=new Date();if(mode==="live")return d.getHours()*60+d.getMinutes()+d.getSeconds()/60;if(mode==="fast")return (fastStart+(performance.now()/1000)*48)%1440;return simT}
+const rnd=(s=>()=>(s=(s*16807)%2147483647)/2147483647)(42);
+const stars=Array.from({length:110},()=>({x:rnd()*W,y:rnd()*H*.62,r:.8+rnd()*2.2,p:rnd()*6.28,s:.6+rnd()*1.6}));
+const clouds=Array.from({length:6},(_,i)=>({x:rnd()*W,y:80+rnd()*300,s:4+rnd()*8,w:120+rnd()*120}));
+let shoot=null;
+function skyCols(m){const K=[[0,[8,14,40],[20,24,60]],[300,[10,16,48],[30,30,70]],[345,[45,40,95],[200,110,120]],[415,[120,170,230],[255,190,140]],[480,[90,160,230],[190,225,250]],[900,[80,150,225],[200,230,250]],[985,[90,110,190],[250,170,110]],[1020,[60,45,100],[230,110,90]],[1070,[20,22,60],[60,40,90]],[1140,[8,14,40],[20,24,60]],[1440,[8,14,40],[20,24,60]]];
+ for(let i=0;i<K.length-1;i++)if(m>=K[i][0]&&m<=K[i+1][0]){const t=(m-K[i][0])/(K[i+1][0]-K[i][0]),f=(a,b)=>a.map((v,j)=>Math.round(v+(b[j]-v)*t));return[f(K[i][1],K[i+1][1]),f(K[i][2],K[i+1][2])]}return[[8,14,40],[20,24,60]]}
+const rgb=a=>`rgb(${a.join()})`;
+function nextP(m){for(const p of P)if(p[1]>m)return p;return P[0]}
+function frame(now){const m=nowMin(),T=now/1000;tx+=(tiltX-tx)*.05;ty+=(tiltY-ty)*.05;
+ const [top,bot]=skyCols(m);const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,rgb(top));g.addColorStop(.75,rgb(bot));g.addColorStop(1,rgb(bot));x.fillStyle=g;x.fillRect(0,0,W,H);
+ const night=m<350||m>1060?1:(m<415?(415-m)/65:(m>1000?(m-1000)/60:0));
+ // pattern (parallax)
+ x.save();x.translate(tx*14,ty*10);x.strokeStyle=`rgba(201,154,59,${.07+.08*night})`;x.lineWidth=2;for(let gy=-1;gy<12;gy++)for(let gx=-1;gx<9;gx++){const cx=gx*100+50,cy=gy*100+50;x.beginPath();x.rect(cx-28,cy-28,56,56);x.stroke();x.save();x.translate(cx,cy);x.rotate(Math.PI/4);x.beginPath();x.rect(-28,-28,56,56);x.stroke();x.restore();x.beginPath();x.arc(cx,cy,12,0,7);x.stroke()}x.restore();
+ // stars
+ if(night>0){stars.forEach(s=>{const a=night*(.35+.65*(.5+.5*Math.sin(T*s.s+s.p)));x.fillStyle=`rgba(255,255,255,${a})`;x.beginPath();x.arc(s.x+tx*6,s.y+ty*4,s.r,0,7);x.fill()});
+  if(!shoot&&Math.random()<.004)shoot={x:100+Math.random()*500,y:40+Math.random()*200,t:0};
+  if(shoot){shoot.t+=.025;const L=shoot.t;x.strokeStyle=`rgba(255,255,255,${(1-L)*night})`;x.lineWidth=3;x.beginPath();x.moveTo(shoot.x+L*260,shoot.y+L*110);x.lineTo(shoot.x+L*260-90,shoot.y+L*110-38);x.stroke();if(L>=1)shoot=null}}
+ // clouds by day
+ const day=1-night;if(day>0)clouds.forEach(c=>{c.x-=c.s*.03;if(c.x<-c.w*2)c.x=W+c.w;x.fillStyle=`rgba(255,255,255,${.55*day})`;x.beginPath();x.ellipse(c.x+tx*10,c.y,c.w,c.w*.28,0,0,7);x.ellipse(c.x+c.w*.5+tx*10,c.y-18,c.w*.6,c.w*.25,0,0,7);x.fill()});
+ // arc + sun/moon
+ const ax=390,ay=1080,R=330,a0=Math.PI*1.18,a1=Math.PI*1.82;
+ x.setLineDash([8,10]);x.strokeStyle="rgba(255,255,255,.45)";x.lineWidth=3;x.beginPath();for(let i=0;i<=40;i++){const q=i/40,X=110+560*q,Y=905-115*Math.sin(Math.PI*q);i?x.lineTo(X,Y):x.moveTo(X,Y)}x.stroke();x.setLineDash([]);
+ let isSun=m>=415&&m<=1014,f=isSun?(m-415)/(1014-415):((m>1014?m-1014:m+1440-1014)/(1440-1014+415));
+ const bx=110+560*f,by=905-115*Math.sin(Math.PI*f);
+ if(isSun){const sg=x.createRadialGradient(bx,by,5,bx,by,90);sg.addColorStop(0,"rgba(255,236,170,1)");sg.addColorStop(.35,"rgba(255,200,90,.7)");sg.addColorStop(1,"rgba(255,200,90,0)");x.fillStyle=sg;x.beginPath();x.arc(bx,by,90,0,7);x.fill();x.fillStyle="#ffd34d";x.beginPath();x.arc(bx,by,26,0,7);x.fill()}
+ else{const hijriDay=27,ph=hijriDay/29.5;// waning crescent
+  const mg=x.createRadialGradient(bx,by,5,bx,by,70);mg.addColorStop(0,"rgba(255,248,210,.5)");mg.addColorStop(1,"rgba(255,248,210,0)");x.fillStyle=mg;x.beginPath();x.arc(bx,by,70,0,7);x.fill();
+  const il=(1-Math.cos(2*Math.PI*ph))/2;x.save();x.beginPath();x.arc(bx,by,26,0,7);x.clip();x.fillStyle="#fff6c8";x.fillRect(bx-30,by-30,60,60);if(il<.97){const off=Math.max(7,52*il*1.4);x.fillStyle=rgb(top);x.beginPath();x.arc(bx+(ph>.5?off:-off),by-3,26,0,7);x.fill()}x.restore()}
+ // mihrab arch
+ const near=nearOn||((nextP(m)[1]-m+1440)%1440<=15);const br=near?.55+.45*Math.sin(T*2.2):0;
+ x.lineWidth=7;x.strokeStyle=`rgba(201,154,59,${.85})`;if(near){x.shadowColor="rgba(255,210,120,.9)";x.shadowBlur=20+30*br}
+ x.beginPath();x.moveTo(60,900);x.lineTo(60,520);x.bezierCurveTo(60,380,250,360,390,260);x.bezierCurveTo(530,360,720,380,720,520);x.lineTo(720,900);x.stroke();x.shadowBlur=0;
+ if(near){const r=(T*90)%300;x.strokeStyle=`rgba(255,220,140,${1-r/300})`;x.lineWidth=3;x.beginPath();x.ellipse(390,600,120+r,80+r*.6,0,0,7);x.stroke()}
+ // silhouette
+ x.fillStyle="rgba(5,10,30,.55)";x.beginPath();x.moveTo(0,H);x.lineTo(0,960);x.quadraticCurveTo(80,900,140,960);x.lineTo(140,H);x.fill();x.fillRect(560,930,40,190);x.beginPath();x.moveTo(560,930);x.lineTo(580,880);x.lineTo(600,930);x.fill();
+ // ramadan lanterns
+ if(ram){[[150,0],[390,1],[630,2]].forEach(([lx,i])=>{const sw=Math.sin(T*1.2+i)*.12;x.save();x.translate(lx,0);x.rotate(sw);x.strokeStyle="#c99a3b";x.lineWidth=2;x.beginPath();x.moveTo(0,0);x.lineTo(0,120);x.stroke();const lg=x.createRadialGradient(0,150,4,0,150,70);lg.addColorStop(0,"rgba(255,200,100,.7)");lg.addColorStop(1,"rgba(255,200,100,0)");x.fillStyle=lg;x.beginPath();x.arc(0,150,70,0,7);x.fill();x.fillStyle="#d9a441";x.beginPath();x.moveTo(-18,125);x.lineTo(18,125);x.lineTo(24,170);x.lineTo(0,188);x.lineTo(-24,170);x.closePath();x.fill();x.fillStyle="#ffe7a8";x.fillRect(-9,138,18,26);x.restore()})}
+ // UI
+ const np=nextP(m),left=(np[1]-m+1440)%1440;
+ document.getElementById('clk').innerHTML=hm(m).replace(/ (.+)$/,' <small>$1</small>');
+ document.getElementById('pn').textContent=np[0];document.getElementById('pt').textContent=hm(np[1]);
+ document.getElementById('left').textContent="ماوە "+AR(Math.floor(left/60)+":"+String(Math.floor(left%60)).padStart(2,"0"));
+ document.getElementById('row').innerHTML=P.map(p=>`<div class="${p===np?'on':''}">${p[0]}<b>${hm(p[1]).split(" ")[0]}</b></div>`).join("");
+ document.getElementById('tl').textContent=hm(m);if(mode!=="sim")document.getElementById('t').value=Math.floor(m);
+ requestAnimationFrame(frame)}
+const bt=id=>document.getElementById(id);
+function setMode(md){mode=md;["live","fast"].forEach(k=>bt(k).classList.toggle('on',k===md))}
+bt('t').oninput=e=>{simT=+e.target.value;setMode("sim")};
+bt('live').onclick=()=>setMode("live");
+bt('fast').onclick=()=>{fastStart=(nowMin()-(performance.now()/1000)*48+1440*100)%1440;setMode("fast")};
+bt('near').onclick=()=>{nearOn=!nearOn;bt('near').classList.toggle('on',nearOn)};
+bt('ram').onclick=()=>{ram=!ram;bt('ram').classList.toggle('on',ram)};
+window.addEventListener('deviceorientation',e=>{if(e.gamma!=null){tiltX=Math.max(-1,Math.min(1,e.gamma/25));tiltY=Math.max(-1,Math.min(1,(e.beta-45)/25))}});
+const hero=bt('hero');hero.addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect();tiltX=((e.clientX-r.left)/r.width-.5)*2;tiltY=((e.clientY-r.top)/r.height-.5)*2});
+hero.addEventListener('pointerleave',()=>{tiltX=tiltY=0});
+requestAnimationFrame(frame);
+</script>
