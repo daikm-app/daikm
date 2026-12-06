@@ -135,3 +135,15 @@
   1. HIJRI DATE ADJUST ±1/±2 days in Settings (manual), plus optional "follow official announcement" (Kurdistan Region Ministry of Endowments) — affects Ramadan mode, Eid, white days, all Hijri displays, widget & notifications.
   4. PLAY STORE LISTING in more languages: add translated title/short/full description + localized screenshots for tr, fa, id, ur(if app has), ar (exists), de, fr, es, bn, hi, so, uz, ha, bs, sq… (app's 21 languages) — prepare text files + screenshots per language.
   5. REVIEW REPLIES: ready-made polite reply templates (ku/ar/en) for Play reviews; user replies himself (Play Console → Ratings and reviews).
+- C12 TASBIH SCENES (user, 7 Dec: "why is it the same animation for every dhikr?"): give EVERY dhikr its own animated scene linked to its meaning, original art (SVG/canvas, light, offline), with the evidence shown small under it; scene GROWS with the count (progress = more rain / more flowers / more light):
+  • سبحان الله → night sky, stars appear one by one (الإسراء ٤٤ «وإن من شيء إلا يسبح بحمده»)
+  • الحمد لله → sunrise over fields, flowers open
+  • الله أكبر → vast mountains, sky widens/clouds part
+  • لا إله إلا الله → a good tree grows, leaves per count (إبراهيم ٢٤ «كشجرة طيبة»)
+  • أستغفر الله → rain on dry land → rivers & gardens (نوح ١٠–١٢)
+  • صلاة على النبي ﷺ → palm grove, soft lanterns / light (no buildings/faces)
+  • لا حول ولا قوة إلا بالله → ship steady on waves / strong mountain
+  • سبحان الله وبحمده → birds flying across sky
+  • دعاء للوالدين → warm house light at dusk
+  • default/other → calm sky.
+  Respect reduce-motion & elderly mode (static image). ALSO BUG in same screen: the yellow «سفرکردنەوە» (reset) pill OVERLAPS the big orange count button → move reset to a small separate button (top corner of the counter or below it) — see C3 no-overlap rule.
