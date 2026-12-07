@@ -1,0 +1,52 @@
+Hello App Review team,
+
+Thank you for reviewing Daikm. Here is the requested information.
+
+1. Screen recording
+A screen recording made on a physical iPhone (latest iOS) is attached / linked here: [VIDEO LINK]
+It starts from launching the app and shows the typical flow: language choice, home screen with prayer times, Quran reading and recitation playback, the age-stage lessons, the animated prayer lesson, adhkar with counter, the library, and settings.
+Daikm has NO account registration, NO login, NO user-generated content, and NO paid content or In-App Purchases.
+
+2. Purpose and target audience
+Daikm is a free, non-commercial Islamic learning app made as an ongoing charity in memory of the developer's late mother. It is for Muslims of all ages (from young children to the elderly), mainly Kurdish speakers, and is available in 21 interface languages.
+Problem it solves: people usually need several separate apps for prayer times, the Quran, daily remembrances (adhkar) and basic religious learning. Daikm puts these in one simple, ad-free app that works offline for most features, organised by age stage (2–5, 6–11, 12–17, 18–59, 60+), with large text and accessibility options for elderly and low-vision users.
+
+3. How to use the main features (no login or sample files needed)
+- Launch the app → choose a language → choose a city (or allow location, optional).
+- Home: today's prayer times, countdown to the next prayer, Hijri/Gregorian date, daily cards.
+- Quran tab: read the Mushaf, tap a verse to play recitation, translations and tafsir.
+- Prayer tab: prayer times, adhan settings, Qibla compass, animated "how to pray" lesson.
+- Stages tab: lessons and quizzes by age group.
+- Library: hadith, adhkar (with tasbih counter), stories of the prophets, duas, tools (zakat and inheritance calculators).
+- Settings: language, theme, font size, accessibility modes, notifications.
+Location and notification permissions are optional; the app works fully without them (the user can pick a city manually).
+
+4. External services used
+- GitHub Pages (daikm-app.github.io) – hosts the app's static files and some audio (no user data).
+- mp3quran.net and everyayah.com – public Quran recitation audio streams.
+- QuranEnc.com and HadeethEnc.com – translations of the Quran and hadith (loaded with attribution).
+- cdn.islamic.network / cdn.jsdelivr.net – static Quran data and fonts.
+- OpenStreetMap / Overpass API – to show nearby mosques when the user asks (optional).
+- Google Maps links – only to open directions in an external map app when the user taps them.
+- cdn.jsdelivr.net (GitHub) – serves the Hisn al-Muslim adhkar recordings.
+No analytics, no advertising, no authentication service, no payment processor, no AI service. No personal data is collected or sent to any server (see privacy policy: https://daikm-app.github.io/daikm/privacy.html).
+
+5. Regional differences
+The app works the same in all regions. Only the prayer times and Qibla direction are calculated locally for the city chosen by the user. (China mainland is not selected for distribution.)
+
+6. Third-party material and permissions
+- Quran text: Tanzil.net Uthmani text and KFGQPC (King Fahd Complex) Uthmanic Hafs font, used unmodified under their terms.
+- Tafsir Rêber (Kurdish): included with the written permission of the publisher (ba8.org), unmodified.
+- Kurdish Quran recitations by Mamosta Hezha Nawroz: used with the reciter's own permission (he supplied the files himself).
+- Adhan recordings: Islamweb (non-commercial use with attribution) and a recording made for the app by Mamosta Nezhad Nawroz with his permission.
+- Hisn al-Muslim adhkar recordings read by Sheikh Hamad al-Duraihim: freely published recordings, taken from the open repository github.com/rn0x/Adhkar-json, used free and non-commercially with credit.
+- Translations/tafsir from QuranEnc.com and HadeethEnc.com, with attribution.
+- Tajweed colour data: quran-tajweed (CC BY 4.0). Other open data under MIT licence.
+All sources are credited inside the app (Settings → Sources) and in the LICENSES file. The app is free and non-commercial.
+
+7. In-App Purchases
+None. The app is completely free, with no purchases, subscriptions or ads.
+
+Thank you,
+Najmadeen Saeed
+haminahmedmustafa@gmail.com
