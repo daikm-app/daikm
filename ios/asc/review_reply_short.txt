@@ -1,0 +1,41 @@
+Hello App Review team,
+
+Thank you for reviewing Daikm. Here is the requested information (also added to the Review Notes).
+
+1. Screen recording (physical iPhone, about 6 minutes), from app launch through the typical flow:
+https://daikm-app.github.io/daikm/review/daikm-demo-iphone.mp4
+Daikm has NO account registration, NO login, NO user-generated content and NO paid content.
+
+2. Purpose and audience
+Daikm is a free, non-commercial Islamic learning app, made as a charity in memory of the developer's late mother. It is for Muslims of all ages, mainly Kurdish speakers, in 21 languages. It puts prayer times, the Quran, daily adhkar and religious lessons (organised by age: 2–5, 6–11, 12–17, 18–59, 60+) in one simple, ad-free app that works mostly offline, with large-text and accessibility options for elderly users.
+
+3. How to use (no login or sample files needed)
+Launch → choose language → choose city (location is optional).
+- Home: prayer times, countdown, dates, daily cards.
+- Quran: Mushaf, tap a verse to hear recitation, translations, tafsir.
+- Prayer: times, adhan settings, Qibla, prayer lesson.
+- Stages: lessons and quizzes by age.
+- Library: hadith, adhkar with counter, stories, duas, zakat/inheritance calculators.
+Location and notification permissions are optional.
+
+4. External services
+GitHub Pages (static files/audio), mp3quran.net and everyayah.com (Quran audio), QuranEnc.com and HadeethEnc.com (translations, with attribution), cdn.islamic.network and cdn.jsdelivr.net (static data, fonts, adhkar audio), OpenStreetMap/Overpass (optional nearby mosques), Google Maps links (external directions only). No authentication, payment, analytics, advertising or AI services. No personal data is collected (privacy policy: https://daikm-app.github.io/daikm/privacy.html).
+
+5. Regions
+The app works the same in all regions; prayer times and Qibla are calculated locally for the chosen city. China mainland is not selected.
+
+6. Third-party material
+- Quran text: Tanzil.net and KFGQPC Uthmanic Hafs font, unmodified, under their terms.
+- Tafsir Rêber (Kurdish): written permission from the publisher (ba8.org).
+- Kurdish recitations by Hezha Nawroz and an adhan by Nezhad Nawroz: used with their own permission.
+- Adhan recordings from Islamweb: non-commercial use with attribution.
+- Hisn al-Muslim recordings by Hamad al-Duraihim: from the open repository github.com/rn0x/Adhkar-json, free and credited.
+- QuranEnc/HadeethEnc translations with attribution; quran-tajweed (CC BY 4.0); MIT-licensed data.
+All sources are credited in the app (Settings → Sources). The app is free and non-commercial.
+
+7. In-App Purchases
+None. No purchases, subscriptions or ads.
+
+Thank you,
+Najmadeen Saeed
+haminahmedmustafa@gmail.com
