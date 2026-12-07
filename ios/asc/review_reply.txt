@@ -3,7 +3,7 @@ Hello App Review team,
 Thank you for reviewing Daikm. Here is the requested information.
 
 1. Screen recording
-A screen recording made on a physical iPhone (latest iOS) is attached / linked here: [VIDEO LINK]
+A screen recording made on a physical iPhone (about 6 minutes): https://daikm-app.github.io/daikm/review/daikm-demo-iphone.mp4
 It starts from launching the app and shows the typical flow: language choice, home screen with prayer times, Quran reading and recitation playback, the age-stage lessons, the animated prayer lesson, adhkar with counter, the library, and settings.
 Daikm has NO account registration, NO login, NO user-generated content, and NO paid content or In-App Purchases.
 
