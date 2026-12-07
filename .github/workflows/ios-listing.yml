@@ -2,7 +2,7 @@ name: iPhone app — fill App Store page
 on:
   workflow_dispatch:
   push:
-    paths: [ "ios/asc/run.txt" ]
+    paths: [ "ios/asc/run.txt", "ios/asc/testers.json", "ios/asc/run-testers.txt" ]
 permissions:
   contents: write
 jobs:
@@ -10,6 +10,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
       - name: Fill listing via App Store Connect API
         env:
           ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
@@ -19,7 +21,7 @@ jobs:
           pip install -q pyjwt cryptography requests
           mkdir -p ~/private_keys
           printf '%s\n' "$ASC_KEY_P8" > ~/private_keys/AuthKey_${ASC_KEY_ID}.p8
-          python3 ios/asc/fill.py
+          if git diff --name-only HEAD~1 HEAD | grep -q "testers"; then python3 ios/asc/testers.py; else python3 ios/asc/fill.py; fi
       - name: Remove key
         if: always()
         run: rm -rf ~/private_keys
