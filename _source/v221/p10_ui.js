@@ -110,3 +110,10 @@ if(_lib)VIEWS.library=function(){const r=_lib.apply(this,arguments);try{if(!$("#
 const mo=new MutationObserver(()=>{document.querySelectorAll(".chips").forEach(c=>{const sc=c.scrollWidth>c.clientWidth+4&&getComputedStyle(c).overflowX!=="visible";c.classList.toggle("chipsScroll",sc)})});
 document.addEventListener("DOMContentLoaded",()=>{const a=$("#app");if(a)mo.observe(a,{childList:true,subtree:false})});
 })();
+/* C1c (8 Dec): the 4 header circles — same size, same gold ring, left pair level with right pair */
+(function(){const c=document.createElement("style");c.textContent=`
+.homeTop .topRow .logo{width:50px!important;height:50px!important;border:3px solid var(--gold,#b98c3e)!important;box-sizing:border-box;box-shadow:none!important;outline:none!important}
+.homeTop .qbM{margin-top:-2px!important}
+.homeTop .hbCol{top:7px!important;gap:10px!important}
+.homeTop .hbCol .hbtn,.homeTop .qbM{width:50px!important;height:50px!important;min-width:50px;box-sizing:border-box;border:3px solid var(--gold,#b98c3e)!important;background:rgba(255,255,255,.14)!important;border-radius:50%!important}
+`;document.head.appendChild(c)})();
