@@ -7,3 +7,13 @@
   5. EVERYDAY SADAQAH JARIYAH: planting trees (Bukhari 2320), water for people/animals, blood donation info (where in Kurdistan), helping neighbours, removing harm from the road.
   6. PROTECTION FROM SCAMS: fake calls/SMS/prize scams, bank/card codes never shared, online fraud, WhatsApp hijack, protecting elderly relatives; honesty hadith.
   All linked to religion where fitting, with sources; same design as current app.
+- B2 (8 Dec, user): LEARN FROM DAIKM'S MISTAKES and make Bawkm look like Daikm (same overall design language: header style, rounded cards, gold accents, bottom tabs, settings layout, themes) — but in FOUR languages: Kurdish Sorani, Kurdish Badini (Kurmanji, Arabic script), Arabic, English (first run = phone language; all content translated, not only UI; religious texts quoted from sources, never machine-translated).
+  Lessons from Daikm to apply from day 1:
+  • NO overlaps anywhere (C3); one-line titles; automated screenshot + overlap + contrast checks in 4 langs, RTL/LTR, small phones, big font.
+  • No duplicate settings (C4); clean home, no clutter (C17); icons instead of numbers where clearer (C5).
+  • All notifications user-controlled, off by default for new features (C18).
+  • Proper Android build from start: own AAB with clean dex (no pairip/Play-derived shell), versionCode/Name correct, foregroundService started correctly (C10 crash), exact alarms only if needed.
+  • Play-ready from start: privacy policy page, data-safety = no data collected, content rating, store listing in 4 languages with screenshots; plan iOS (same pipeline as Daikm: GitHub Actions + ASC API, review notes, demo video, permissions proof kept in _source/permissions).
+  • Keep every licence/permission in writing before using content (first-aid content: cite Red Crescent/WHO public guides; labour law: official text).
+  • Backup source + PENDING on GitHub every change; never lose notes.
+  • Share link via smart /get page; anonymous general share text.
