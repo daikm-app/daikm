@@ -170,3 +170,9 @@
 - iPhone: project at 2.21.0, haptic bridge added. NOT sent — send to Apple only after 2.20.0 is approved (run ios-release workflow, then submit).
 - Done: C1, C1b, C2, C4, C5, C6, C7 (59 Hezha surahs hosted in /hezha, rest YouTube), C13, C15, prayer lesson with voice, tasbih scenes + haptic/sound toggles.
 - Still open: C8 (full Hisn al-Muslim), C9 Ramadan/Friday review, C10 native crash fix, C11 Hijri ±1/±2 UI check, C14 share → /get link, C16 auto-silent/Fajr alarm (native), C18 notifications page, C19 content.
+
+### 8 Dec 19:13 — user decision
+- HOLD 2.21.0 (Android + iPhone) until Apple approves 2.20.0. Do not upload anything before that.
+- Ready: /home/claude/rel/Daikm-2.21.0-60.aab (signed). Web already live with 2.21.0.
+- Added since: smart /get link everywhere (C14), complete Hisn al-Muslim + audio in /hisn (C8), all-reminders switch (C18).
+- After approval: set IOS_LIVE=true in get/index.html; then decide C10/C16 (native Android work) for 2.21 or 2.22.
