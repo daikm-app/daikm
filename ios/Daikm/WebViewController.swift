@@ -92,6 +92,7 @@ final class WebViewController: UIViewController, WKNavigationDelegate, WKUIDeleg
         case "compassStart": startCompass()
         case "compassStop": loc.stopUpdatingHeading()
         case "geo": requestLocation()
+        case "haptic": let g = UIImpactFeedbackGenerator(style: .light); g.prepare(); g.impactOccurred()
         case "adhanSchedule": Bridge.schedule(s("list"), city: s("city"))
         case "adhanTest": playAdhan(s("k"))
         case "adhanStop": stopAdhan()
