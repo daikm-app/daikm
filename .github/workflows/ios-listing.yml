@@ -2,7 +2,7 @@ name: iPhone app — fill App Store page
 on:
   workflow_dispatch:
   push:
-    paths: [ "ios/asc/run.txt", "ios/asc/testers.json", "ios/asc/run-testers.txt", "ios/asc/notes.txt" ]
+    paths: [ "ios/asc/run.txt", "ios/asc/testers.json", "ios/asc/run-testers.txt", "ios/asc/notes.txt", "ios/asc/status.txt" ]
 permissions:
   contents: write
 jobs:
@@ -21,7 +21,7 @@ jobs:
           pip install -q pyjwt cryptography requests
           mkdir -p ~/private_keys
           printf '%s\n' "$ASC_KEY_P8" > ~/private_keys/AuthKey_${ASC_KEY_ID}.p8
-          C=$(git diff --name-only HEAD~1 HEAD); if echo "$C" | grep -q "notes.txt"; then python3 ios/asc/notes.py; elif echo "$C" | grep -q "testers"; then python3 ios/asc/testers.py; else python3 ios/asc/fill.py; fi
+          C=$(git diff --name-only HEAD~1 HEAD); if echo "$C" | grep -q "status.txt"; then python3 ios/asc/status.py; elif echo "$C" | grep -q "notes.txt"; then python3 ios/asc/notes.py; elif echo "$C" | grep -q "testers"; then python3 ios/asc/testers.py; else python3 ios/asc/fill.py; fi
       - name: Remove key
         if: always()
         run: rm -rf ~/private_keys
