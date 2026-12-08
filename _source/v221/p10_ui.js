@@ -105,6 +105,7 @@ VIEWS.settings=function(){const r=_set.apply(this,arguments);try{
 /* search reachable from the Library page top */
 const _lib=VIEWS.library;
 if(_lib)VIEWS.library=function(){const r=_lib.apply(this,arguments);try{if(!$("#libSearch")){const w=$("#app main .wrap")||$("#app main");if(w)w.insertAdjacentHTML("afterbegin",`<button class="btn ghost" id="libSearch" data-go='{"n":"search"}' style="width:100%;margin-bottom:10px;justify-content:flex-start">🔍 ${esc(S("searchW"))}</button>`)}}catch(e){}return r};
+{const _l2=VIEWS.lib;if(_l2&&_l2!==VIEWS.library)VIEWS.lib=function(){const r=_l2.apply(this,arguments);try{if(!$("#libSearch")){const w=$("#app main .wrap")||$("#app main");if(w)w.insertAdjacentHTML("afterbegin",`<button class="btn ghost" id="libSearch" data-go='{"n":"search"}' style="width:100%;margin-bottom:10px;justify-content:flex-start">🔍 ${esc(S("searchW"))}</button>`)}}catch(e){}return r};}
 
 /* chip rows that scroll sideways get a soft fade so nothing looks cut */
 const mo=new MutationObserver(()=>{document.querySelectorAll(".chips").forEach(c=>{const sc=c.scrollWidth>c.clientWidth+4&&getComputedStyle(c).overflowX!=="visible";c.classList.toggle("chipsScroll",sc)})});
