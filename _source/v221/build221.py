@@ -41,7 +41,7 @@ rep('<title>Daikm</title>','<title>دایکم · Daikm</title>\n<link rel="apple
 # ---- 2.21: Hezha Nawroz full surahs hosted with the app (59), YouTube for the rest ----
 rep('"الشيخ هيژا نوروز الكردي",[],null,null,"yt"]','"الشيخ هيژا نوروز الكردي",[],null,s=>`https://daikm-app.github.io/daikm/hezha/${pad(s)}.mp3`,"yt"]')
 rep('if(R[6])return null;','if(R[6]&&!(R[6]==="yt"&&window.HZ_HAS&&HZ_HAS(s)))return null;')
-rep('if(R0[6]==="yt"){stopAudio();openUrl(HEZHA_YT_S(it.s));return}','if(R0[6]==="yt"&&!(window.HZ_HAS&&HZ_HAS(it.s))){stopAudio();openUrl(HEZHA_YT_S(it.s));return}')
+rep('if(R0[6]==="yt"){stopAudio();openUrl(HEZHA_YT_S(it.s));return}','if(R0[6]==="yt"&&!(window.HZ_HAS&&HZ_HAS(it.s))){stopAudio();try{hzSoon(it.s)}catch(_){toast(S("hzSoon"))}return}')
 rep('<button class="hbtn" data-go=\'{"n":"search"}\' aria-label="${S("gsearch")}">${ic("search")}</button>','')
 # ---- parts ----
 parts=[open(D9+f,encoding='utf8').read() for f in ('tr219.js','aud.js','qidx.js','kas_add.js','v219.js','v219b.js','v219c.js')]

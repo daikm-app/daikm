@@ -180,3 +180,7 @@
 ### C20 (10 Dec) — friends: qibla compass not accurate → FIXED in 2.21.0
 - Cause: Android native compass gives MAGNETIC north; qibla bearing is TRUE north → error = declination (~5.3° Sulaymaniyah, ~5.5° Erbil; up to 15°+ elsewhere). Also no smoothing (needle jumped).
 - Fix (p36_qibla.js): WMM-2025 declination added for Android + web; iPhone app already sends trueHeading. Circular low-pass smoothing. Figure-8 calibration hint when unsteady. iPhone Safari "Enable compass" button (permission).
+
+### C21 (10 Dec) — Hezha: no YouTube for missing surahs → DONE in 2.21.0
+- The 59 surahs play normally inside the app. Any other surah shows: "not available yet, will be available soon" (21 languages). YouTube button removed from the Hezha page.
+- When Hezha sends more surahs: add files to /hezha (mono 48 kbps) and add their numbers to HZ in p32_hezha.js.
