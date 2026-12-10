@@ -13,7 +13,7 @@ const css=document.createElement("style");css.textContent=`
 window.hzSoon=s=>{let d=document.getElementById("hzDlg");if(d)d.remove();document.body.insertAdjacentHTML("beforeend",`<div id="hzDlg" style="position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.45);display:grid;place-items:center;padding:24px"><div class="card" style="max-width:360px;text-align:center;padding:22px"><div style="font-size:40px">⏳</div><div class="h3" style="margin:8px 0">${esc(nm(s))}</div><p style="margin:0 0 16px">${S("hzSoon")}</p><button class="btn" id="hzOk" style="width:100%">✓</button></div></div>`);d=document.getElementById("hzDlg");d.onclick=e=>{if(e.target===d||e.target.id==="hzOk")d.remove()}};
 const nm=s=>{try{return surahName(s)}catch(e){return SURAHS[s-1][1]}};
 VIEWS.hezha=()=>{const inApp=HZ.map(s=>`<button class="hzS" data-hzp="${s}"><span class="n">${N(s)}</span><span class="t">${esc(nm(s))}</span></button>`).join("");
- return page(S("hezha"),`<div class="stack" style="text-align:center"><div style="font-size:56px">🎙️</div><p>${S("hezhaSub")}</p>
+ return page(S("hezha"),`<div class="stack" style="text-align:center"><div style="font-size:56px">🎙️</div>
  <div class="hzHead">▶ ${S("hzInApp")} (${N(HZ.length)})</div><div class="hzGrid">${inApp}</div>
  <p class="small muted" style="margin-top:12px">⏳ ${S("hzSoon")}</p></div>`)};
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-hzp]");if(!b)return;e.stopImmediatePropagation();
