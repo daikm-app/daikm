@@ -1,9 +1,6 @@
 name: iPhone app — build check and screenshots
 on:
-  push:
-    branches: [main]
-    paths: ['ios/**', '!ios/asc/**', 'index.html', '.github/workflows/ios-build.yml']
-  workflow_dispatch:
+  workflow_dispatch:   # manual only — no more automatic runs (and emails) on every save
 permissions:
   contents: write
 concurrency:
