@@ -184,3 +184,6 @@
 ### C21 (10 Dec) — Hezha: no YouTube for missing surahs → DONE in 2.21.0
 - The 59 surahs play normally inside the app. Any other surah shows: "not available yet, will be available soon" (21 languages). YouTube button removed from the Hezha page.
 - When Hezha sends more surahs: add files to /hezha (mono 48 kbps) and add their numbers to HZ in p32_hezha.js.
+
+### C22 (11 Dec) — sleep adhkar: three Quls only played al-Ikhlas → FIXED in 2.21.0
+- au now holds triples [112,1,4,113,1,5,114,1,6]; auList() used by entry play, planFor and playGroup. In "play all", items with n (≤3) repeat n times (three Quls ×3). Applies to morning/evening, sleep and ruqyah lists.

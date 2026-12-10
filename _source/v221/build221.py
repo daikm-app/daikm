@@ -43,6 +43,11 @@ rep('"الشيخ هيژا نوروز الكردي",[],null,null,"yt"]','"الش�
 rep('if(R[6])return null;','if(R[6]&&!(R[6]==="yt"&&window.HZ_HAS&&HZ_HAS(s)))return null;')
 rep('if(R0[6]==="yt"){stopAudio();openUrl(HEZHA_YT_S(it.s));return}','if(R0[6]==="yt"&&!(window.HZ_HAS&&HZ_HAS(it.s))){stopAudio();try{hzSoon(it.s)}catch(_){toast(S("hzSoon"))}return}')
 rep('<button class="hbtn" data-go=\'{"n":"search"}\' aria-label="${S("gsearch")}">${ic("search")}</button>','')
+# ---- C22 (11 Dec): the three Quls play al-Ikhlas, al-Falaq AND al-Nas (was only al-Ikhlas) ----
+REPALL=[('au:[112,1,4]','au:[112,1,4,113,1,5,114,1,6]'),
+ ('for(let a=it.au[1];a<=it.au[2];a++)l.push({s:it.au[0],a})','auList(it.au).forEach(([s,a])=>l.push({s,a}))'),
+ ('const[s,a,b]=it.au;const l=[];for(let i=a;i<=b;i++)l.push([s,i]);return [{q:l}]','const l=auList(it.au);return [{q:l}]'),
+ ('if(it.au){const[s,a,b]=it.au;const l=[];for(let i=a;i<=b;i++)l.push([s,i]);p=[{q:l}]}','if(it.au){const l=auList(it.au);p=Array.from({length:Math.min(3,it.n||1)},()=>({q:l}))}')]
 # ---- parts ----
 parts=[open(D9+f,encoding='utf8').read() for f in ('tr219.js','aud.js','qidx.js','kas_add.js','v219.js','v219b.js','v219c.js')]
 parts+=[open(D0+f,encoding='utf8').read() for f in ('names2.js','tr220.js','names3.js','poses.js','v220.js')]
@@ -50,6 +55,10 @@ import glob,os
 parts+=[open(f,encoding='utf8').read() for f in sorted(glob.glob(D1+'p*.js'))]
 inject='<script>\n'+'\n'.join(parts)+'\n</script>\n'
 rep('</body></html>',inject+'</body></html>')
+for a,b in REPALL:
+    n=s.count(a)
+    if n<1: sys.exit('PATCH FAIL C22: '+a[:60])
+    s=s.replace(a,b);print('C22',n,a[:40])
 # ---- 2.20: the name of Allah — shadda + small alif (not fatha) outside the mushaf text ----
 n0=s.count('اللَّه')+s.count('لِلَّهِ')
 s=s.replace('اللَّه','اللّٰه').replace('لِلَّهِ','لِلّٰهِ').replace('لِلَّهُ','لِلّٰهُ')
