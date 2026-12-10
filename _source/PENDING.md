@@ -176,3 +176,7 @@
 - Ready: /home/claude/rel/Daikm-2.21.0-60.aab (signed). Web already live with 2.21.0.
 - Added since: smart /get link everywhere (C14), complete Hisn al-Muslim + audio in /hisn (C8), all-reminders switch (C18).
 - After approval: set IOS_LIVE=true in get/index.html; then decide C10/C16 (native Android work) for 2.21 or 2.22.
+
+### C20 (10 Dec) — friends: qibla compass not accurate → FIXED in 2.21.0
+- Cause: Android native compass gives MAGNETIC north; qibla bearing is TRUE north → error = declination (~5.3° Sulaymaniyah, ~5.5° Erbil; up to 15°+ elsewhere). Also no smoothing (needle jumped).
+- Fix (p36_qibla.js): WMM-2025 declination added for Android + web; iPhone app already sends trueHeading. Circular low-pass smoothing. Figure-8 calibration hint when unsteady. iPhone Safari "Enable compass" button (permission).
