@@ -2,7 +2,7 @@ name: iPhone app — build check and screenshots
 on:
   push:
     branches: [main]
-    paths: ['ios/**', 'index.html', '.github/workflows/ios-build.yml']
+    paths: ['ios/**', '!ios/asc/**', 'index.html', '.github/workflows/ios-build.yml']
   workflow_dispatch:
 permissions:
   contents: write
