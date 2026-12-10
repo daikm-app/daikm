@@ -187,3 +187,7 @@
 
 ### C22 (11 Dec) — sleep adhkar: three Quls only played al-Ikhlas → FIXED in 2.21.0
 - au now holds triples [112,1,4,113,1,5,114,1,6]; auList() used by entry play, planFor and playGroup. In "play all", items with n (≤3) repeat n times (three Quls ×3). Applies to morning/evening, sleep and ruqyah lists.
+
+### C23 (11 Dec) — NOT DONE YET (user: no updates until they say)
+- Sleep adhkar "خەوتن و هەستان": write the two duas separately — «بِاسْمِكَ اللّٰهُمَّ أَمُوتُ وَأَحْيَا» (at sleep) and «الْحَمْدُ لِلّٰهِ الَّذِي أَحْيَانَا بَعْدَ مَا أَمَاتَنَا وَإِلَيْهِ النُّشُورُ» (on waking) as two items/lines. Apply app-wide where two duas are joined with " · ". All 21 languages.
+- Found while checking: Hisn al-Muslim texts still have اللَّه (fatha) in some places and (( )) brackets → normalise to اللّٰه and clean brackets.
