@@ -217,3 +217,8 @@ Before any release: build → automated check of every page in all 21 languages 
 ### C32 (11 Dec) — friend: adhkar get mixed (morning → eating → sleep) — BUG, NOT FIXED YET (wait for user)
 - Cause: VIEWS.entry pager goes to sec.items[i±1] across the whole "azkar" section, ignoring the group. Order in data is interleaved: M×8, P×3, S×3, D×10, M×7, P×2, S×4, D×8 — so even morning adhkar are split in two blocks; "next" after the 8th morning dhikr jumps to after-prayer, sleep, eating.
 - Fix: next/prev and "n/total" stay inside the same group (it.g), items ordered by group; at the end of a group show "finished ✓" + back to the list (no jump into another group). Same for "play all". Check every section that has groups (azkar, ruqyah, hajj, duas…).
+
+### C33 (11 Dec) — everything done as a group should go BY AGE — NOT DONE (wait for user)
+- Family khatma (already exists — so C27 becomes "improve it", not new): each line = name + age (or age band). Juz' shared by ability, not equally: adult 18–60 full weight; 13–17 ¾; 61+ ½ (or ¾, user choice); 7–12 → short portions (half juz'/hizb, easier pages); under 7 → listening/short surahs from juz' 30, not counted as reading. Every juz' still covered exactly once; show who has which, editable by hand.
+- Same rule for all group features: daily question ranking by age band (C30), family challenges, kids' stars (C29), group adhkar/tasbih goals.
+- 21 languages; ages optional (no age → treated as adult).
