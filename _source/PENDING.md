@@ -252,3 +252,10 @@ Respect: elderly mode = no animation; design rule = no clutter.
   - After: Eid days (takbir, Eid prayer, greeting card), then six days of Shawwal tracker (صحيح مسلم ١١٦٤) for the month of Shawwal; mode fades out after.
   - Dates from hijriOf + st.hadj; user can hide the card.
 - C35c (11 Dec, user): glad-tidings card from NOW: appears once every 10 days (days left = 60, 50, 40, 30, 20), then EVERY DAY in the last 10 days before Ramadan. Each appearance a different authentic text about Ramadan's virtue (with source) + countdown; tap to hide for that day.
+
+### C36 (11 Dec) — news / good-word box updatable WITHOUT app updates — NOT DONE (wait for user)
+- Needs ONE app update to add it; after that messages change without updates.
+- Messages live in daikm-app.github.io/daikm/news.json (only the user decides the text; I publish it). Each: id, date, text in 21 languages (or ku+ar+en, others fall back), optional link inside the app, expiry date.
+- App checks the file when opened (and when back online), shows a calm card on home + a "📢 هەواڵ" list; read/unread kept locally; works offline with last copy.
+- Notification: (a) in-app phone notification when the app is opened and finds a new message — easy, both systems; (b) real push while the app is CLOSED needs Firebase Cloud Messaging (Android) + APNs (iPhone) and native changes → bigger step, decide later.
+- User can turn news notifications off (rule: all notifications user-controlled). General, anonymous, no tracking.
