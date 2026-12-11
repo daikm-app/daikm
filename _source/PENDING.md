@@ -285,3 +285,4 @@ Respect: elderly mode = no animation; design rule = no clutter.
 - Our own drawing (no assets copied from that app). 15-line Madinah layout as in mushaf mode; swipe pages; tap to hide/show bars.
 - With C34 (only paper): mushaf look = 2 choices only → «📜 کاغەز» (default) and «✨ زێڕین» (black-gold); one small toggle, no clutter. Pending user's OK.
 - C39 OK (11 Dec, user): mushaf has a button with two looks — 📜 کاغەز (default) / ✨ زێڕین. Replaces the three colour chips of C34.
+- C39 button style (12 Dec, user screenshot): a pill toggle switch like iOS (or nicer). Paper side: cream/paper colour with a small 📜/sun; Golden side: black with gold crescent + tiny stars; round knob slides with a soft animation; label under it. Big enough for elderly; respects reduced motion.
