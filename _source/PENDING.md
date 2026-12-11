@@ -251,3 +251,4 @@ Respect: elderly mode = no animation; design rule = no clutter.
   - ~7 days before: home card «مژدە! X ڕۆژی ماوە بۆ ڕەمەزان» with countdown, short preparation (make up missed fasts, intention, Quran plan, family khatma setup), authentic texts with sources.
   - After: Eid days (takbir, Eid prayer, greeting card), then six days of Shawwal tracker (صحيح مسلم ١١٦٤) for the month of Shawwal; mode fades out after.
   - Dates from hijriOf + st.hadj; user can hide the card.
+- C35c (11 Dec, user): glad-tidings card from NOW: appears once every 10 days (days left = 60, 50, 40, 30, 20), then EVERY DAY in the last 10 days before Ramadan. Each appearance a different authentic text about Ramadan's virtue (with source) + countdown; tap to hide for that day.
