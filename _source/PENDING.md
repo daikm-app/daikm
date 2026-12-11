@@ -212,4 +212,4 @@
 - C31 Verse/hadith image card for WhatsApp/stories, smart /get link at the bottom; uses the 4 header-style gold design.
 
 ### QUALITY RULE (11 Dec, user): "no mistakes at all — the app is with everyone now"
-Before any release: build → automated check of every page in all 21 languages × light/dark × small/large phone × elderly mode → overlap/contrast/missing-text scan → JS errors = 0 → audio links checked → Allah name/موسڵمان spelling scan → sources present for every new text → keep previous signed build for rollback → Google Play staged rollout (small % first, then 100%).
+Before any release: build → automated check of every page in all 21 languages × light/dark × small/large phone × elderly mode → overlap/contrast/missing-text scan → JS errors = 0 → audio links checked → Allah name/موسڵمان spelling scan → sources present for every new text → keep previous signed build for rollback → Google Play: release to 100% (user’s choice, 11 Dec — no staged rollout).
