@@ -232,7 +232,7 @@ Before any release: build → automated check of every page in all 21 languages 
 - Chip rows: one line, horizontal scroll. No duplicate buttons. Short labels.
 - New features (C24–C33) start simple with sensible defaults; extra settings hidden until needed.
 - Before release: review every page for clutter (count buttons above the fold), not only for errors.
-- (11 Dec, user) NO DUPLICATES anywhere: audit and merge duplicate pages, buttons and content. Already seen: two library views (lib/library), two Ramadan views (ramadan/ram2), same dhikr repeated in several lists (Ayat al-Kursi ×3, three Quls ×3 in azkar/ruqyah), search in several places, two qibla entry points. One home for each thing; other places link to it.
+- (11 Dec, user) NO DUPLICATES anywhere: audit and merge duplicate pages, buttons and content. Already seen: two library views (lib/library), two Ramadan views (ramadan/ram2), search in several places, two qibla entry points. One home for each thing; other places link to it.
 
 ### C35 (11 Dec) — RAMADAN 1448 (≈ 8 Feb 2027, by Hijri calc) — "something very special, outstanding" — NOT DONE (wait for user)
 One Ramadan mode (merge ramadan + ram2 → no duplicates), switches on by itself on 1 Ramadan (hijriOf + st.hadj), off after Eid. Simple, clear, beautiful:
@@ -245,3 +245,5 @@ One Ramadan mode (merge ramadan + ram2 → no duplicates), switches on by itself
 7. Eid: takbir text + audio, Eid prayer guide, greeting card to share with the /get link.
 8. Notifications only if the user turns them on (suhoor, iftar, last-10 nights).
 Respect: elderly mode = no animation; design rule = no clutter.
+
+- (11 Dec, user correction) A dhikr that belongs to several kinds (e.g. Ayat al-Kursi in morning, after prayer and sleep; three Quls in morning, sleep and ruqyah) STAYS in each of its own kinds — that is not a duplicate. Only duplicate pages/buttons/features get merged.
