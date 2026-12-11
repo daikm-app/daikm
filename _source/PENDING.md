@@ -202,3 +202,11 @@
 - Verse-by-verse reciters: exact sync (each ayah is its own file). Whole-surah reciters (incl. Hezha): need ayah timings — use mp3quran timing data where available; otherwise show the surah text without per-ayah highlight.
 - Setting remembered; off by default in elderly/reduced-motion mode. Android + iPhone + web, 21 languages.
 - C25b (11 Dec): animations must MATCH each surah: scene chosen per surah from its name/theme (e.g. al-Fajr dawn, al-Layl night, al-Shams/al-Duha sun, al-Qamar/al-Najm/al-Buruj/al-Tariq sky, al-Nahl bees & flowers, al-Ra'd/al-Dhariyat rain & wind, al-Tin olive & fig trees, al-Kahf cave, al-Hadid/al-Qalam simple objects, al-Ankabut web, al-Naml ants, al-Ma'un/Quraysh desert). Only nature/sky/objects — never people, prophets or angels. Default by theme (mercy → rain/garden, Day of Judgement → stars fading, Makkan short surahs → calm sky). Map all 114.
+
+### C26–C31 (11 Dec) — user: "all important" — NOT DONE (wait for user's go). Android + iPhone + web, 21 languages, authentic sources only.
+- C26 «بۆ کۆچکردووان»: authentic duas for deceased parents/the dead; deeds whose reward reaches them (sadaqah, dua, Quran, hajj on their behalf — with evidence); weekly reminder (user-controlled).
+- C27 Family khatma: one khatma split by juz' among family/friends via a share link; each marks their juz' done. Must work without a server or with a light shared store.
+- C28 Offline audio: download Hezha surahs + Hisn al-Muslim audio for no-internet listening; manage storage.
+- C29 Kids: trace Arabic letters with a finger, hear the letter, earn stars.
+- C30 Daily question (Quran/sirah, easy) + weekly family ranking.
+- C31 Verse/hadith image card for WhatsApp/stories, smart /get link at the bottom; uses the 4 header-style gold design.
