@@ -267,3 +267,8 @@ Respect: elderly mode = no animation; design rule = no clutter.
 
 ### WORKFLOW NOTE (11 Dec)
 - Notes/comments are pushed to branch `notes` (not main): every push to main redeploys the whole 619 MB site and quick successive deploys time out ("pages build and deployment failed"). Merge notes → main only together with an app update.
+
+### C37 (11 Dec) — "evening adhkar don't stop when finished, they repeat" — INVESTIGATING
+- Simulated "play all" (Morning & evening) on 2.20 and 2.21: sequence ends and stops (no loop found in code).
+- 2.21 plays the three Quls 3× inside play-all (C22) → may sound like repeating. Asked user: which version/page/button.
+- To check: Android native background playback, entry page counter.
