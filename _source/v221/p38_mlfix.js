@@ -1,0 +1,2 @@
+/* v2.21 — C40b: fix the one wrong line in the 15-line layout data (page 589, al-Inshiqaq 21: words 3–6 were printed twice and its number was missing) */
+(function(){const _l=loadML;loadML=function(){return _l.apply(this,arguments).then(r=>{try{const P=MLD[588];P.forEach((l,i)=>{if(l.length===6&&l[0]===84&&l[1]===19&&l[4]===21&&l[5]===7)P[i]=[84,19,1,84,21,2]});if(window.MLS)MLS.delete("84:21")}catch(_){}return r})}})();

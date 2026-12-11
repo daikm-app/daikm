@@ -47,6 +47,9 @@ rep('<button class="hbtn" data-go=\'{"n":"search"}\' aria-label="${S("gsearch")}
 REPALL=[('au:[112,1,4]','au:[112,1,4,113,1,5,114,1,6]'),
  ('for(let a=it.au[1];a<=it.au[2];a++)l.push({s:it.au[0],a})','auList(it.au).forEach(([s,a])=>l.push({s,a}))'),
  ('const[s,a,b]=it.au;const l=[];for(let i=a;i<=b;i++)l.push([s,i]);return [{q:l}]','const l=auList(it.au);return [{q:l}]'),
+ ('${N(route.i+1)}/${N(sec.items.length)}</p>`;','${(()=>{const G=grpIdx(sec,route.i);return N(G.indexOf(route.i)+1)+"/"+N(G.length)})()}</p>`;'),
+ ('  const pv=route.i>0,nx=route.i<sec.items.length-1;\n  h+=`<div class="pager">${pv?`<button class="btn ghost" data-rep=\'${JSON.stringify({n:"entry",sec:sec.id,i:route.i-1})}\'>${S("prev")}</button>`:"<span></span>"}${nx?`<button class="btn" data-rep=\'${JSON.stringify({n:"entry",sec:sec.id,i:route.i+1})}\'>${S("next")}</button>`:"<span></span>"}</div>`;','  const G=grpIdx(sec,route.i),gp=G.indexOf(route.i),pI=gp>0?G[gp-1]:null,nI=gp<G.length-1?G[gp+1]:null;\n  h+=`<div class="pager">${pI!=null?`<button class="btn ghost" data-rep=\'${JSON.stringify({n:"entry",sec:sec.id,i:pI})}\'>${S("prev")}</button>`:"<span></span>"}${nI!=null?`<button class="btn" data-rep=\'${JSON.stringify({n:"entry",sec:sec.id,i:nI})}\'>${S("next")}</button>`:(it.g&&G.length>1?`<button class="btn gold" data-go=\'${JSON.stringify({n:"section",sec:sec.id})}\'>✓ ${S("grpDone")}</button>`:"<span></span>")}</div>`;'),
+ ('const sep=window.MLS&&MLS.has(s+":"+a),mk=sep?end>ws.length:end>=ws.length;','const sep=window.MLS&&MLS.has(s+":"+a),mk=sep?w>ws.length:end>=ws.length;'),
  ('if(it.au){const[s,a,b]=it.au;const l=[];for(let i=a;i<=b;i++)l.push([s,i]);p=[{q:l}]}','if(it.au){const l=auList(it.au);p=Array.from({length:Math.min(3,it.n||1)},()=>({q:l}))}')]
 # ---- parts ----
 parts=[open(D9+f,encoding='utf8').read() for f in ('tr219.js','aud.js','qidx.js','kas_add.js','v219.js','v219b.js','v219c.js')]

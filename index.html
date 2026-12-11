@@ -6187,7 +6187,7 @@ function mlMerge(t){const out=[];let pre="";t.split(/\s+/).filter(Boolean).forEa
 function mlWords(s,a){return (window.MLX&&MLX[s+":"+a])||mlMerge(QC[s].h?QC[s].h[a-1]:qtext(QC[s],a-1))}
 function mlLineHtml(l){let[s,a,w,s2,a2,w2]=l;let h="";
  while(true){const ws=mlWords(s,a),last=(s===s2&&a===a2);const end=last?w2:ws.length;const seg=ws.slice(w-1,end).join(" ");
-  const sep=window.MLS&&MLS.has(s+":"+a),mk=sep?end>ws.length:end>=ws.length;h+=`<span class="mv" id="v${s}_${a}">${seg}${mk?` ${aeMark(a)}`:""}</span> `;
+  const sep=window.MLS&&MLS.has(s+":"+a),mk=sep?w>ws.length:end>=ws.length;h+=`<span class="mv" id="v${s}_${a}">${seg}${mk?` ${aeMark(a)}`:""}</span> `;
   if(last)break;a++;w=1;if(a>SURAHS[s-1][5]){s++;a=1}if(s>114)break}
  return h.trim()}
 function mlVerses(L){const out=[];L.forEach(l=>{if(l.length!==6)return;let[s,a,,s2,a2]=l;while(true){const k=s+":"+a;if(!out.length||out[out.length-1].join(":")!==k)out.push([s,a]);if(s===s2&&a===a2)break;a++;if(a>SURAHS[s-1][5]){s++;a=1}}});const seen=new Set();return out.filter(v=>{const k=v.join(":");if(seen.has(k))return false;seen.add(k);return true})}
@@ -13227,6 +13227,9 @@ function grpIdx(sec,i){const it=sec.items[i];if(!it||!it.g)return sec.items.map(
 (function(){const T={grpDone:["تەواو بوو — گەڕانەوە بۆ لیست","Finished — back to the list","انتهت — العودة إلى القائمة","ب دوماهی هات — زڤڕین بۆ لیستێ","Selesai — kembali ke daftar","শেষ — তালিকায় ফিরুন","Bitti — listeye dön","تمام شد — بازگشت به فهرست","Terminé — retour à la liste","完成 — 返回列表","An gama — koma jerin","Terminado — volver a la lista","Fertig — zurück zur Liste","पूर्ण — सूची पर वापस","Concluído — voltar à lista","Dhammaad — ku noqo liiska","Tugadi — ro'yxatga qaytish","Ó parí — padà sí àtòjọ","முடிந்தது — பட்டியலுக்குத் திரும்பு","Završeno — nazad na listu","Përfundoi — kthehu te lista"]};
 const LG=["ku","en","ar","bad","id","bn","tr","fa","fr","zh","ha","es","de","hi","pt","so","uz","yo","ta","bs","sq"];
 for(const k in T){UI[k]=[T[k][0],T[k][1],T[k][2]];LG.forEach((l,i)=>{if(i<3)return;XL[l]=XL[l]||{};XL[l][k]=T[k][i]})}})();
+
+/* v2.21 — C40b: fix the one wrong line in the 15-line layout data (page 589, al-Inshiqaq 21: words 3–6 were printed twice and its number was missing) */
+(function(){const _l=loadML;loadML=function(){return _l.apply(this,arguments).then(r=>{try{const P=MLD[588];P.forEach((l,i)=>{if(l.length===6&&l[0]===84&&l[1]===19&&l[4]===21&&l[5]===7)P[i]=[84,19,1,84,21,2]});if(window.MLS)MLS.delete("84:21")}catch(_){}return r})}})();
 
 </script>
 </body></html>
