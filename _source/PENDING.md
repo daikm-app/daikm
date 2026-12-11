@@ -273,3 +273,9 @@ Respect: elderly mode = no animation; design rule = no clutter.
 - 2.21 plays the three Quls 3× inside play-all (C22) → may sound like repeating. Asked user: which version/page/button.
 - To check: Android native background playback, entry page counter.
 - C37 RESULT: confirmed — it is C32. Morning/evening adhkar are in 3 blocks (items 0–7, 24–30, 45–50); "next" walked through after-prayer, sleep, daily and then into the next morning/evening block → felt like "repeating". FIXED in build (p37_group.js + build patch): next/prev and n/total inside the group (now 1/21 … 21/21), end shows «✓ تەواو بوو — گەڕانەوە بۆ لیست». Tested ku/en/ar/fa/tr, no errors. Android AAB rebuilt. Web NOT pushed yet (waiting for user).
+
+### C38 (11 Dec) — defaults: Hezha (Quran) + Nezhad (adhan) — NOT DONE (wait for user)
+- Adhan: default is ALREADY Nezhad Nawroz – Kurd (DEF.ad.snd="nezhadkurd"); keep. Check existing users without a choice also get it.
+- Quran: two settings exist — st.rec (verse-by-verse, for reading/adhkar parts; default 2 Minshawi) and st.recS (whole-surah listening). Make st.recS default = Hezha (index 18) for new users and for users who never chose (flag st.recSChosen).
+- Hezha has only 59 surahs and no verse-by-verse files → verse-by-verse (reading, adhkar Quran parts, hifz) stays Minshawi.
+- Missing surahs when Hezha is the default: proposed — play Peshawa Qadir Kurdi automatically with a small note «ئەم سورەتە بە دەنگی م. هێژا بەم زووانە دێت — ئێستا بە دەنگی م. پێشەوا». Asked user.
