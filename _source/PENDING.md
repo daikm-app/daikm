@@ -292,3 +292,7 @@ Respect: elderly mode = no animation; design rule = no clutter.
 - Sound: only clean, high-quality recordings; consistent volume; no clicks/gaps; soft UI sounds only if the user turns them on.
 - Precision: pixel-exact alignment and symmetry, crisp icons at every size, smooth 60 fps motion (off in elderly/reduced-motion), correct text in all 21 languages.
 - Show the user a visual sample for any new look before release; full QA (see QUALITY RULE) every time.
+
+### C40 (12 Dec) — BUG found via user: in «١٥ دێڕ» mushaf mode the ayah number is MISSING for every verse whose number sits at the start of the next line (574 verses, e.g. 15:39, 15:47). LIVE in 2.20 Android + web.
+- Cause: mlLineHtml used mk = sep ? end>ws.length : … — end never exceeds ws.length. Fix: mk = sep ? w>ws.length : end>=ws.length. FIXED in build221 (not published). Verified page 264: 20/20 markers (32–51).
+- Add to QA: count ayah markers on all 604 pages = 6236.
