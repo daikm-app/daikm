@@ -264,3 +264,6 @@ Respect: elderly mode = no animation; design rule = no clutter.
   - iPhone: APNs via Firebase; needs an APNs key created by the user in the Apple Developer account and put into GitHub secrets BY THE USER (never sent in chat).
   - Sending: a GitHub Action posts to topic "news" when news.json gets a new message (user approves text first).
   - Fallback until then: daily background check (Android WorkManager / iOS background fetch) — also native.
+
+### WORKFLOW NOTE (11 Dec)
+- Notes/comments are pushed to branch `notes` (not main): every push to main redeploys the whole 619 MB site and quick successive deploys time out ("pages build and deployment failed"). Merge notes → main only together with an app update.
