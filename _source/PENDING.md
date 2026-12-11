@@ -259,3 +259,8 @@ Respect: elderly mode = no animation; design rule = no clutter.
 - App checks the file when opened (and when back online), shows a calm card on home + a "📢 هەواڵ" list; read/unread kept locally; works offline with last copy.
 - Notification: (a) in-app phone notification when the app is opened and finds a new message — easy, both systems; (b) real push while the app is CLOSED needs Firebase Cloud Messaging (Android) + APNs (iPhone) and native changes → bigger step, decide later.
 - User can turn news notifications off (rule: all notifications user-controlled). General, anonymous, no tracking.
+- C36b (11 Dec): user wants news as a notification WITHOUT opening the app → real push:
+  - Android: Firebase Cloud Messaging, all devices subscribed to topic "news" (no personal data). Needs the native Android rebuild pipeline (same work as C10 crash fix + C16 silent/Fajr alarm) → do them together.
+  - iPhone: APNs via Firebase; needs an APNs key created by the user in the Apple Developer account and put into GitHub secrets BY THE USER (never sent in chat).
+  - Sending: a GitHub Action posts to topic "news" when news.json gets a new message (user approves text first).
+  - Fallback until then: daily background check (Android WorkManager / iOS background fetch) — also native.
