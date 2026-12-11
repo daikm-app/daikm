@@ -304,3 +304,5 @@ Master: _source/logo-2026-12-master-1024.png (black square, gold ring, hands). R
 - iPhone: AppIcon 1024 (done in project), launch screen if it shows the logo, App Store listing.
 - Web/Safari: icon-180/192/512 (done 11 Dec), favicon, get/ smart-link page, privacy/support pages.
 - Check every size is crisp (no blur) and symmetric.
+
+### PLAN (12 Dec, user): when the App Store approves 2.20 → finish ALL pending items (C23–C41) into one latest version and release BOTH Android and iPhone together (iPhone link in /get → App Store). Until then: Safari keeps getting urgent fixes only.
