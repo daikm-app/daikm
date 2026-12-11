@@ -284,3 +284,4 @@ Respect: elderly mode = no animation; design rule = no clutter.
 - Full-screen reading: pure black background, white Uthmani text (KFGQPC font already in app), gold ornate ayah-number medallions, gold top bar (bookmark · juz' · surah name with back arrow · page grid), bottom: page number + hizb quarter on the left, compact floating player (rewind · play (gold) · forward · repeat · stop).
 - Our own drawing (no assets copied from that app). 15-line Madinah layout as in mushaf mode; swipe pages; tap to hide/show bars.
 - With C34 (only paper): mushaf look = 2 choices only → «📜 کاغەز» (default) and «✨ زێڕین» (black-gold); one small toggle, no clutter. Pending user's OK.
+- C39 OK (11 Dec, user): mushaf has a button with two looks — 📜 کاغەز (default) / ✨ زێڕین. Replaces the three colour chips of C34.
