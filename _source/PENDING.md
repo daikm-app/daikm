@@ -313,3 +313,11 @@ Master: _source/logo-2026-12-master-1024.png (black square, gold ring, hands). R
 - C44 Hadith sources: every hadith has a correct book + number, same in all 21 languages; automated check for missing/odd references.
 - C45 Backup & transfer: export/import of user data (khatma, bookmarks, tasbih, settings, hifz) — file or QR, no account, no server; works between Android ↔ iPhone ↔ Safari.
 - C46 Speed on old/cheap phones: startup time, memory, lazy-load heavy parts (5.3 MB page), smooth scrolling; test on low-end profile.
+
+### C47 (12 Dec, user: "after App Store approval, remind me and we'll do it") — WORLDWIDE REACH (remind user right after approval)
+1. All countries on Google Play + App Store; also Huawei AppGallery.
+2. Store listings in all 21 languages: name/subtitle/description/keywords + localized screenshots.
+3. Ready BEFORE Ramadan (~8 Feb 2027).
+4. Gentle, rare in-app rating request.
+5. Sharing: mosques, teachers, Quran schools, Islamic centres abroad; verse cards with /get link; short videos (TikTok/Instagram/YouTube Shorts) in several languages.
+6. Simple multilingual website for Google search.
