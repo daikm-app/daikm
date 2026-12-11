@@ -1,0 +1,5 @@
+/* v2.21 — C32: next/previous stay inside the dhikr's own group (morning/evening, after prayer, sleep, daily…) */
+function grpIdx(sec,i){const it=sec.items[i];if(!it||!it.g)return sec.items.map((_,j)=>j);const k=it.g[1]||it.g[0];return sec.items.map((x,j)=>x.g&&(x.g===it.g||(x.g[1]||x.g[0])===k)?j:-1).filter(j=>j>=0)}
+(function(){const T={grpDone:["تەواو بوو — گەڕانەوە بۆ لیست","Finished — back to the list","انتهت — العودة إلى القائمة","ب دوماهی هات — زڤڕین بۆ لیستێ","Selesai — kembali ke daftar","শেষ — তালিকায় ফিরুন","Bitti — listeye dön","تمام شد — بازگشت به فهرست","Terminé — retour à la liste","完成 — 返回列表","An gama — koma jerin","Terminado — volver a la lista","Fertig — zurück zur Liste","पूर्ण — सूची पर वापस","Concluído — voltar à lista","Dhammaad — ku noqo liiska","Tugadi — ro'yxatga qaytish","Ó parí — padà sí àtòjọ","முடிந்தது — பட்டியலுக்குத் திரும்பு","Završeno — nazad na listu","Përfundoi — kthehu te lista"]};
+const LG=["ku","en","ar","bad","id","bn","tr","fa","fr","zh","ha","es","de","hi","pt","so","uz","yo","ta","bs","sq"];
+for(const k in T){UI[k]=[T[k][0],T[k][1],T[k][2]];LG.forEach((l,i)=>{if(i<3)return;XL[l]=XL[l]||{};XL[l][k]=T[k][i]})}})();

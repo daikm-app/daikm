@@ -272,3 +272,4 @@ Respect: elderly mode = no animation; design rule = no clutter.
 - Simulated "play all" (Morning & evening) on 2.20 and 2.21: sequence ends and stops (no loop found in code).
 - 2.21 plays the three Quls 3× inside play-all (C22) → may sound like repeating. Asked user: which version/page/button.
 - To check: Android native background playback, entry page counter.
+- C37 RESULT: confirmed — it is C32. Morning/evening adhkar are in 3 blocks (items 0–7, 24–30, 45–50); "next" walked through after-prayer, sleep, daily and then into the next morning/evening block → felt like "repeating". FIXED in build (p37_group.js + build patch): next/prev and n/total inside the group (now 1/21 … 21/21), end shows «✓ تەواو بوو — گەڕانەوە بۆ لیست». Tested ku/en/ar/fa/tr, no errors. Android AAB rebuilt. Web NOT pushed yet (waiting for user).
