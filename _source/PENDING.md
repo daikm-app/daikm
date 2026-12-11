@@ -233,3 +233,15 @@ Before any release: build → automated check of every page in all 21 languages 
 - New features (C24–C33) start simple with sensible defaults; extra settings hidden until needed.
 - Before release: review every page for clutter (count buttons above the fold), not only for errors.
 - (11 Dec, user) NO DUPLICATES anywhere: audit and merge duplicate pages, buttons and content. Already seen: two library views (lib/library), two Ramadan views (ramadan/ram2), same dhikr repeated in several lists (Ayat al-Kursi ×3, three Quls ×3 in azkar/ruqyah), search in several places, two qibla entry points. One home for each thing; other places link to it.
+
+### C35 (11 Dec) — RAMADAN 1448 (≈ 8 Feb 2027, by Hijri calc) — "something very special, outstanding" — NOT DONE (wait for user)
+One Ramadan mode (merge ramadan + ram2 → no duplicates), switches on by itself on 1 Ramadan (hijriOf + st.hadj), off after Eid. Simple, clear, beautiful:
+1. Home transforms: crescent + lanterns, big iftar countdown (suhoor countdown at night); at iftar time the iftar dua + soft sound (user choice).
+2. Day card (30 days): one ayah, one hadith, one dua, one small good deed — authentic, with sources, 21 languages.
+3. Ramadan khatma: 30-day plan (pages per day), family khatma by age (C33), progress ring.
+4. Tracker: fasting days, taraweeh, Quran pages, sadaqah — one tap each; days to make up (qada).
+5. Last 10 nights: Laylat al-Qadr mode (odd nights highlighted, «اللّٰهُمَّ إِنَّكَ عَفُوٌّ تُحِبُّ الْعَفْوَ فَاعْفُ عَنِّي» with source), qiyam reminder.
+6. Zakat al-Fitr (existing fitr, moved inside) + sadaqah jar.
+7. Eid: takbir text + audio, Eid prayer guide, greeting card to share with the /get link.
+8. Notifications only if the user turns them on (suhoor, iftar, last-10 nights).
+Respect: elderly mode = no animation; design rule = no clutter.
