@@ -286,3 +286,9 @@ Respect: elderly mode = no animation; design rule = no clutter.
 - With C34 (only paper): mushaf look = 2 choices only → «📜 کاغەز» (default) and «✨ زێڕین» (black-gold); one small toggle, no clutter. Pending user's OK.
 - C39 OK (11 Dec, user): mushaf has a button with two looks — 📜 کاغەز (default) / ✨ زێڕین. Replaces the three colour chips of C34.
 - C39 button style (12 Dec, user screenshot): a pill toggle switch like iOS (or nicer). Paper side: cream/paper colour with a small 📜/sun; Golden side: black with gold crescent + tiny stars; round knob slides with a soft animation; label under it. Big enough for elderly; respects reduced motion.
+
+### STANDARD (12 Dec, user): every piece of work — no mistakes, utmost beauty in colour, sound and precision.
+- Colour: one harmonious palette (deep teal + gold + paper/black), contrast checked in light, dark, golden; no clashing or default colours.
+- Sound: only clean, high-quality recordings; consistent volume; no clicks/gaps; soft UI sounds only if the user turns them on.
+- Precision: pixel-exact alignment and symmetry, crisp icons at every size, smooth 60 fps motion (off in elderly/reduced-motion), correct text in all 21 languages.
+- Show the user a visual sample for any new look before release; full QA (see QUALITY RULE) every time.
