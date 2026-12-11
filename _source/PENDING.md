@@ -196,3 +196,8 @@
 - Now: no card is highlighted; player bar shows only "📖" for Quran parts, nothing for other duas; duas with no human recording are SKIPPED silently (playGroup → planOf null).
 - Plan: highlight + auto-scroll to the dhikr being read, its title in the player bar, count n shown, and never skip (phone voice or a visible pause) — the two sleep/wake duas read separately (C23).
 - C24b (11 Dec): user asked "and animation?" → while listening, show a full-screen calm scene (reuse TSC scenes from tasbih: rain/tree/flow/sun/star/bird/lamp, picked per dhikr by sceneFor), the dhikr text large in the middle, progress per repetition, next title below. Off in elderly/reduced-motion mode. NOT DONE (wait for user).
+
+### C25 (11 Dec) — Quran listening view (user's choice) — NOT DONE (wait for user)
+- While listening to a reciter, user picks: (a) calm related animation (scene per surah theme, text of current ayah large), or (b) mushaf text with the current ayah highlighted and auto-scroll, or (c) off.
+- Verse-by-verse reciters: exact sync (each ayah is its own file). Whole-surah reciters (incl. Hezha): need ayah timings — use mp3quran timing data where available; otherwise show the surah text without per-ayah highlight.
+- Setting remembered; off by default in elderly/reduced-motion mode. Android + iPhone + web, 21 languages.
