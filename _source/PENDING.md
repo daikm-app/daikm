@@ -195,3 +195,4 @@
 ### C24 (11 Dec) — what shows while listening ("play all" adhkar) — NOT DONE (wait for user)
 - Now: no card is highlighted; player bar shows only "📖" for Quran parts, nothing for other duas; duas with no human recording are SKIPPED silently (playGroup → planOf null).
 - Plan: highlight + auto-scroll to the dhikr being read, its title in the player bar, count n shown, and never skip (phone voice or a visible pause) — the two sleep/wake duas read separately (C23).
+- C24b (11 Dec): user asked "and animation?" → while listening, show a full-screen calm scene (reuse TSC scenes from tasbih: rain/tree/flow/sun/star/bird/lamp, picked per dhikr by sceneFor), the dhikr text large in the middle, progress per repetition, next title below. Off in elderly/reduced-motion mode. NOT DONE (wait for user).
