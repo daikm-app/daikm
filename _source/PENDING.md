@@ -247,3 +247,7 @@ One Ramadan mode (merge ramadan + ram2 → no duplicates), switches on by itself
 Respect: elderly mode = no animation; design rule = no clutter.
 
 - (11 Dec, user correction) A dhikr that belongs to several kinds (e.g. Ayat al-Kursi in morning, after prayer and sleep; three Quls in morning, sleep and ruqyah) STAYS in each of its own kinds — that is not a duplicate. Only duplicate pages/buttons/features get merged.
+- C35b (11 Dec): Ramadan mode also BEFORE and AFTER, as glad tidings (مژدە):
+  - ~7 days before: home card «مژدە! X ڕۆژی ماوە بۆ ڕەمەزان» with countdown, short preparation (make up missed fasts, intention, Quran plan, family khatma setup), authentic texts with sources.
+  - After: Eid days (takbir, Eid prayer, greeting card), then six days of Shawwal tracker (صحيح مسلم ١١٦٤) for the month of Shawwal; mode fades out after.
+  - Dates from hijriOf + st.hadj; user can hide the card.
