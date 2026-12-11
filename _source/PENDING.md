@@ -191,3 +191,7 @@
 ### C23 (11 Dec) — NOT DONE YET (user: no updates until they say)
 - Sleep adhkar "خەوتن و هەستان": write the two duas separately — «بِاسْمِكَ اللّٰهُمَّ أَمُوتُ وَأَحْيَا» (at sleep) and «الْحَمْدُ لِلّٰهِ الَّذِي أَحْيَانَا بَعْدَ مَا أَمَاتَنَا وَإِلَيْهِ النُّشُورُ» (on waking) as two items/lines. Apply app-wide where two duas are joined with " · ". All 21 languages.
 - Found while checking: Hisn al-Muslim texts still have اللَّه (fatha) in some places and (( )) brackets → normalise to اللّٰه and clean brackets.
+
+### C24 (11 Dec) — what shows while listening ("play all" adhkar) — NOT DONE (wait for user)
+- Now: no card is highlighted; player bar shows only "📖" for Quran parts, nothing for other duas; duas with no human recording are SKIPPED silently (playGroup → planOf null).
+- Plan: highlight + auto-scroll to the dhikr being read, its title in the player bar, count n shown, and never skip (phone voice or a visible pause) — the two sleep/wake duas read separately (C23).
