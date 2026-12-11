@@ -222,3 +222,7 @@ Before any release: build → automated check of every page in all 21 languages 
 - Family khatma (already exists — so C27 becomes "improve it", not new): each line = name + age (or age band). Juz' shared by ability, not equally: adult 18–60 full weight; 13–17 ¾; 61+ ½ (or ¾, user choice); 7–12 → short portions (half juz'/hizb, easier pages); under 7 → listening/short surahs from juz' 30, not counted as reading. Every juz' still covered exactly once; show who has which, editable by hand.
 - Same rule for all group features: daily question ranking by age band (C30), family challenges, kids' stars (C29), group adhkar/tasbih goals.
 - 21 languages; ages optional (no age → treated as adult).
+
+### C34 (11 Dec) — Mushaf page is cluttered — NOT DONE (wait for user)
+- Remove the colour chips «کاغەز / سپی / شەو»: the mushaf is always the paper style (st.mpBg forced to paper, also in dark mode).
+- The type chips («وەک چاپی مەدینە · ١٥ دێڕ (نووسین) · دەقی ئازاد · موسحەفی تەجوید») go in ONE horizontal scroll row (no wrapping), same for any surah/juz chip rows; the surah title row stays compact. Apply to every page with long chip rows (app-wide), 21 languages + RTL/LTR.
