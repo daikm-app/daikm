@@ -279,3 +279,8 @@ Respect: elderly mode = no animation; design rule = no clutter.
 - Quran: two settings exist — st.rec (verse-by-verse, for reading/adhkar parts; default 2 Minshawi) and st.recS (whole-surah listening). Make st.recS default = Hezha (index 18) for new users and for users who never chose (flag st.recSChosen).
 - Hezha has only 59 surahs and no verse-by-verse files → verse-by-verse (reading, adhkar Quran parts, hifz) stays Minshawi.
 - Missing surahs when Hezha is the default: proposed — play Peshawa Qadir Kurdi automatically with a small note «ئەم سورەتە بە دەنگی م. هێژا بەم زووانە دێت — ئێستا بە دەنگی م. پێشەوا». Asked user.
+
+### C39 (11 Dec) — "Golden" mushaf style (like the Golden Quran app screenshot) — NOT DONE (wait for user)
+- Full-screen reading: pure black background, white Uthmani text (KFGQPC font already in app), gold ornate ayah-number medallions, gold top bar (bookmark · juz' · surah name with back arrow · page grid), bottom: page number + hizb quarter on the left, compact floating player (rewind · play (gold) · forward · repeat · stop).
+- Our own drawing (no assets copied from that app). 15-line Madinah layout as in mushaf mode; swipe pages; tap to hide/show bars.
+- With C34 (only paper): mushaf look = 2 choices only → «📜 کاغەز» (default) and «✨ زێڕین» (black-gold); one small toggle, no clutter. Pending user's OK.
