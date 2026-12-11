@@ -1,7 +1,7 @@
 <!doctype html>
 <html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>دایکم · Daikm</title>
-<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="apple-touch-icon" href="icon-180.png?v=2">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -2580,7 +2580,7 @@ VIEWS.section=()=>{
 };
 VIEWS.entry=()=>{
   const sec=secById(route.sec),it=sec.items[route.i],c=route.count||0;
-  let h=`<p class="small muted">${esc(L(sec.title))}${it.g?" · "+esc(L(it.g)):""} · ${N(route.i+1)}/${N(sec.items.length)}</p>`;
+  let h=`<p class="small muted">${esc(L(sec.title))}${it.g?" · "+esc(L(it.g)):""} · ${(()=>{const G=grpIdx(sec,route.i);return N(G.indexOf(route.i)+1)+"/"+N(G.length)})()}</p>`;
   if(it.fig)h+=tjFig(it.fig);
   if(it.chain)h+=chainHtml(it.chain);
   if(it.ex)h+=`<div class="card" style="margin-top:8px"><div class="h3">${S("example")}</div><div class="stack">${it.ex.map(x=>`<div class="tjEx"><button class="ib" data-say="${esc(x.replace(/[{}]/g,""))}">${ic("speak")}</button><p class="tjAr">${tjColor(x,it.c)}</p></div>`).join("")}</div>${it.au?`<button class="btn" id="entQ" style="margin-top:10px">${ic("play")}${S("listen")}</button>`:""}</div>`;
@@ -2590,8 +2590,8 @@ VIEWS.entry=()=>{
   if(it.src)h+=`<p class="src" style="margin-top:12px"><b>${S("source")}:</b> ${esc(srcL(it.src))}</p>`;
   h+=`<button class="btn ghost" style="margin-top:10px;width:100%" data-shtxt="${esc([L(it.t),it.ar||"",L(it.d),it.src?"("+srcL(it.src)+")":""].filter(Boolean).join("\n\n"))}">⤴ ${S("share")}</button>`;
   if(it.n)h+=tDev(c,it.n);
-  const pv=route.i>0,nx=route.i<sec.items.length-1;
-  h+=`<div class="pager">${pv?`<button class="btn ghost" data-rep='${JSON.stringify({n:"entry",sec:sec.id,i:route.i-1})}'>${S("prev")}</button>`:"<span></span>"}${nx?`<button class="btn" data-rep='${JSON.stringify({n:"entry",sec:sec.id,i:route.i+1})}'>${S("next")}</button>`:"<span></span>"}</div>`;
+  const G=grpIdx(sec,route.i),gp=G.indexOf(route.i),pI=gp>0?G[gp-1]:null,nI=gp<G.length-1?G[gp+1]:null;
+  h+=`<div class="pager">${pI!=null?`<button class="btn ghost" data-rep='${JSON.stringify({n:"entry",sec:sec.id,i:pI})}'>${S("prev")}</button>`:"<span></span>"}${nI!=null?`<button class="btn" data-rep='${JSON.stringify({n:"entry",sec:sec.id,i:nI})}'>${S("next")}</button>`:(it.g&&G.length>1?`<button class="btn gold" data-go='${JSON.stringify({n:"section",sec:sec.id})}'>✓ ${S("grpDone")}</button>`:"<span></span>")}</div>`;
   {const w=h.replace(/<[^>]+>/g," ").split(/\s+/).filter(Boolean).length;if(w>120){const m=Math.max(1,Math.round(w/170));h=`<span class="rtime">⏱ ${N(m)} ${S("minRead")}</span>`+h}}
   page(L(it.t),h);
   if(it.calc==="zakat")zakatCalc();
@@ -13221,6 +13221,12 @@ qAllow:["کارپێکردنی قیبلەنما","Enable compass","تفعيل ا�
 const LG=["ku","en","ar","bad","id","bn","tr","fa","fr","zh","ha","es","de","hi","pt","so","uz","yo","ta","bs","sq"];
 for(const k in T){UI[k]=[T[k][0],T[k][1],T[k][2]];LG.forEach((l,i)=>{if(i<3)return;XL[l]=XL[l]||{};XL[l][k]=T[k][i]})}
 })();
+
+/* v2.21 — C32: next/previous stay inside the dhikr's own group (morning/evening, after prayer, sleep, daily…) */
+function grpIdx(sec,i){const it=sec.items[i];if(!it||!it.g)return sec.items.map((_,j)=>j);const k=it.g[1]||it.g[0];return sec.items.map((x,j)=>x.g&&(x.g===it.g||(x.g[1]||x.g[0])===k)?j:-1).filter(j=>j>=0)}
+(function(){const T={grpDone:["تەواو بوو — گەڕانەوە بۆ لیست","Finished — back to the list","انتهت — العودة إلى القائمة","ب دوماهی هات — زڤڕین بۆ لیستێ","Selesai — kembali ke daftar","শেষ — তালিকায় ফিরুন","Bitti — listeye dön","تمام شد — بازگشت به فهرست","Terminé — retour à la liste","完成 — 返回列表","An gama — koma jerin","Terminado — volver a la lista","Fertig — zurück zur Liste","पूर्ण — सूची पर वापस","Concluído — voltar à lista","Dhammaad — ku noqo liiska","Tugadi — ro'yxatga qaytish","Ó parí — padà sí àtòjọ","முடிந்தது — பட்டியலுக்குத் திரும்பு","Završeno — nazad na listu","Përfundoi — kthehu te lista"]};
+const LG=["ku","en","ar","bad","id","bn","tr","fa","fr","zh","ha","es","de","hi","pt","so","uz","yo","ta","bs","sq"];
+for(const k in T){UI[k]=[T[k][0],T[k][1],T[k][2]];LG.forEach((l,i)=>{if(i<3)return;XL[l]=XL[l]||{};XL[l][k]=T[k][i]})}})();
 
 </script>
 </body></html>
