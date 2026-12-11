@@ -296,3 +296,11 @@ Respect: elderly mode = no animation; design rule = no clutter.
 ### C40 (12 Dec) — BUG found via user: in «١٥ دێڕ» mushaf mode the ayah number is MISSING for every verse whose number sits at the start of the next line (574 verses, e.g. 15:39, 15:47). LIVE in 2.20 Android + web.
 - Cause: mlLineHtml used mk = sep ? end>ws.length : … — end never exceeds ws.length. Fix: mk = sep ? w>ws.length : end>=ws.length. FIXED in build221 (not published). Verified page 264: 20/20 markers (32–51).
 - Add to QA: count ayah markers on all 604 pages = 6236.
+
+### C41 (12 Dec, user) — NEW LOGO EVERYWHERE inside the apps (don't forget!)
+Master: _source/logo-2026-12-master-1024.png (black square, gold ring, hands). Replace the old logo in every place:
+- In-app (index.html): header round logo next to «?» (all pages), welcome/onboarding, splash/loading, About/«دەربارە», share-app page & QR card, share image cards, notifications large icon, any embedded data:image logo (check the 15 jpeg/png data URIs).
+- Android: launcher icons mipmap mdpi→xxxhdpi (ic_launcher.png + adaptive ic_launcher_foreground/background, foreground = gold ring + photo inside safe zone 66%, background = pure black), Play Store 512 icon + feature graphic.
+- iPhone: AppIcon 1024 (done in project), launch screen if it shows the logo, App Store listing.
+- Web/Safari: icon-180/192/512 (done 11 Dec), favicon, get/ smart-link page, privacy/support pages.
+- Check every size is crisp (no blur) and symmetric.
