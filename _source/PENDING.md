@@ -321,3 +321,4 @@ Master: _source/logo-2026-12-master-1024.png (black square, gold ring, hands). R
 4. Gentle, rare in-app rating request.
 5. Sharing: mosques, teachers, Quran schools, Islamic centres abroad; verse cards with /get link; short videos (TikTok/Instagram/YouTube Shorts) in several languages.
 6. Simple multilingual website for Google search.
+- C47b (12 Dec, user): ADVERTISE THE APP (promotion, not ads inside the app — app stays ad-free). After store listings are translated: Google App Campaigns, Apple Search Ads, Facebook/Instagram by country+language. Start small budget, 1–2 weeks test, peak 2–3 weeks before Ramadan. I prepare ad texts (21 languages), images and short videos; user opens accounts and pays.
