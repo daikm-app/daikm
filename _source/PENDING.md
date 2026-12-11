@@ -306,3 +306,10 @@ Master: _source/logo-2026-12-master-1024.png (black square, gold ring, hands). R
 - Check every size is crisp (no blur) and symmetric.
 
 ### PLAN (12 Dec, user): when the App Store approves 2.20 → finish ALL pending items (C23–C41) into one latest version and release BOTH Android and iPhone together (iPhone link in /get → App Store). Until then: Safari keeps getting urgent fixes only.
+
+### C42–C46 (12 Dec, user: "all important") — TOP PRIORITY in the final version (do 1 and 2 first)
+- C42 Quran text audit: automated word-by-word comparison of all 6236 verses with the official KFGQPC Hafs text; also every Quran verse quoted in adhkar/other sections; ayah markers 6236/6236 on 604 pages (done 12 Dec); no duplicated/missing words.
+- C43 Prayer times & adhan reliability: compare times for all cities with official calendars (Kurdistan Region ministry + others); adhan fires on time on all phones incl. battery-saver/Doze (exact alarms, battery-optimisation guide); fix Android crash C10 (ForegroundService) — same native work.
+- C44 Hadith sources: every hadith has a correct book + number, same in all 21 languages; automated check for missing/odd references.
+- C45 Backup & transfer: export/import of user data (khatma, bookmarks, tasbih, settings, hifz) — file or QR, no account, no server; works between Android ↔ iPhone ↔ Safari.
+- C46 Speed on old/cheap phones: startup time, memory, lazy-load heavy parts (5.3 MB page), smooth scrolling; test on low-end profile.
