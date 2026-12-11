@@ -232,3 +232,4 @@ Before any release: build → automated check of every page in all 21 languages 
 - Chip rows: one line, horizontal scroll. No duplicate buttons. Short labels.
 - New features (C24–C33) start simple with sensible defaults; extra settings hidden until needed.
 - Before release: review every page for clutter (count buttons above the fold), not only for errors.
+- (11 Dec, user) NO DUPLICATES anywhere: audit and merge duplicate pages, buttons and content. Already seen: two library views (lib/library), two Ramadan views (ramadan/ram2), same dhikr repeated in several lists (Ayat al-Kursi ×3, three Quls ×3 in azkar/ruqyah), search in several places, two qibla entry points. One home for each thing; other places link to it.
