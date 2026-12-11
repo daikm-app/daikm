@@ -226,3 +226,9 @@ Before any release: build → automated check of every page in all 21 languages 
 ### C34 (11 Dec) — Mushaf page is cluttered — NOT DONE (wait for user)
 - Remove the colour chips «کاغەز / سپی / شەو»: the mushaf is always the paper style (st.mpBg forced to paper, also in dark mode).
 - The type chips («وەک چاپی مەدینە · ١٥ دێڕ (نووسین) · دەقی ئازاد · موسحەفی تەجوید») go in ONE horizontal scroll row (no wrapping), same for any surah/juz chip rows; the surah title row stays compact. Apply to every page with long chip rows (app-wide), 21 languages + RTL/LTR.
+
+### DESIGN RULE (11 Dec, user): "don't make it complicated" — applies to every page and every new feature
+- One clear main action per screen; secondary options behind one small "⋯ زیاتر" button.
+- Chip rows: one line, horizontal scroll. No duplicate buttons. Short labels.
+- New features (C24–C33) start simple with sensible defaults; extra settings hidden until needed.
+- Before release: review every page for clutter (count buttons above the fold), not only for errors.
