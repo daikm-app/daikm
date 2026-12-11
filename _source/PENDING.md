@@ -213,3 +213,7 @@
 
 ### QUALITY RULE (11 Dec, user): "no mistakes at all — the app is with everyone now"
 Before any release: build → automated check of every page in all 21 languages × light/dark × small/large phone × elderly mode → overlap/contrast/missing-text scan → JS errors = 0 → audio links checked → Allah name/موسڵمان spelling scan → sources present for every new text → keep previous signed build for rollback → Google Play: release to 100% (user’s choice, 11 Dec — no staged rollout).
+
+### C32 (11 Dec) — friend: adhkar get mixed (morning → eating → sleep) — BUG, NOT FIXED YET (wait for user)
+- Cause: VIEWS.entry pager goes to sec.items[i±1] across the whole "azkar" section, ignoring the group. Order in data is interleaved: M×8, P×3, S×3, D×10, M×7, P×2, S×4, D×8 — so even morning adhkar are split in two blocks; "next" after the 8th morning dhikr jumps to after-prayer, sleep, eating.
+- Fix: next/prev and "n/total" stay inside the same group (it.g), items ordered by group; at the end of a group show "finished ✓" + back to the list (no jump into another group). Same for "play all". Check every section that has groups (azkar, ruqyah, hajj, duas…).
