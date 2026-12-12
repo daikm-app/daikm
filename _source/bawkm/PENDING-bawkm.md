@@ -18,3 +18,6 @@
   • Backup source + PENDING on GitHub every change; never lose notes.
   • Share link via smart /get page; anonymous general share text.
 - B3 (13 Dec, user): start Bawkm 2.0. NOT for Google Play yet — APK for the user's own phone only (Play later). Home sample in Daikm style shown (bawkm-home-sample.png: teal/gold header, father's hand logo, 4 language chips, 122/104/115, 15 sections with 6 "نوێ", bottom tabs). Build in stages, show each stage.
+- 13 Dec: Bawkm 2.0.0 (versionCode 2) STAGE 1 built → /home/claude/bawkm/rel/Bawkm-2.0.0.apk (same key as 1.0.1, v2 signature).
+  Done: Daikm look (teal/gold header, father's-hand logo, round buttons), 4 languages UI (ku/bad/ar/en, RTL/LTR), 15 tiles (6 marked نوێ → "next stage" card), bottom tabs (home/search/saved/settings), saved ⭐ topics, settings (language, text size, light/dark), About page (dedication), checked 4 langs × 9 pages: no JS errors, no overflow.
+  Next: STAGE 2 = content of the 6 new sections (sources); STAGE 3 = translate all content to bad/ar/en.
