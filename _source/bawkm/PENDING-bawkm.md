@@ -17,3 +17,4 @@
   • Keep every licence/permission in writing before using content (first-aid content: cite Red Crescent/WHO public guides; labour law: official text).
   • Backup source + PENDING on GitHub every change; never lose notes.
   • Share link via smart /get page; anonymous general share text.
+- B3 (13 Dec, user): start Bawkm 2.0. NOT for Google Play yet — APK for the user's own phone only (Play later). Home sample in Daikm style shown (bawkm-home-sample.png: teal/gold header, father's hand logo, 4 language chips, 122/104/115, 15 sections with 6 "نوێ", bottom tabs). Build in stages, show each stage.
