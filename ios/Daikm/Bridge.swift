@@ -15,10 +15,17 @@ enum Bridge {
         center.requestAuthorization(options: [.alert, .sound, .badge]) { granted, _ in
             guard granted else { return }
             let now = Date().timeIntervalSince1970 * 1000
+            // iOS keeps only 64 pending alerts. Adhans come first (up to 45 = 9 days), other reminders fill the rest,
+            // so the adhan never stops when many reminders are switched on.
+            let valid = arr.filter { $0.count >= 3 && (($0[0] as? NSNumber)?.doubleValue ?? 0) > now + 1000 }
+                .sorted { (($0[0] as? NSNumber)?.doubleValue ?? 0) < (($1[0] as? NSNumber)?.doubleValue ?? 0) }
+            let adh = valid.filter { adhanKeys.contains($0[2] as? String ?? "") }.prefix(45)
+            let rest = valid.filter { !adhanKeys.contains($0[2] as? String ?? "") }.prefix(60 - adh.count)
+            let picked = (Array(adh) + Array(rest)).sorted { (($0[0] as? NSNumber)?.doubleValue ?? 0) < (($1[0] as? NSNumber)?.doubleValue ?? 0) }
             var n = 0
-            for e in arr {
+            for e in picked {
                 if n >= 60 { break }
-                guard e.count >= 3, let ms = (e[0] as? NSNumber)?.doubleValue, ms > now + 1000 else { continue }
+                guard let ms = (e[0] as? NSNumber)?.doubleValue else { continue }
                 let title = e[1] as? String ?? ""
                 let snd = e[2] as? String ?? "beep"
                 let body = e.count > 3 ? (e[3] as? String ?? "") : ""

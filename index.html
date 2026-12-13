@@ -13470,5 +13470,10 @@ function addChip(){document.querySelectorAll('.chips [data-sr="daily"]').forEach
 new MutationObserver(()=>{if(document.querySelector('.chips [data-sr="daily"]')&&!document.querySelector('[data-sr="dead"]'))addChip()}).observe(document.body,{childList:true,subtree:true});
 })();
 
+/* v2.22 — C43: whenever the app comes back to the screen, renew the adhan/reminder alarms (keeps them going even if the phone kept only a few days) */
+(function(){let last=Date.now();
+document.addEventListener("visibilitychange",()=>{if(document.hidden)return;if(Date.now()-last<3*36e5)return;last=Date.now();try{adhanSchedule()}catch(_){}});
+})();
+
 </script>
 </body></html>
