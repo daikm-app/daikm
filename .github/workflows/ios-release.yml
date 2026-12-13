@@ -6,6 +6,9 @@ name: iPhone app — send to App Store (TestFlight)
 #   ASC_KEY_P8          the whole text of the downloaded AuthKey_XXXX.p8 file (open it, copy everything)
 on:
   workflow_dispatch:
+  push:
+    branches: [release-2.21]
+    paths: ['ios/asc/testflight.txt']
 permissions:
   contents: write
 jobs:
