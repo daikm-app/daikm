@@ -13488,6 +13488,7 @@ function apply(lang,map){const seen=new WeakSet();let n=0;
   if(Array.isArray(o)&&o.length===3&&typeof o[1]==="string"&&typeof o[0]==="string"&&ar.test(o[0])&&lat.test(o[1])){const t=map[o[1]];if(t){const m=XT.get(o)||{};if(m[lang]==null){m[lang]=t;XT.set(o,m);n++}}return}
   for(const k of Object.keys(o)){try{walk(o[k],d+1)}catch(e){}}}
  for(const k of NAMES){if(k==="UI"||k==="XL")continue;let v;try{v=(0,eval)(k)}catch(e){continue}if(v&&typeof v==="object")walk(v,0)}
+ try{walk(window.FST,0)}catch(e){}
  return n}
 window.LCD=function(lang,map){try{DONE[lang]=apply(lang,map);if(st.lang===lang)render()}catch(e){}};
 function need(){const l=st.lang;if(OWN.has(l)||l===cur)return;cur=l;if(DONE[l]!=null)return;const s=document.createElement("script");s.src="d/lc/"+l+".js?v="+(window.APP_VER||"");s.async=true;s.onerror=()=>{cur=null};document.head.appendChild(s)}
