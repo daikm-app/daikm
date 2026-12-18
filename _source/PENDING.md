@@ -337,3 +337,7 @@ Still open (native): C10 crash, C16 silent/Fajr alarm, C36b push (needs APNs key
 - C46: start-up 0.9 s normal / 3.4 s on 4x slower phone; mostly parsing; no change.
 - Bawkm 2.0.1 (versionCode 3): stage 2 content done for quake(5) heater(5, moved CO+gas from Home) elder(4) halal(4) sadaqa(3) scam(4), with sources. Stage 3 translations not done.
 - Not done: C19 content translations (18 languages), Android native C10/C16/C43 (no source), push C36b (APNs key by user).
+
+### 18 Dec — WAIT (user: do it only when told)
+- C48: Khalil Mahmoud Kurdi adhan (key khalilkurdi, added 18 Dec in release-2.21: web ADHANS, Android raw+arsc/pb, iOS Adhan/Sounds) is NOT a Fajr adhan. Remove it from the Fajr list (#adSndF) only; keep it in the normal adhan list (#adSnd). Also make sure adSnd() never uses it for Fajr (i===0) if a user picked it as the general sound: Fajr then falls back to the same-as-others rule only when it is not khalilkurdi -> use assaffajr/nezhadkurd. Both systems.
+- Permission voice note from Khalil Mahmoud Kurdi still needed (for Apple).
