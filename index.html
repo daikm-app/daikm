@@ -2679,7 +2679,7 @@ VIEWS.qibla=()=>{const c=cityObj(),qb=qiblaBearing(c.lat,c.lon);
   startCompass();setTimeout(()=>{if(heading==null)updateDial()},2500);
 };
 /* ===== ADHAN scheduling ===== */
-const ADHANS=[["nezhadkurd",["نەژاد نەورۆز - کورد","Nezhad Nawroz - Kurd","نژاد نوروز - كرد"]],["nezhadnahawand",["نەژاد نەورۆز - نهاوند","Nezhad Nawroz - Nahawand","نژاد نوروز - نهاوند"]],["makkah1",["حەرەمی مەککە","Masjid al-Haram, Makkah","الحرم المكي"]],["dosari",["شێخ یاسر الدوسري","Sheikh Yasser Al-Dosari","الشيخ ياسر الدوسري"]],["beep",UI.beep],["vib",UI.vib]];
+const ADHANS=[["nezhadkurd",["نەژاد نەورۆز - کورد","Nezhad Nawroz - Kurd","نژاد نوروز - كرد"]],["nezhadnahawand",["نەژاد نەورۆز - نهاوند","Nezhad Nawroz - Nahawand","نژاد نوروز - نهاوند"]],["makkah1",["حەرەمی مەککە","Masjid al-Haram, Makkah","الحرم المكي"]],["dosari",["شێخ یاسر الدوسري","Sheikh Yasser Al-Dosari","الشيخ ياسر الدوسري"]],["khalilkurdi",["خەلیل مەحمود کوردی","Khalil Mahmoud Kurdi","خليل محمود الكردي"]],["beep",UI.beep],["vib",UI.vib]];
 function ADKEYS(){return ADHANS.map(x=>x[0]).concat(["assaffajr"])}
 function adSnd(ad,i){const ok=k=>k&&ADKEYS().includes(k);if(i===0&&ok(ad.fs))return ad.fs;return ok(ad.snd)&&ad.snd!=="assaffajr"?ad.snd:"nezhadkurd"}
 if(st.ad&&(!ADKEYS().includes(st.ad.snd)||(st.ad.v2||0)<2)){st.ad.snd="nezhadkurd";st.ad.v2=2;try{localStorage.setItem("daikm",JSON.stringify(st))}catch(e){}}

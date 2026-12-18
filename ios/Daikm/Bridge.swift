@@ -3,7 +3,7 @@ import UserNotifications
 
 enum Bridge {
     /// adhans bundled with the app (full mp3 in Adhan/, 29-second alert sound adhan_<key>.wav)
-    static let adhanKeys: Set<String> = ["nezhadkurd", "nezhadnahawand", "makkah1", "dosari", "assaffajr", "qatami"]
+    static let adhanKeys: Set<String> = ["nezhadkurd", "nezhadnahawand", "makkah1", "dosari", "assaffajr", "qatami", "khalilkurdi"]
 
     /// list from the page: [[timeMs, title, sound, body?, routeJson?], ...]  (iOS keeps at most 64 alerts)
     static func schedule(_ json: String, city: String) {
