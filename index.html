@@ -2681,7 +2681,7 @@ VIEWS.qibla=()=>{const c=cityObj(),qb=qiblaBearing(c.lat,c.lon);
 /* ===== ADHAN scheduling ===== */
 const ADHANS=[["nezhadkurd",["نەژاد نەورۆز - کورد","Nezhad Nawroz - Kurd","نژاد نوروز - كرد"]],["nezhadnahawand",["نەژاد نەورۆز - نهاوند","Nezhad Nawroz - Nahawand","نژاد نوروز - نهاوند"]],["makkah1",["حەرەمی مەککە","Masjid al-Haram, Makkah","الحرم المكي"]],["dosari",["شێخ یاسر الدوسري","Sheikh Yasser Al-Dosari","الشيخ ياسر الدوسري"]],["khalilkurdi",["خەلیل مەحمود کوردی","Khalil Mahmoud Kurdi","خليل محمود الكردي"]],["beep",UI.beep],["vib",UI.vib]];
 function ADKEYS(){return ADHANS.map(x=>x[0]).concat(["assaffajr"])}
-function adSnd(ad,i){const ok=k=>k&&ADKEYS().includes(k);if(i===0&&ok(ad.fs))return ad.fs;return ok(ad.snd)&&ad.snd!=="assaffajr"?ad.snd:"nezhadkurd"}
+function adSnd(ad,i){const ok=k=>k&&ADKEYS().includes(k);if(i===0&&ok(ad.fs)&&ad.fs!=="khalilkurdi")return ad.fs;if(i===0&&ad.snd==="khalilkurdi")return "nezhadkurd";return ok(ad.snd)&&ad.snd!=="assaffajr"?ad.snd:"nezhadkurd"}
 if(st.ad&&(!ADKEYS().includes(st.ad.snd)||(st.ad.v2||0)<2)){st.ad.snd="nezhadkurd";st.ad.v2=2;try{localStorage.setItem("daikm",JSON.stringify(st))}catch(e){}}
 function adhanSchedule(){
   if(!window.NoorAdhan)return;
@@ -2697,7 +2697,7 @@ function adhanPanel(){const ad=st.ad||{};
   if(!window.NoorAdhan)return `<div class="card"><div class="h3">${ic("speak")} ${S("adhan")}</div><p class="small muted" style="margin:0">${S("adhanWeb")}</p></div>`;
   return `<div class="card stack"><div class="row" style="justify-content:space-between"><div class="h3" style="margin:0">${ic("speak")} ${S("adhan")}</div><button class="chip" id="adOn" aria-pressed="${!!ad.on}">${ad.on?S("adhanOn")+" ✓":S("adhanOff")}</button></div>
    <label class="f">${S("adhanSound")}<select id="adSnd">${ADHANS.map(x=>`<option value="${x[0]}" ${ad.snd===x[0]?"selected":""}>${esc(L(x[1]))}</option>`).join("")}</select></label>
-   <label class="f">${S("adhanFajr")}<select id="adSndF"><option value="">${S("adSame")}</option><option value="assaffajr" ${ad.fs==="assaffajr"?"selected":""}>${esc(L(UI.adAssaf))}</option>${ADHANS.filter(x=>!["beep","vib"].includes(x[0])).map(x=>`<option value="${x[0]}" ${ad.fs===x[0]?"selected":""}>${esc(L(x[1]))}</option>`).join("")}</select></label>
+   <label class="f">${S("adhanFajr")}<select id="adSndF"><option value="">${S("adSame")}</option><option value="assaffajr" ${ad.fs==="assaffajr"?"selected":""}>${esc(L(UI.adAssaf))}</option>${ADHANS.filter(x=>!["beep","vib","khalilkurdi"].includes(x[0])).map(x=>`<option value="${x[0]}" ${ad.fs===x[0]?"selected":""}>${esc(L(x[1]))}</option>`).join("")}</select></label>
    <div class="row"><button class="btn ghost" id="adTest" style="flex:1">${ic("play")}${S("test")}</button><button class="btn ghost" id="adStop" style="flex:1">${ic("stop")}${S("stopT")}</button></div>
    <div class="small muted">${S("perPrayer")}</div><div class="chips">${[0,2,3,4,5].map(i=>`<button class="chip" data-adp="${i}" aria-pressed="${!!(ad.p||[])[i]}">${S(PK[i])}</button>`).join("")}</div>
    <p class="small muted" style="margin:0">${S("adhanNote")}</p></div>`}
@@ -13473,6 +13473,26 @@ new MutationObserver(()=>{if(document.querySelector('.chips [data-sr="daily"]')&
 /* v2.22 — C43: whenever the app comes back to the screen, renew the adhan/reminder alarms (keeps them going even if the phone kept only a few days) */
 (function(){let last=Date.now();
 document.addEventListener("visibilitychange",()=>{if(document.hidden)return;if(Date.now()-last<3*36e5)return;last=Date.now();try{adhanSchedule()}catch(_){}});
+})();
+
+/* v2.22 — C49: time left until the adhan is large and clear on the home arch */
+(function(){const c=document.createElement("style");c.textContent=`.arch .aC{font-size:16px!important;font-weight:800!important;color:#fff!important;letter-spacing:.2px;margin-top:4px;text-shadow:0 1px 6px rgba(0,0,0,.35)}`;document.head.appendChild(c)})();
+
+/* v2.22 — C19: content in every language. d/lc/<lang>.js holds {English text: translation}; it is applied through XT so L() shows it. */
+(function(){
+const NAMES=["AB", "ADAB", "ADHANS", "AG", "AKH", "AUD", "AUTO", "BID_COMMON", "BID_HAJJ", "BIO", "BOOKS", "BUF", "CARDS", "CAT", "CATS", "CEN", "CEN_NAME", "CITIES", "CR", "CR_ST", "CW", "DC", "DEEDS", "DEF", "DLS", "DUA", "DZ_SC", "EMG", "EMO", "EU_CC", "EV", "FQB", "FR", "FRI", "FULL", "G2", "GH", "GLO", "GM", "GMETA", "GOALS", "GQ", "GREET", "GRN2", "GU", "GUIDE", "G_M", "HAD", "HC_SIGNS", "HEL", "HF", "HG", "HGROUPS", "HIFZ_TIPS", "HISN", "HJC", "HM", "HOW", "HP", "HR", "HRM", "HUBS", "HUB_ICON", "HZ", "IB_ADD", "ICON", "IG_ADD", "IK", "IMAMS", "JUZ", "KAABA", "KAS2", "KB", "KB_ADD", "KEYS", "KG", "KG_ADD", "KG_BADGES", "KG_CATS", "KG_DAY2", "KG_LV", "KG_PER", "KG_SHOP", "KG_TASKS", "KG_WEEK", "KHS", "KID_AR", "KID_KU", "KID_NUM", "KKL2", "KLQ", "KLT", "KMEM", "KP", "KQUIZ", "KS", "KTIMES", "KUN", "KU_LINKS", "KU_MON", "KWUDU", "KYT", "LADS", "LBY", "LETTERS", "LG", "LI", "LIB", "LIB_EMO", "LS", "LVN", "MDP", "METHODS", "MIQATS", "MKH", "MN_D", "MN_S", "MPAGES", "MRH", "MUH_DEF", "MUH_MAX", "NAMES", "NAT", "NETCB", "NOTE", "NUR", "OCC", "OF", "PAL", "PATTERN_POSITION_TABLE", "PCL", "PG", "PH_BAR", "PK", "PKEYS", "PLACES_MD", "PLACES_MK", "PN", "POSE", "PRAYER_TYPES", "PRAY_STEPS", "PRE", "PRG", "PRO", "PROV", "PS", "PST", "PWORD", "QADH", "QB", "QC", "QD", "QFACTS", "QFONTS", "QNOTE", "QP", "QPCF", "QQ", "QSTAT", "RAMG", "RDA2", "RECITERS", "RS_BLOCK_TABLE", "SAJDA", "SAJDA2", "SA_EMERG", "SEER", "SIGN", "SIT", "SL", "SND", "SR", "STA2", "STAGES", "STD", "STG_IC", "SUN_HAJJ", "SUN_UMRAH", "SURAHS", "SURAH_BY_NAME", "TABS", "TAB_OF", "TAG", "TC", "TCOL", "TFC", "TFINFO", "TJKEY", "TJR", "TOPICS", "TSB", "TWF", "UI", "UIFONTS", "UMS", "VIEWS", "W100", "WCM", "WC_RULES", "WD", "WI_ADAB", "WI_LANGS", "WI_TXT", "WK_KU", "WL", "WMM", "WTD2", "WUDU", "X2", "X3", "X4", "XB", "XL", "XLANGS", "XTILES", "XTILES2", "XV"];
+const OWN=new Set(["ku","en","ar"]);let cur=null;const DONE={};
+const ar=/[\u0600-\u06FF]/,lat=/[A-Za-z]/;
+function apply(lang,map){const seen=new WeakSet();let n=0;
+ function walk(o,d){if(!o||typeof o!=="object"||seen.has(o)||d>9)return;seen.add(o);
+  if(Array.isArray(o)&&o.length===3&&typeof o[1]==="string"&&typeof o[0]==="string"&&ar.test(o[0])&&lat.test(o[1])){const t=map[o[1]];if(t){const m=XT.get(o)||{};if(m[lang]==null){m[lang]=t;XT.set(o,m);n++}}return}
+  for(const k of Object.keys(o)){try{walk(o[k],d+1)}catch(e){}}}
+ for(const k of NAMES){if(k==="UI"||k==="XL")continue;let v;try{v=(0,eval)(k)}catch(e){continue}if(v&&typeof v==="object")walk(v,0)}
+ return n}
+window.LCD=function(lang,map){try{DONE[lang]=apply(lang,map);if(st.lang===lang)render()}catch(e){}};
+function need(){const l=st.lang;if(OWN.has(l)||l===cur)return;cur=l;if(DONE[l]!=null)return;const s=document.createElement("script");s.src="d/lc/"+l+".js?v="+(window.APP_VER||"");s.async=true;s.onerror=()=>{cur=null};document.head.appendChild(s)}
+const _r=render;render=function(){const o=_r.apply(this,arguments);try{need()}catch(_){}return o};
+setTimeout(need,0);
 })();
 
 </script>
