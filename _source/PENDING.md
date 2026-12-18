@@ -344,3 +344,6 @@ Still open (native): C10 crash, C16 silent/Fajr alarm, C36b push (needs APNs key
 
 ### 18 Dec — CANCELLED by user
 - C36b push notifications without opening the app (APNs/FCM) — removed from the plan. Do not raise it again. The in-app news box (C36) stays.
+
+### 18 Dec — CANCELLED by user
+- Android native fixes C10 (crash 0.3%), C16 (adhan in silent mode), C43 Android (delayed adhan) — removed from the plan. Do not raise again unless many users complain.
