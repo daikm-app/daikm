@@ -341,3 +341,6 @@ Still open (native): C10 crash, C16 silent/Fajr alarm, C36b push (needs APNs key
 ### 18 Dec — WAIT (user: do it only when told)
 - C48: Khalil Mahmoud Kurdi adhan (key khalilkurdi, added 18 Dec in release-2.21: web ADHANS, Android raw+arsc/pb, iOS Adhan/Sounds) is NOT a Fajr adhan. Remove it from the Fajr list (#adSndF) only; keep it in the normal adhan list (#adSnd). Also make sure adSnd() never uses it for Fajr (i===0) if a user picked it as the general sound: Fajr then falls back to the same-as-others rule only when it is not khalilkurdi -> use assaffajr/nezhadkurd. Both systems.
 - Permission voice note from Khalil Mahmoud Kurdi still needed (for Apple).
+
+### 18 Dec — CANCELLED by user
+- C36b push notifications without opening the app (APNs/FCM) — removed from the plan. Do not raise it again. The in-app news box (C36) stays.
