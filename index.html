@@ -2700,7 +2700,7 @@ function adhanPanel(){const ad=st.ad||{};
    <label class="f">${S("adhanFajr")}<select id="adSndF"><option value="">${S("adSame")}</option><option value="assaffajr" ${ad.fs==="assaffajr"?"selected":""}>${esc(L(UI.adAssaf))}</option>${ADHANS.filter(x=>!["beep","vib","khalilkurdi"].includes(x[0])).map(x=>`<option value="${x[0]}" ${ad.fs===x[0]?"selected":""}>${esc(L(x[1]))}</option>`).join("")}</select></label>
    <div class="row"><button class="btn ghost" id="adTest" style="flex:1">${ic("play")}${S("test")}</button><button class="btn ghost" id="adStop" style="flex:1">${ic("stop")}${S("stopT")}</button></div>
    <div class="small muted">${S("perPrayer")}</div><div class="chips">${[0,2,3,4,5].map(i=>`<button class="chip" data-adp="${i}" aria-pressed="${!!(ad.p||[])[i]}">${S(PK[i])}</button>`).join("")}</div>
-   <p class="small muted" style="margin:0">${W?S("adhanWebN"):S("adhanNote")}</p></div>`}
+   <p class="small muted" style="margin:0">${W?S("adhanWebN"):S("adhanNote")}</p>${W?`<button class="btn ghost" id="calB">${S("calBtn")}</button><p class="small muted" style="margin:0">${S("calNote")}</p>`:""}</div>`}
 /* Safari (web) adhan: listen to every adhan voice, and the adhan plays by itself while Daikm is open on the screen */
 UI.adhanWebN=["لە سەفاریدا بانگ تەنها ئەو کاتە لێدەدرێت کە ئەپی دایکم لەسەر شاشە کراوە بێت؛ شاشەکە دامەخە. بە ▶ گوێ لە هەر دەنگێک بگرە.","In Safari the adhan plays only while Daikm is open on the screen; keep the screen on. Tap ▶ to listen to each voice.","في سفاري يُرفع الأذان فقط ما دام تطبيق دايكم مفتوحًا على الشاشة؛ أبقِ الشاشة مضاءة. اضغط ▶ للاستماع إلى كل صوت."];
 (function(){const T={tr:"Safari'de ezan yalnızca Daikm ekranda açıkken okunur; ekranı açık tutun. Her sesi dinlemek için ▶'ye dokunun.",fa:"در سافاری اذان فقط وقتی پخش می‌شود که دایکم روی صفحه باز باشد؛ صفحه را روشن نگه دارید. برای شنیدن هر صدا ▶ را بزنید.",id:"Di Safari, azan hanya berbunyi saat Daikm terbuka di layar; biarkan layar tetap menyala. Ketuk ▶ untuk mendengarkan setiap suara.",bn:"সাফারিতে আজান শুধু তখনই বাজে যখন দাইকম স্ক্রিনে খোলা থাকে; স্ক্রিন চালু রাখুন। প্রতিটি কণ্ঠ শুনতে ▶ চাপুন।",hi:"Safari में अज़ान तभी बजती है जब Daikm स्क्रीन पर खुला हो; स्क्रीन चालू रखें। हर आवाज़ सुनने के लिए ▶ दबाएँ।",fr:"Dans Safari, l'adhan ne retentit que lorsque Daikm est ouvert à l'écran ; gardez l'écran allumé. Touchez ▶ pour écouter chaque voix.",de:"In Safari ertönt der Adhan nur, solange Daikm auf dem Bildschirm geöffnet ist; lassen Sie den Bildschirm an. Tippen Sie auf ▶, um jede Stimme anzuhören.",es:"En Safari, el adhan solo suena mientras Daikm está abierto en la pantalla; mantén la pantalla encendida. Toca ▶ para escuchar cada voz.",pt:"No Safari, o adhan só toca enquanto o Daikm está aberto no ecrã; mantenha o ecrã ligado. Toque em ▶ para ouvir cada voz.",zh:"在 Safari 中，只有当 Daikm 在屏幕上打开时才会播放宣礼；请保持屏幕常亮。点按 ▶ 试听每个声音。",so:"Safari-ga, aadaanku wuxuu yeeraa oo kaliya marka Daikm uu shaashadda ku furan yahay; shaashadda ha daminin. Taabo ▶ si aad u dhegeysato cod kasta.",uz:"Safari'da azon faqat Daikm ekranda ochiq bo'lganda yangraydi; ekranni yoqilgan holda qoldiring. Har bir ovozni tinglash uchun ▶ ni bosing.",bs:"U Safariju se ezan čuje samo dok je Daikm otvoren na ekranu; držite ekran upaljenim. Dodirnite ▶ da poslušate svaki glas.",sq:"Në Safari ezani luhet vetëm kur Daikm është i hapur në ekran; mbajeni ekranin ndezur. Prekni ▶ për të dëgjuar çdo zë.",ha:"A Safari, kiran salla yana kunnuwa ne kawai idan Daikm a buɗe yake a allo; ka bar allon a kunne. Taɓa ▶ don sauraron kowace murya.",yo:"Nínú Safari, ìpè ìrun máa ń dún nígbà tí Daikm bá ṣí sílẹ̀ lójú ìbòjú nìkan; jẹ́ kí ìbòjú wà ní títàn. Tẹ ▶ láti gbọ́ ohùn kọ̀ọ̀kan.",ta:"Safari-யில் Daikm திரையில் திறந்திருக்கும்போது மட்டுமே பாங்கு ஒலிக்கும்; திரையை அணைக்காமல் வைத்திருங்கள். ஒவ்வொரு குரலையும் கேட்க ▶ ஐத் தட்டுங்கள்."};for(const l in T){XL[l]=XL[l]||{};XL[l].adhanWebN=T[l]}})();
@@ -7649,7 +7649,7 @@ function hcClean(t){t=(t||"").replace(/https?:\/\/\S+/g," ").replace(/[\u{1F000}
  if(!best)best=t;best=best.replace(/[\u064B-\u065F\u0670\u0640]/g,"").replace(/^(\s|قال رسول الله|قال النبي|عن النبي|صلى الله عليه وسلم|ﷺ|«|")+/g,"").replace(/[«»"()]/g," ").replace(/[^\u0621-\u064A\s]/g," ").replace(/\s+/g," ").trim();
  return best.split(" ").slice(0,12).join(" ")}
 VIEWS.hcheck=()=>{const t=route.t||st.hcLast||"";
- page(S("hcT"),`<div class="stack"><p class="muted small" style="margin:0">${S("hcSub")}</p><textarea id="hcTxt" rows="6" dir="auto">${esc(t)}</textarea>
+ page(S("hcT"),`<div class="stack"><p class="muted small" style="margin:0">${S("hcSub")}</p><button class="btn ghost" id="hcPasteB">${S("hcPaste")}</button><textarea id="hcTxt" rows="6" dir="auto">${esc(t)}</textarea>
  <button class="btn big" id="hcGoB">${S("hcGo")}</button><button class="btn ghost" id="hcGgB">🔎 Google · dorar.net</button><button class="btn ghost" id="hcInB">${S("hcIn")}</button>
  <details class="card"><summary class="h3" style="margin:0">${S("hcHow")}</summary><p style="margin:8px 0 0;line-height:1.9">${S("hcHowT")}</p></details>
  <div class="card stack"><div class="h3" style="margin:0">${S("hcSigns")}</div>${HC_SIGNS.map(s=>`<div>${s[0]} ${esc(L(s[1]))}</div>`).join("")}<p class="src" style="margin:0">ابن القيم — المنار المنيف في الصحيح والضعيف</p></div>
@@ -13513,6 +13513,54 @@ function need(){const l=st.lang;if(OWN.has(l)||l===cur)return;cur=l;if(DONE[l]!=
 const _r=render;render=function(){const o=_r.apply(this,arguments);try{need()}catch(_){}return o};
 setTimeout(need,0);
 })();
+
+/* ===== 2.21 Safari extras: prayer times in the iPhone Calendar, Quran on the lock screen, paste button for hadith check ===== */
+Object.assign(UI,{
+ calBtn:["📅 کاتەکانی نوێژ بخە ناو ساڵنامەی ئایفۆن (٣٠ ڕۆژ)","📅 Add prayer times to the iPhone Calendar (30 days)","📅 أضف أوقات الصلاة إلى تقويم الآيفون (٣٠ يومًا)"],
+ calNote:["ئایفۆنەکەت لە کاتی هەر نوێژێک و بەیانیی هەینی بۆ سووڕەتی کەهف ئاگادارت دەکاتەوە، تەنانەت کاتێک قفڵە. هەموو مانگێک دووبارەی بکەرەوە.","Your iPhone will alert you at every prayer time, and on Friday mornings for Surah al-Kahf, even when it is locked. Repeat this every month.","سينبهك الآيفون عند كل صلاة، وصباح الجمعة لسورة الكهف، حتى وهو مقفل. كرّر ذلك كل شهر."],
+ kahfEv:["سووڕەتی کەهف — هەینی","Surah al-Kahf — Friday","سورة الكهف — الجمعة"],
+ hcPaste:["📋 دانانی دەقی کۆپیکراو","📋 Paste copied text","📋 لصق النص المنسوخ"]});
+(function(){const T={
+tr:["📅 Namaz vakitlerini iPhone Takvimi'ne ekle (30 gün)","iPhone'unuz her namaz vaktinde ve cuma sabahları Kehf suresi için, kilitliyken bile sizi uyarır. Bunu her ay tekrarlayın.","Kehf suresi — Cuma","📋 Kopyalanan metni yapıştır"],
+fa:["📅 اوقات نماز را به تقویم آیفون اضافه کنید (۳۰ روز)","آیفون شما در وقت هر نماز و صبح‌های جمعه برای سوره کهف، حتی وقتی قفل است، به شما یادآوری می‌کند. هر ماه این کار را تکرار کنید.","سوره کهف — جمعه","📋 چسباندن متن کپی‌شده"],
+id:["📅 Tambahkan waktu salat ke Kalender iPhone (30 hari)","iPhone Anda akan mengingatkan di setiap waktu salat, dan setiap Jumat pagi untuk surah Al-Kahfi, bahkan saat terkunci. Ulangi setiap bulan.","Surah Al-Kahfi — Jumat","📋 Tempel teks yang disalin"],
+bn:["📅 নামাজের সময় আইফোন ক্যালেন্ডারে যোগ করুন (৩০ দিন)","আপনার আইফোন প্রতিটি নামাজের সময় এবং জুমার সকালে সূরা কাহফের জন্য আপনাকে সতর্ক করবে, লক থাকলেও। প্রতি মাসে এটি আবার করুন।","সূরা কাহফ — জুমা","📋 কপি করা লেখা পেস্ট করুন"],
+hi:["📅 नमाज़ के समय iPhone कैलेंडर में जोड़ें (30 दिन)","आपका iPhone हर नमाज़ के समय और जुमे की सुबह सूरह अल-कहफ़ के लिए आपको सचेत करेगा, लॉक होने पर भी। इसे हर महीने दोहराएँ।","सूरह अल-कहफ़ — जुमा","📋 कॉपी किया गया टेक्स्ट चिपकाएँ"],
+fr:["📅 Ajouter les heures de prière au Calendrier de l'iPhone (30 jours)","Votre iPhone vous alertera à chaque prière, et le vendredi matin pour la sourate Al-Kahf, même verrouillé. Recommencez chaque mois.","Sourate Al-Kahf — vendredi","📋 Coller le texte copié"],
+de:["📅 Gebetszeiten zum iPhone-Kalender hinzufügen (30 Tage)","Ihr iPhone erinnert Sie zu jeder Gebetszeit und freitagmorgens an die Sure al-Kahf, auch wenn es gesperrt ist. Wiederholen Sie dies jeden Monat.","Sure al-Kahf — Freitag","📋 Kopierten Text einfügen"],
+es:["📅 Añadir los horarios de oración al Calendario del iPhone (30 días)","Tu iPhone te avisará en cada oración, y los viernes por la mañana para la sura Al-Kahf, incluso bloqueado. Repítelo cada mes.","Sura Al-Kahf — viernes","📋 Pegar el texto copiado"],
+pt:["📅 Adicionar os horários de oração ao Calendário do iPhone (30 dias)","O seu iPhone vai avisá-lo em cada oração, e às sextas de manhã para a surata Al-Kahf, mesmo bloqueado. Repita todos os meses.","Surata Al-Kahf — sexta-feira","📋 Colar o texto copiado"],
+zh:["📅 将礼拜时间添加到 iPhone 日历（30 天）","即使手机锁定，iPhone 也会在每次礼拜时间以及周五早上（诵读山洞章）提醒您。请每月重复一次。","山洞章 — 主麻日","📋 粘贴已复制的文字"],
+so:["📅 Ku dar waqtiyada salaadda Kalandarka iPhone (30 maalmood)","iPhone-kaagu wuu ku xasuusin doonaa waqti kasta oo salaad ah, iyo subaxa Jimcaha suuradda Al-Kahf, xitaa marka uu xiran yahay. Ku celi bil kasta.","Suuradda Al-Kahf — Jimce","📋 Dhig qoraalka la koobiyeeyay"],
+uz:["📅 Namoz vaqtlarini iPhone Taqvimiga qo'shish (30 kun)","iPhone har bir namoz vaqtida va juma ertalab Kahf surasi uchun, qulflangan bo'lsa ham, sizni ogohlantiradi. Buni har oy takrorlang.","Kahf surasi — juma","📋 Nusxa olingan matnni qo'yish"],
+bs:["📅 Dodaj vremena namaza u iPhone kalendar (30 dana)","Vaš iPhone će vas upozoriti u svako vrijeme namaza, i petkom ujutro za suru El-Kehf, čak i kad je zaključan. Ponovite svaki mjesec.","Sura El-Kehf — petak","📋 Zalijepi kopirani tekst"],
+sq:["📅 Shto kohët e namazit në Kalendarin e iPhone (30 ditë)","iPhone do t'ju njoftojë në çdo kohë namazi, dhe të premteve në mëngjes për suren El-Kehf, edhe kur është i kyçur. Përsëriteni çdo muaj.","Sureja El-Kehf — e premte","📋 Ngjit tekstin e kopjuar"],
+ha:["📅 Saka lokutan salla a Kalandar na iPhone (kwanaki 30)","iPhone ɗinka zai tunatar da kai a kowane lokacin salla, da safiyar Juma'a don Suratul Kahf, ko da a kulle yake. Maimaita kowane wata.","Suratul Kahf — Juma'a","📋 Liƙa rubutun da aka kwafa"],
+yo:["📅 Fi àkókò ìrun kún Kàlẹ́ńdà iPhone (ọjọ́ 30)","iPhone rẹ yóò rán ọ létí ní gbogbo àkókò ìrun, àti ní òwúrọ̀ Jímọ̀ fún Sūrah Al-Kahf, kódà nígbà tí ó bá wà ní títì. Ṣe é lẹ́ẹ̀kan sí i lóṣooṣù.","Sūrah Al-Kahf — Jímọ̀","📋 Lẹ ọ̀rọ̀ tí o dà kọ"],
+ta:["📅 தொழுகை நேரங்களை iPhone நாட்காட்டியில் சேர் (30 நாட்கள்)","பூட்டப்பட்டிருந்தாலும், ஒவ்வொரு தொழுகை நேரத்திலும், வெள்ளிக்கிழமை காலையில் சூரா அல்-கஹ்ஃபுக்காகவும் உங்கள் iPhone நினைவூட்டும். ஒவ்வொரு மாதமும் இதைச் செய்யுங்கள்.","சூரா அல்-கஹ்ஃப் — வெள்ளி","📋 நகலெடுத்த உரையை ஒட்டு"]};
+ const K=["calBtn","calNote","kahfEv","hcPaste"];for(const l in T){XL[l]=XL[l]||{};K.forEach((k,i)=>XL[l][k]=T[l][i])}})();
+/* prayer times + Friday al-Kahf as a calendar file the iPhone imports (alerts work with the phone locked) */
+function calIcs(){const c=cityObj(),base=cityNow();const y0=base.getUTCFullYear(),m0=base.getUTCMonth(),d0=base.getUTCDate();
+ const f=ms=>new Date(ms).toISOString().replace(/[-:]/g,"").replace(/\.\d+/,"");const now=f(Date.now());
+ const esc2=t=>String(t).replace(/[\\,;]/g,x=>"\\"+x);const L2=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Daikm//Prayer times//EN","CALSCALE:GREGORIAN","METHOD:PUBLISH"];
+ const ev=(ms,mins,title,uid)=>{L2.push("BEGIN:VEVENT","UID:"+uid+"@daikm","DTSTAMP:"+now,"DTSTART:"+f(ms),"DTEND:"+f(ms+mins*60000),"SUMMARY:"+esc2(title),"BEGIN:VALARM","ACTION:DISPLAY","DESCRIPTION:"+esc2(title),"TRIGGER:PT0M","END:VALARM","END:VEVENT")};
+ for(let k=0;k<30;k++){const dt=new Date(Date.UTC(y0,m0,d0+k));const y=dt.getUTCFullYear(),m=dt.getUTCMonth()+1,d=dt.getUTCDate();
+  const pt=computeTimes(y,m,d,c);const off=tzOffset(c.tz,new Date(Date.UTC(y,m-1,d,12)));const day=Date.UTC(y,m-1,d);
+  [0,2,3,4,5].forEach(i=>ev(day+Math.round(pt[i]*60)*60000-off*36e5,10,"🕌 "+S(PK[i]),y+"-"+m+"-"+d+"-"+i));
+  if(dt.getUTCDay()===5)ev(day+9*36e5-off*36e5,15,"📖 "+S("kahfEv"),y+"-"+m+"-"+d+"-kahf")}
+ L2.push("END:VCALENDAR");return L2.join("\r\n")}
+document.addEventListener("click",e=>{const t=e.target;
+ if(t.closest("#calB")){try{const ics=calIcs();location.href="data:text/calendar;charset=utf-8,"+encodeURIComponent(ics)}catch(err){toast(S("needNet"))}return}
+ if(t.closest("#hcPasteB")){const box=$("#hcTxt");if(!box)return;try{navigator.clipboard.readText().then(v=>{if(v){box.value=v;box.focus()}}).catch(()=>box.focus())}catch(err){box.focus()}return}});
+/* Quran audio: title and ▶ ⏸ ⏮ ⏭ on the lock screen (Safari) */
+(function(){if(window.NoorAdhan||!("mediaSession" in navigator))return;const ms=navigator.mediaSession;
+ function meta(){try{const R=Q.force!=null?RECITERS[Q.force]:(RECITERS[st.rec]||RECITERS[0]);ms.metadata=new MediaMetadata({title:Q.label||"Daikm",artist:L(R[0])||"",album:"Daikm",artwork:[{src:"icon-512.png",sizes:"512x512",type:"image/png"},{src:"icon-192.png",sizes:"192x192",type:"image/png"}]})}catch(e){}}
+ audio.addEventListener("play",()=>{meta();try{ms.playbackState="playing"}catch(e){}});audio.addEventListener("pause",()=>{try{ms.playbackState="paused"}catch(e){}});
+ const H=(a,f)=>{try{ms.setActionHandler(a,f)}catch(e){}};
+ const step=dir=>{if(!Q.list.length)return;let i=Q.i;if(Q.full){const s=Q.list[i].s;if(dir>0){while(i<Q.list.length&&Q.list[i].s===s)i++}else{while(i>0&&Q.list[i-1].s===s)i--;if(i>0){const p=Q.list[i-1].s;i--;while(i>0&&Q.list[i-1].s===p)i--}}}else i+=dir;if(i<0||i>=Q.list.length)return;Q.i=i;Q.r=0;Q.playing=true;playCur()};
+ H("play",()=>{if(audio.src){audio.play().catch(()=>{});Q.playing=true;renderBar()}});H("pause",()=>{audio.pause();renderBar()});H("stop",()=>stopAudio());
+ H("nexttrack",()=>step(1));H("previoustrack",()=>step(-1));
+ H("seekbackward",d=>{try{audio.currentTime=Math.max(0,audio.currentTime-((d&&d.seekOffset)||10))}catch(e){}});H("seekforward",d=>{try{audio.currentTime=audio.currentTime+((d&&d.seekOffset)||10)}catch(e){}});})();
 
 </script>
 </body></html>
