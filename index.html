@@ -12491,7 +12491,7 @@ VIEWS.prayer=function(){const r=_pr.apply(this,arguments);try{
   const box=$("#app main .stack");if(!box)return r;
   const kids=[...box.children];const top=kids[0];const pt=$(".ptimes",box);
   const nx=nextPrayer(prayerToday());
-  if(top&&nx){top.insertAdjacentHTML("afterend",`<div class="card pNext" id="pNext"><span class="pnK">${S("nextPrayer")}</span><span class="pnT">${S(nx.k)} · ${fmtT(nx.t)}</span><span class="pnC" id="cdP">${esc(cdParts(nx)[1])}</span><span class="pnL">${esc(cdParts(nx)[0])}</span></div>`);
+  if(top&&nx){top.insertAdjacentHTML("afterend",`<div class="card pNext" id="pNext"><span class="pnK">${S("nextPrayer")}</span><span class="pnT">${S(nx.k)} · ${fmtT(nx.t)}</span>${["ku","bad","bn","hi","uz","so"].includes(st.lang)?"":`<span class="pnL">${esc(cdParts(nx)[0])}</span>`}<span class="pnC" id="cdP">${esc(cdParts(nx)[1])}</span>${["ku","bad","bn","hi","uz","so"].includes(st.lang)?`<span class="pnL">${esc(cdParts(nx)[0])}</span>`:""}</div>`);
    clearInterval(window._cdP);window._cdP=setInterval(()=>{const e=$("#cdP");if(!e){clearInterval(window._cdP);return}const n2=nextPrayer(prayerToday());if(n2)e.textContent=cdParts(n2)[1]},1000)}
   /* tiles right under the times */
   const tiles=[...box.children].find(x=>x.classList&&x.classList.contains("grid2")&&x.querySelector('[data-go]'));
