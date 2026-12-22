@@ -2056,7 +2056,9 @@ function stopHuman(){try{hAudio.pause()}catch(e){}try{nqStop()}catch(e){}}
 /* single letters: human recordings (al-Qaida al-Nooraniyah). The phone's own voice drops the vowel of a lone letter, so بَ بِ بُ all sounded alike. */
 const NQL="ابتثجحخدذرزسشصضطظعغفقكلمنهويء",NQN=["الف","باء","تاء","ثاء","جيم","حاء","خاء","دال","ذال","راء","زاي","سين","شين","صاد","ضاد","طاء","ظاء","عين","غين","فاء","قاف","كاف","لام","ميم","نون","هاء","واو","ياء","همزه"];
 function nqIdx(c){return NQL.indexOf({"أ":"ا","إ":"ا","ٱ":"ا","آ":"ا","ى":"ي"}[c]||c)+1}
-function nqFiles(t){t=String(t).trim().replace(/[\u0640\u200c\u200d]/g,"");
+/* whole words of the lessons, read with every vowel */
+const NQW={"أَبْ":"s1","أَتْ":"s2","أَثْ":"s3","أَجْ":"s4","أَحْ":"s5","أَخْ":"s6","أَدْ":"s7","أَرْ":"s8","أَسْ":"s9","أَشْ":"s10","أَصْ":"s11","أَطْ":"s12","صَدَّقَ":"d1","كَذَّبَ":"d2","قُوَّةٍ":"d3","رَبِّي":"d4","إِيَّاكَ":"d5","لِلّٰهِ":"d6","بَا":"m1","بِي":"m2","بُو":"m3","قَالَ":"m4","كَانَ":"m5","فِيهِ":"m6","أَعُوذُ":"m7","رَسُولٍ":"m8","بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيمِ":"q1","لَيْلَةُ الْقَدْرِ":"q2","أَعْطَيْنَاكَ الْكَوْثَرَ":"q3","اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ":"q4","مِنْ شَرِّ الْوَسْوَاسِ الْخَنَّاسِ":"q5"};
+function nqFiles(t){{const w=NQW[String(t).trim()];if(w)return[w]}t=String(t).trim().replace(/[\u0640\u200c\u200d]/g,"");
  if(t.includes("+")){const a=t.split("+").map(nqIdx);return a.every(i=>i>0)?a.map(i=>"n"+i):null}
  let m=t.match(/^([\u0621-\u064A])([\u064E\u0650\u064F]?)$/);
  if(m){let i=nqIdx(m[1]);if(!i)return null;if(!m[2])return["n"+i];if(i===29)i=1;return["h"+i+{"\u064E":"a","\u0650":"i","\u064F":"u"}[m[2]]]}
@@ -6620,12 +6622,12 @@ const NUR=[["١. پیتە تاکەکان","Single letters",TRL],
  ["٤. ژێر (كسرة)","Kasra",TRL.map(x=>x+"ِ")],
  ["٥. بۆر (ضمة)","Damma",TRL.map(x=>x+"ُ")],
  ["٦. تەنوین","Tanween",["بًا","بٍ","بٌ","تًا","تٍ","تٌ","سًا","سٍ","سٌ","مًا","مٍ","مٌ"]],
- ["٧. ساکن (سكون)","Sukun",["أَبْ","أَتْ","أَثْ","أَجْ","أَحْ","أَخْ","أَدْ","أَرْ","أَسْ","أَمْ","أَنْ","أَهْ"]],
- ["٨. شەدە","Shadda",["رَبَّ","إِنَّ","ثُمَّ","كَلَّا","الْحَقَّ","مُحَمَّدٌ"]],
- ["٩. مەدی سروشتی","Natural madd",["بَا","بِي","بُو","قَالَ","قِيلَ","يَقُولُ","نُوحٌ","كِتَابٌ"]],
- ["١٠. ڕاهێنان لە قورئان","Practice from the Quran",["بِسْمِ اللّٰهِ","الْحَمْدُ لِلّٰهِ","رَبِّ الْعَالَمِينَ","قُلْ هُوَ اللّٰهُ أَحَدٌ","اللّٰهُ الصَّمَدُ"]]];
+ ["٧. ساکن (سكون)","Sukun",["أَبْ","أَتْ","أَثْ","أَجْ","أَحْ","أَخْ","أَدْ","أَرْ","أَسْ","أَشْ","أَصْ","أَطْ"]],
+ ["٨. شەدە","Shadda",["صَدَّقَ","كَذَّبَ","قُوَّةٍ","رَبِّي","إِيَّاكَ","لِلّٰهِ"]],
+ ["٩. مەدی سروشتی","Natural madd",["بَا","بِي","بُو","قَالَ","كَانَ","فِيهِ","أَعُوذُ","رَسُولٍ"]],
+ ["١٠. ڕاهێنان لە قورئان","Practice from the Quran",["بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيمِ","لَيْلَةُ الْقَدْرِ","أَعْطَيْنَاكَ الْكَوْثَرَ","اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ","مِنْ شَرِّ الْوَسْوَاسِ الْخَنَّاسِ"]]];
 VIEWS.noorani=()=>{const i=route.i||0,[t,te,items]=NUR[i],dn=st.nurD||{};
- page(S("nurT"),`<div class="stack"><p class="muted" style="margin:0">${S("nurSub")}</p><div class="chips">${NUR.map((x,j)=>`<button class="chip" data-go='${JSON.stringify({n:"noorani",i:j})}' aria-pressed="${j===i}">${dn[j]?"✓ ":""}${N(j+1)}</button>`).join("")}</div><div class="card"><div class="h3">${KUL()?t:te}</div><div class="nurG">${items.map(x=>`<button class="nurC" data-say="${i===1?[...x.replace("ـ","")].join("+"):x}">${x}</button>`).join("")}</div></div><div class="row"><button class="btn ghost" style="flex:1" id="nurDone" data-i="${i}">${dn[i]?"✓":"☐"} ${S("done2")}</button>${i<NUR.length-1?`<button class="btn" style="flex:1" data-go='${JSON.stringify({n:"noorani",i:i+1})}'>${S("next")} ←</button>`:""}</div></div>`)};
+ page(S("nurT"),`<div class="stack"><p class="muted" style="margin:0">${S("nurSub")}</p><div class="chips">${NUR.map((x,j)=>`<button class="chip" data-go='${JSON.stringify({n:"noorani",i:j})}' aria-pressed="${j===i}">${dn[j]?"✓ ":""}${N(j+1)}</button>`).join("")}</div><div class="card"><div class="h3">${KUL()?t:te}</div><div class="nurG"${i===9?' style="grid-template-columns:1fr"':i===7||i===8?' style="grid-template-columns:repeat(2,1fr)"':""}>${items.map(x=>`<button class="nurC" data-say="${i===1?[...x.replace("ـ","")].join("+"):x}">${x}</button>`).join("")}</div></div><div class="row"><button class="btn ghost" style="flex:1" id="nurDone" data-i="${i}">${dn[i]?"✓":"☐"} ${S("done2")}</button>${i<NUR.length-1?`<button class="btn" style="flex:1" data-go='${JSON.stringify({n:"noorani",i:i+1})}'>${S("next")} ←</button>`:""}</div></div>`)};
 document.addEventListener("click",e=>{const b=e.target.closest("#nurDone");if(b){st.nurD=st.nurD||{};st.nurD[b.dataset.i]=!st.nurD[b.dataset.i];save();render()}});
 ["kidsGarden","kidGarden","kgParent","trace","wudu","adab","talqin","noorani","kidsHome"].forEach(v=>TAB_OF[v]=v==="noorani"?"quran":"home");
 var XTILES2={kidsGarden:["kgT","heart",{n:"kidsGarden"},"#3f9f5a"],traceT:["traceT","heart",{n:"trace"},"#e08a2e"],wuduT:["wuduT","heart",{n:"wudu"},"#2c78a8"],adabT:["adabT","heart",{n:"adab"},"#c0473d"],talqT:["talqT","book",{n:"talqin"},"#13707b"],nurT:["nurT","book",{n:"noorani"},"#6a4c9c"]};
