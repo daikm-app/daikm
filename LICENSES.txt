@@ -42,3 +42,9 @@ with attribution (islamweb.net/en/fatwa/379009). Trimmed and loudness-normalised
 
 Tajweed colour markup: "quran-tajweed" by Collin Fair (github.com/cpfair/quran-tajweed), licensed CC BY 4.0
 (https://creativecommons.org/licenses/by/4.0/), on the Tanzil.net Uthmani text (Tanzil.net terms of use). Used unmodified.
+
+Letter recordings (nq/*.mp3: letter names, fatha/kasra/damma, tanween) are cut from
+"Al Qaida Al Nooraniya" by Qamar Apps, reciter Mufti Mohammed Ghiyas Mohiuddin
+(Madrasa Arabia Hifzul Quraan, India), via github.com/tahaaljabre/qaida-noorania-audio .
+Changes: split into single phrases, trimmed, volume levelled. These files stay under
+Creative Commons Attribution-ShareAlike 4.0 (https://creativecommons.org/licenses/by-sa/4.0/).

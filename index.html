@@ -2052,8 +2052,23 @@ function humanFile(t){if(!AUD.length)return null;const q=nAr(t);if(q.length<6)re
 const hAudio=new Audio();let hAlt=0;
 function playHuman(f,fallbackText){stopAudio();stopTTS();hAlt=0;hAudio.dataset.f=f;hAudio.dataset.t=fallbackText||"";hAudio.src=`https://cdn.jsdelivr.net/gh/rn0x/Adhkar-json@main/audio/${f}.mp3`;hAudio.play().catch(()=>{});toast("🔊 …")}
 hAudio.addEventListener("error",()=>{if(!hAudio.dataset.f)return;if(!hAlt){hAlt=1;hAudio.src=`https://raw.githubusercontent.com/rn0x/Adhkar-json/main/audio/${hAudio.dataset.f}.mp3`;hAudio.play().catch(()=>{});return}const t=hAudio.dataset.t;hAudio.dataset.f="";if(t)speakTTS(t,"ar");else toast(S("needNet"))});
-function stopHuman(){try{hAudio.pause()}catch(e){}}
-function speak(text,lang){if((lang||"ar")==="ar"){const qv=quranAdhkar(text);if(qv){playQueue(qv.map(([s,a])=>({s,a})),"📖",1);const R=RECITERS[st.rec]||RECITERS[0];if(R[5]||R[6]){Q.force=0;playCur()}return true}const f=humanFile(text);if(f){playHuman(f,text);return true}}return speakTTS(text,lang)}
+function stopHuman(){try{hAudio.pause()}catch(e){}try{nqStop()}catch(e){}}
+/* single letters: human recordings (al-Qaida al-Nooraniyah). The phone's own voice drops the vowel of a lone letter, so بَ بِ بُ all sounded alike. */
+const NQL="ابتثجحخدذرزسشصضطظعغفقكلمنهويء",NQN=["الف","باء","تاء","ثاء","جيم","حاء","خاء","دال","ذال","راء","زاي","سين","شين","صاد","ضاد","طاء","ظاء","عين","غين","فاء","قاف","كاف","لام","ميم","نون","هاء","واو","ياء","همزه"];
+function nqIdx(c){return NQL.indexOf({"أ":"ا","إ":"ا","ٱ":"ا","آ":"ا","ى":"ي"}[c]||c)+1}
+function nqFiles(t){t=String(t).trim().replace(/[\u0640\u200c\u200d]/g,"");
+ if(t.includes("+")){const a=t.split("+").map(nqIdx);return a.every(i=>i>0)?a.map(i=>"n"+i):null}
+ let m=t.match(/^([\u0621-\u064A])([\u064E\u0650\u064F]?)$/);
+ if(m){let i=nqIdx(m[1]);if(!i)return null;if(!m[2])return["n"+i];if(i===29)i=1;return["h"+i+{"\u064E":"a","\u0650":"i","\u064F":"u"}[m[2]]]}
+ m=t.match(/^([بتسم])(?:([\u064D\u064C])|\u064B\u0627|\u0627\u064B)$/);if(m)return["t"+nqIdx(m[1])+(m[2]==="\u064D"?"i":m[2]==="\u064C"?"u":"a")];
+ const n=NQN.indexOf(t.replace(/[\u064B-\u065F]/g,"").replace(/^[أإ]/,"ا").replace(/ة$/,"ه"));if(n>=0&&t.length<12&&!/\s/.test(t))return["n"+(n+1)];return null}
+const nqA=new Audio();let nqQ=[],nqK="",nqAt=0;
+function nqStop(){nqQ=[];nqK="";nqAt=0;nqA.pause()}
+function nqNext(){const f=nqQ.shift();if(!f)return;nqA.src="nq/"+f+".mp3";const p=nqA.play();if(p&&p.catch)p.catch(()=>{})}
+nqA.addEventListener("ended",nqNext);
+nqA.addEventListener("error",()=>{if(!nqK)return;nqStop();toast(S("needNet"))});
+function nqPlay(a){const k=a.join(),now=Date.now();if(k===nqK&&now-nqAt<1300)return true;stopAudio();stopTTS();nqK=k;nqAt=now;nqQ=a.slice();nqNext();return true}
+function speak(text,lang){if((lang||"ar")==="ar"){const nq=nqFiles(text);if(nq)return nqPlay(nq);const qv=quranAdhkar(text);if(qv){playQueue(qv.map(([s,a])=>({s,a})),"📖",1);const R=RECITERS[st.rec]||RECITERS[0];if(R[5]||R[6]){Q.force=0;playCur()}return true}const f=humanFile(text);if(f){playHuman(f,text);return true}}return speakTTS(text,lang)}
 /* TTS */
 function speakTTS(text,lang){
   stopAudio();
@@ -2230,7 +2245,7 @@ function sourcesCard(){
   const SR=[
    [S("srcQuran"),["مجمع الملك فهد لطباعة المصحف الشريف — خط وحروف مصحف المدينة (KFGQPC Uthmanic Hafs)","Tanzil Quran Text (Tanzil Project, tanzil.net) — النص القرآني، بدون تعديل في المعنى · fawazahmed0 quran-api","quran-tajweed — Collin Fair (CC BY 4.0) — داتای ڕەنگەکانی موسحەفی تەجوید","التفسير الميسر — مجمع الملك فهد","محەمەد ساڵح بامۆکی — وەرگێڕانی کوردی (QuranEnc.com)","Rowwad Translation Center — English (QuranEnc.com)","King Fahd Complex (Indonesia) · Abu Bakr Zakaria (বাংলা) · Shaban Britch (Türkçe) · IslamHouse (فارسی) · Muhammad Hameedullah (Français) · Muhammad Makin (中文) · Abubakar Mahmood Jummi (Hausa) · Islamic Foundation (Español) · Bubenheim & Elyas (Deutsch) · Azizul Haque al-Umari (हिन्दी) · Helmi Nasr (Português) · Abdullah Hasan Jacob (Soomaali) · Alauddin Mansour (Oʻzbek) · Abu Rahimah Mikail (Yorùbá) · Abdulhameed Baqavi (தமிழ்) · Muhamed Mehanović (Bosanski) · Hassan Nahi (Shqip) — QuranEnc.com / qurancomplex.gov.sa"]],
    [S("tafsir"),["تەفسیری ڕێبەر (تەفسیری المیسر بە کوردی) — ماڵپەڕی بەهەشت ba8.org، بە ڕەزامەندیی خاوەنەکەی، بێ دەستکاری","تەفسیری ئاسان — بورهان محەمەد ئەمین (Tanzil.net، تەنها بۆ بەکارهێنانی بێ پارە، بێ دەستکاری)","المختصر في تفسير القرآن الكريم — مركز تفسير للدراسات القرآنية، وەرگێڕانەکانی QuranEnc.com"]],
-   [S("srcAudio"),["everyayah.com · cdn.islamic.network — تلاوة الآيات","mp3quran.net — پێشەوا قادر کوردی","بانگی مامۆستا نەژاد نەورۆز (کورد و نهاوند) — بە ڕەزامەندی خۆی بۆ ئەپی «دایکم» نێردراوە","دەنگی زیکرەکان (حصن المسلم): مامۆستا حەمەد الدریهم — سەرچاوە: github.com/rn0x/Adhkar-json","بانگەکانی حەرەمی مەککە، یاسر الدوسري و یاسین العساف — ماڵپەڕی إسلام ویب (islamweb.net)، بەکارهێنانی ناتیجاری بە ناوهێنانی سەرچاوە"]],
+   [S("srcAudio"),["everyayah.com · cdn.islamic.network — تلاوة الآيات","mp3quran.net — پێشەوا قادر کوردی","بانگی مامۆستا نەژاد نەورۆز (کورد و نهاوند) — بە ڕەزامەندی خۆی بۆ ئەپی «دایکم» نێردراوە","دەنگی زیکرەکان (حصن المسلم): مامۆستا حەمەد الدریهم — سەرچاوە: github.com/rn0x/Adhkar-json","بانگەکانی حەرەمی مەککە، یاسر الدوسري و یاسین العساف — ماڵپەڕی إسلام ویب (islamweb.net)، بەکارهێنانی ناتیجاری بە ناوهێنانی سەرچاوە","حروف القاعدة النورانية: المفتي محمد غياث محيي الدين — Qamar Apps (CC BY-SA 4.0)"]],
    [S("srcHadith"),["صحيح البخاري · صحيح مسلم (AhmedBaset/hadith-json)","رياض الصالحين — الإمام النووي","حصن المسلم — سعيد بن علي بن وهف القحطاني","فەرموودە کوردییەکان — imanikurd (MIT)"]],
    [S("srcTajweed"),["التجويد المصور — د. أيمن رشدي سويد، وەرگێڕانی م. عبدالحميد بەرزنجی","زانستی تەجوید — ڕاڤەکردنی مامۆستا سەردار ناصر قیرژەیی"]],
    [S("srcTimes"),["وەزارەتی ئەوقاف و کاروباری ئایینیی هەرێمی کوردستان — خشتەی فەرمیی کاتەکانی بانگ (کۆکراوەی Bang-Kurdistan)","حیسابی ئەستێرەناسی بۆ شارەکانی تر · تقويم أم القرى","OpenStreetMap — مزگەوتەکان","الرئاسة العامة للشؤون الدينية بالمسجد الحرام والمسجد النبوي — خشتەی ئیمامەکان (بە ڕێگەی ڕۆژنامەی المدينة)"]],
@@ -5929,7 +5944,7 @@ document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.id==="tpQ")
 
 /* M35: hide play buttons where there is no real audio (no Quran/human file and no TTS voice on this phone) */
 function ttsHas(lg){try{if(window.NoorTTS&&window.NoorTTS.has)return window.NoorTTS.has(lg)===true||window.NoorTTS.has(lg)==="true"}catch(e){}if(window.NoorTTS)return true;try{return !!(window.speechSynthesis&&speechSynthesis.getVoices().some(v=>(v.lang||"").startsWith(lg)))}catch(e){return false}}
-function hideNoAudio(){try{const okAr=ttsHas("ar");document.querySelectorAll("button.ib[data-say],.chip[data-say]").forEach(b=>{const lg=b.dataset.kl||"ar";const t=b.dataset.say||"";let real=false;if(lg==="ar"){try{real=!!(quranAdhkar(t)||humanFile(t))}catch(e){}}b.hidden=!(real||(lg==="ar"?okAr:ttsHas(lg)))})}catch(e){}}
+function hideNoAudio(){try{const okAr=ttsHas("ar");document.querySelectorAll("button.ib[data-say],.chip[data-say]").forEach(b=>{const lg=b.dataset.kl||"ar";const t=b.dataset.say||"";let real=false;if(lg==="ar"){try{real=!!(nqFiles(t)||quranAdhkar(t)||humanFile(t))}catch(e){}}b.hidden=!(real||(lg==="ar"?okAr:ttsHas(lg)))})}catch(e){}}
 try{new MutationObserver(()=>{clearTimeout(window._hna);window._hna=setTimeout(hideNoAudio,60)}).observe(document.getElementById("app"),{childList:true,subtree:true})}catch(e){}
 setTimeout(hideNoAudio,1500);setTimeout(hideNoAudio,4000);
 
@@ -6610,7 +6625,7 @@ const NUR=[["١. پیتە تاکەکان","Single letters",TRL],
  ["٩. مەدی سروشتی","Natural madd",["بَا","بِي","بُو","قَالَ","قِيلَ","يَقُولُ","نُوحٌ","كِتَابٌ"]],
  ["١٠. ڕاهێنان لە قورئان","Practice from the Quran",["بِسْمِ اللّٰهِ","الْحَمْدُ لِلّٰهِ","رَبِّ الْعَالَمِينَ","قُلْ هُوَ اللّٰهُ أَحَدٌ","اللّٰهُ الصَّمَدُ"]]];
 VIEWS.noorani=()=>{const i=route.i||0,[t,te,items]=NUR[i],dn=st.nurD||{};
- page(S("nurT"),`<div class="stack"><p class="muted" style="margin:0">${S("nurSub")}</p><div class="chips">${NUR.map((x,j)=>`<button class="chip" data-go='${JSON.stringify({n:"noorani",i:j})}' aria-pressed="${j===i}">${dn[j]?"✓ ":""}${N(j+1)}</button>`).join("")}</div><div class="card"><div class="h3">${KUL()?t:te}</div><div class="nurG">${items.map(x=>`<button class="nurC" data-say="${x}">${x}</button>`).join("")}</div></div><div class="row"><button class="btn ghost" style="flex:1" id="nurDone" data-i="${i}">${dn[i]?"✓":"☐"} ${S("done2")}</button>${i<NUR.length-1?`<button class="btn" style="flex:1" data-go='${JSON.stringify({n:"noorani",i:i+1})}'>${S("next")} ←</button>`:""}</div></div>`)};
+ page(S("nurT"),`<div class="stack"><p class="muted" style="margin:0">${S("nurSub")}</p><div class="chips">${NUR.map((x,j)=>`<button class="chip" data-go='${JSON.stringify({n:"noorani",i:j})}' aria-pressed="${j===i}">${dn[j]?"✓ ":""}${N(j+1)}</button>`).join("")}</div><div class="card"><div class="h3">${KUL()?t:te}</div><div class="nurG">${items.map(x=>`<button class="nurC" data-say="${i===1?[...x.replace("ـ","")].join("+"):x}">${x}</button>`).join("")}</div></div><div class="row"><button class="btn ghost" style="flex:1" id="nurDone" data-i="${i}">${dn[i]?"✓":"☐"} ${S("done2")}</button>${i<NUR.length-1?`<button class="btn" style="flex:1" data-go='${JSON.stringify({n:"noorani",i:i+1})}'>${S("next")} ←</button>`:""}</div></div>`)};
 document.addEventListener("click",e=>{const b=e.target.closest("#nurDone");if(b){st.nurD=st.nurD||{};st.nurD[b.dataset.i]=!st.nurD[b.dataset.i];save();render()}});
 ["kidsGarden","kidGarden","kgParent","trace","wudu","adab","talqin","noorani","kidsHome"].forEach(v=>TAB_OF[v]=v==="noorani"?"quran":"home");
 var XTILES2={kidsGarden:["kgT","heart",{n:"kidsGarden"},"#3f9f5a"],traceT:["traceT","heart",{n:"trace"},"#e08a2e"],wuduT:["wuduT","heart",{n:"wudu"},"#2c78a8"],adabT:["adabT","heart",{n:"adab"},"#c0473d"],talqT:["talqT","book",{n:"talqin"},"#13707b"],nurT:["nurT","book",{n:"noorani"},"#6a4c9c"]};
