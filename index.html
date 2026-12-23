@@ -2724,14 +2724,14 @@ UI.adhanWebN=["لە سەفاریدا بانگ تەنها ئەو کاتە لێد�
 const WAD=(function(){let el=null,unl=false,last="";
   const url=k=>"adhan/"+k+".mp3";
   const key=k=>(!k||k==="beep"||k==="vib")?"nezhadkurd":k;
-  function E(){if(!el){el=new Audio();el.preload="none";el.setAttribute("playsinline","")}return el}
+  function E(){if(!el){el=new Audio();el.preload="none";el.setAttribute("playsinline","");el.addEventListener("ended",()=>{try{WAD.onEnd&&WAD.onEnd()}catch(_){}})}return el}
   function unlock(){if(unl)return;const a=E();try{a.muted=true;a.src=url(key((st.ad||{}).snd));const p=a.play();if(p)p.then(()=>{a.pause();a.currentTime=0;a.muted=false;unl=true}).catch(()=>{a.muted=false})}catch(e){a.muted=false}}
   function play(k){const a=E();try{a.pause();a.muted=false;a.src=url(key(k));const p=a.play();if(p)p.then(()=>{unl=true}).catch(()=>{})}catch(e){}}
   function stop(){try{if(el){el.pause();el.currentTime=0}}catch(e){}}
   function tick(){try{const ad=st.ad||{};if(!ad.on)return;const c=cityObj(),now=Date.now(),base=cityNow();
     const y=base.getUTCFullYear(),m=base.getUTCMonth()+1,d=base.getUTCDate();const pt=computeTimes(y,m,d,c);const off=tzOffset(c.tz,new Date(Date.UTC(y,m-1,d,12)));
     [0,2,3,4,5].forEach(i=>{if(!(ad.p||[])[i])return;const ms=Date.UTC(y,m-1,d)+Math.round(pt[i]*60)*60000-off*36e5;const k=y+"-"+m+"-"+d+"-"+i;
-      if(now>=ms&&now-ms<120000&&last!==k){last=k;try{localStorage.setItem("daikmWad",k)}catch(e){}play(adSnd(ad,i))}})}catch(e){}}
+      if(now>=ms&&now-ms<120000&&last!==k){last=k;try{localStorage.setItem("daikmWad",k)}catch(e){}play(adSnd(ad,i));try{if(st.adPg!==0&&window.adhanPage)adhanPage([0,2,3,4,5].indexOf(i),fmtT(pt[i]))}catch(_){}}})}catch(e){}}
   if(!window.NoorAdhan){try{last=localStorage.getItem("daikmWad")||""}catch(e){}
     document.addEventListener("pointerdown",()=>{if((st.ad||{}).on)unlock()},{capture:true,passive:true});setInterval(tick,15000)}
   return {play,stop,unlock}})();
@@ -13579,5 +13579,70 @@ document.addEventListener("click",e=>{const t=e.target;
  H("nexttrack",()=>step(1));H("previoustrack",()=>step(-1));
  H("seekbackward",d=>{try{audio.currentTime=Math.max(0,audio.currentTime-((d&&d.seekOffset)||10))}catch(e){}});H("seekforward",d=>{try{audio.currentTime=audio.currentTime+((d&&d.seekOffset)||10)}catch(e){}});})();
 
+/* v2.22 — the full-screen page at adhan time (Android has the same page natively, over the lock screen) */
+(function(){
+const T={ku:["بانگی {n}","داخستن","بێدەنگ","پەڕەی کاتی بانگ","لە کاتی بانگدا پەڕەیەکی جوان بە ئاسمانی نوێژەکە و دوگمەی بێدەنگ دێتە سەر شاشە.","بینینی پەڕەکە","ڕێگەدان بە پەڕەکە لەسەر شاشەی داخراو"],
+bad:["بانگێ {n}","گرتن","بێدەنگ","لاپەڕێ دەمێ بانگی","دەمێ بانگی لاپەڕەکێ جوان ب ئاسمانێ نڤێژێ و دوگمەیا بێدەنگ دهێتە سەر شاشێ.","دیتنا لاپەڕی","ڕێدان ب لاپەڕی ل سەر شاشا گرتی"],
+en:["{n} adhan","Close","Mute","Adhan-time page","At adhan time a beautiful page with the sky of that prayer and a mute button fills the screen.","Preview the page","Allow the page on the lock screen"],
+ar:["أذان {n}","إغلاق","كتم الصوت","صفحة وقت الأذان","عند الأذان تظهر على الشاشة صفحة جميلة بسماء الصلاة وزرّ لكتم الصوت.","معاينة الصفحة","السماح بالصفحة على شاشة القفل"],
+id:["Azan {n}","Tutup","Senyap","Halaman waktu azan","Saat azan, halaman indah dengan langit waktu salat dan tombol senyap memenuhi layar.","Lihat halaman","Izinkan halaman di layar kunci"],
+bn:["{n} আজান","বন্ধ করুন","নীরব","আজানের সময়ের পাতা","আজানের সময় সেই সালাতের আকাশ ও নীরব বোতামসহ একটি সুন্দর পাতা পর্দাজুড়ে আসে।","পাতাটি দেখুন","লক স্ক্রিনে পাতাটির অনুমতি দিন"],
+tr:["{n} ezanı","Kapat","Sessiz","Ezan vakti sayfası","Ezan vaktinde o namazın göğü ve sessiz düğmesiyle güzel bir sayfa ekranı kaplar.","Sayfayı gör","Kilit ekranında sayfaya izin ver"],
+fa:["اذان {n}","بستن","بی‌صدا","صفحهٔ وقت اذان","هنگام اذان صفحه‌ای زیبا با آسمان همان نماز و دکمهٔ بی‌صدا روی نمایشگر می‌آید.","دیدن صفحه","اجازهٔ نمایش صفحه روی قفل صفحه"],
+fr:["Adhan : {n}","Fermer","Muet","Page de l'heure de l'adhan","À l'heure de l'adhan, une belle page avec le ciel de la prière et un bouton muet remplit l'écran.","Voir la page","Autoriser la page sur l'écran verrouillé"],
+zh:["{n}宣礼","关闭","静音","宣礼时刻页面","宣礼时，屏幕会显示一个精美页面，呈现该礼拜时刻的天空和静音按钮。","预览页面","允许在锁屏上显示页面"],
+ha:["Kiran sallar {n}","Rufe","Yi shiru","Shafin lokacin kiran salla","A lokacin kiran salla, wani kyakkyawan shafi mai sararin samaniyar sallar da maɓallin shiru zai cika allo.","Duba shafin","Ba da izinin shafin a kan allon kulle"],
+es:["Adhan: {n}","Cerrar","Silenciar","Página de la hora del adhan","A la hora del adhan, una bella página con el cielo de esa oración y un botón de silencio llena la pantalla.","Ver la página","Permitir la página en la pantalla de bloqueo"],
+de:["Adhan: {n}","Schließen","Stumm","Seite zur Adhan-Zeit","Zur Adhan-Zeit füllt eine schöne Seite mit dem Himmel des Gebets und einer Stummtaste den Bildschirm.","Seite ansehen","Seite auf dem Sperrbildschirm erlauben"],
+hi:["{n} की अज़ान","बंद करें","आवाज़ बंद","अज़ान के समय का पेज","अज़ान के समय उस नमाज़ के आसमान और आवाज़ बंद करने के बटन वाला एक सुंदर पेज स्क्रीन पर आता है।","पेज देखें","लॉक स्क्रीन पर पेज की अनुमति दें"],
+pt:["Adhan: {n}","Fechar","Silenciar","Página da hora do adhan","Na hora do adhan, uma bela página com o céu dessa oração e um botão de silêncio preenche a tela.","Ver a página","Permitir a página na tela de bloqueio"],
+so:["Aadaanka {n}","Xir","Aamusi","Bogga waqtiga aadaanka","Waqtiga aadaanka, bog qurux badan oo leh cirka salaadaas iyo badhanka aamusinta ayaa shaashadda buuxiya.","Eeg bogga","U oggolow bogga shaashadda qufulan"],
+uz:["{n} azoni","Yopish","Ovozsiz","Azon vaqti sahifasi","Azon vaqtida shu namoz osmoni va ovozsiz tugmasi bilan chiroyli sahifa ekranni to'ldiradi.","Sahifani ko'rish","Qulf ekranida sahifaga ruxsat berish"],
+yo:["Ìpè ìrun {n}","Pa dé","Dákẹ́","Ojú-ewé àkókò ìpè ìrun","Ní àkókò ìpè ìrun, ojú-ewé ẹlẹ́wà pẹ̀lú ojú ọ̀run ìrun náà àti bọ́tìnì ìdákẹ́ yóò kún ìbòjú.","Wo ojú-ewé náà","Gba ojú-ewé láyè lórí ìbòjú títì"],
+ta:["{n} பாங்கு","மூடு","ஒலியை நிறுத்து","பாங்கு நேரப் பக்கம்","பாங்கு நேரத்தில் அந்தத் தொழுகையின் வானமும் ஒலி நிறுத்தும் பொத்தானும் கொண்ட அழகிய பக்கம் திரை முழுவதும் தோன்றும்.","பக்கத்தைப் பார்","பூட்டுத் திரையில் பக்கத்தை அனுமதி"],
+bs:["Ezan: {n}","Zatvori","Utišaj","Stranica u vrijeme ezana","U vrijeme ezana lijepa stranica s nebom tog namaza i dugmetom za utišavanje ispuni ekran.","Pogledaj stranicu","Dozvoli stranicu na zaključanom ekranu"],
+sq:["Ezani: {n}","Mbyll","Hesht","Faqja e kohës së ezanit","Në kohën e ezanit, një faqe e bukur me qiellin e atij namazi dhe butonin e heshtjes mbush ekranin.","Shiko faqen","Lejo faqen në ekranin e kyçur"]};
+const t=i=>(T[st.lang]||T.en)[i],IX=[0,2,3,4,5],title=j=>t(0).replace("{n}",S(PK[IX[j]])),appN=()=>st.lang==="ku"||st.lang==="bad"||st.lang==="ar"?"دایکم":(/Daikm/i.test(S("app"))?S("app"):"Daikm");
+window.adPgT=t;
+/* the native page (Android) reads its words from the widget data */
+try{const _wd=widgetData;widgetData=function(){const o=_wd.apply(this,arguments);try{o.adPg=st.adPg===0?0:1;o.adN=IX.map(i=>S(PK[i]));o.adT=IX.map((x,j)=>title(j));Object.assign(o.tx=o.tx||{},{adNow:S("adhanNow"),mute:t(2),close:t(1),logo:appN()})}catch(_){}return o}}catch(_){}
+const SKY=[["#071633","#16345f","#48669a","#e7a98a"],["#0b5f74","#1b8b97","#7cc7c4","#f3e6c4"],["#17506e","#3b8094","#d9b06a","#f6d9a0"],["#1d1444","#5a2a66","#c1506a","#f9b36a"],["#040b1f","#0b1f45","#1d3b6b","#3f5f8f"]],C=["#0a1c36","#0b4149","#4a3218","#1c1136","#050d20"],C2=["#1b3860","#2c7d83","#9c7440","#5b2a55","#122a50"],G=["#f3cf7a","#f6d27a","#ffe2a0","#ffd98a","#f3cf7a"];
+const moon=(x,y,r,f)=>`<path fill="${f}" d="M${x+r*.45} ${y-r*.89}a${r} ${r} 0 1 0 0 ${r*1.78}a${r*.8} ${r*.8} 0 1 1 0 ${-r*1.78}z"/>`;
+const dome=(x,b,r,c)=>`<path d="M${x-r} ${b}C${x-r*1.18} ${b-r*.75} ${x-r*.45} ${b-r*1.12} ${x} ${b-r*1.5}C${x+r*.45} ${b-r*1.12} ${x+r*1.18} ${b-r*.75} ${x+r} ${b}Z" fill="${c}"/>`;
+const minaret=(x,c,g)=>{const s=460,w=20;return `<g fill="${c}"><path d="M${x-10} ${s+46}h20v344h-20zM${x-7} ${s+24}h14v24h-14zM${x-9} ${s+25}Q${x-9} ${s+12} ${x} ${s}Q${x+9} ${s+12} ${x+9} ${s+25}Z"/><rect x="${x-15}" y="${s+92}" width="30" height="7" rx="2"/><rect x="${x-14}" y="${s+44}" width="28" height="6" rx="2"/></g><path d="M${x-.8} ${s-14}h1.6v15h-1.6zM${x-2.5} ${s+66}v-6a2.5 2.5 0 0 1 5 0v6zM${x-2.5} ${s+122}v-6a2.5 2.5 0 0 1 5 0v6z" fill="${g}"/>${moon(x,s-17,5,g)}`};
+const cloud=(x,y,q,o)=>`<path transform="translate(${x} ${y}) scale(${q})" fill="#fff" opacity="${o}" d="M0 4q-4-12 9-13q8-14 20-6q12-20 32-6q24-6 27 14q8 4 4 11z"/>`;
+function scene(k){const c=C[k],c2=C2[k],g=G[k];let r=7,rnd=()=>(r=(r*16807)%2147483647)/2147483647,sky="",low="";
+ if(k===0||k>2)for(let i=0,n=k===3?40:k===4?130:90;i<n;i++){const x=rnd()*390,y=rnd()*430,q=.6+rnd()*.8,o=(.3+.7*rnd())*(k===3?.7:1);if(Math.abs(x-195)<118&&y>165)continue;sky+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${q.toFixed(2)}" fill="#fff" opacity="${o.toFixed(2)}"/>`}
+ if(k===0||k===4)sky+=`<circle cx="325" cy="150" r="34" fill="#ffe9b0" opacity=".1"/>${moon(325,150,19,"#ffe9b0")}`;
+ if(k===1||k===2){const x=k===1?330:62,y=k===1?205:215;sky+=`<circle cx="${x}" cy="${y}" r="58" fill="#fff3c8" opacity=".18"/><circle cx="${x}" cy="${y}" r="38" fill="#fff3c8" opacity=".28"/><circle cx="${x}" cy="${y}" r="22" fill="#fff6d8"/>`+cloud(k===1?16:268,196,1,.42);low+=cloud(k===1?250:30,432,.75,.3)}
+ if(k===3)low+='<circle cx="195" cy="560" r="150" fill="#ffd08a" opacity=".16"/><circle cx="195" cy="560" r="105" fill="#ffd9a0" opacity=".2"/>';
+ low+=`<g opacity=".55">${dome(48,622,34,c2)}${dome(342,622,34,c2)}<rect x="-2000" y="620" width="4400" height="230" fill="${c2}"/></g>${minaret(66,c,g)}${minaret(324,c,g)}${dome(195,612,70,c)}<rect x="121" y="610" width="148" height="26" rx="3" fill="${c}"/>${dome(118,650,27,c)}${dome(272,650,27,c)}<path d="M92 634h206v216h-206z" fill="${c}"/><rect x="-2000" y="676" width="4400" height="180" fill="${c}"/><path d="M194.1 492h1.8v17h-1.8z" fill="${g}"/>${moon(195,487,6.4,g)}`;
+ for(let i=0;i<7;i++){const x=147+i*16;low+=`<path d="M${x-4} 631v-9a4 4 0 0 1 8 0v9z" fill="${g}"/>`}
+ return `<svg viewBox="0 0 390 844" preserveAspectRatio="xMidYMin meet" aria-hidden="true">${sky}</svg><svg viewBox="0 0 390 844" preserveAspectRatio="xMidYMax meet" aria-hidden="true">${low}</svg>`}
+const css=document.createElement("style");css.textContent=`.adPg{position:fixed;inset:0;z-index:2147483000;overflow:hidden;color:#fff;text-align:center;font-family:"Noto Naskh Arabic",system-ui,sans-serif;animation:adIn .5s ease both;--u:min(calc(100vw/390),calc(100vh/844));--u:min(calc(100vw/390),calc(100dvh/844))}@keyframes adIn{from{opacity:0}}.adPg svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}.adPg .mid{position:absolute;left:50%;top:0;width:calc(390*var(--u));height:calc(844*var(--u));transform:translateX(-50%)}.adPg .tx{top:calc((100dvh - 844*var(--u))*.3)}.adPg .bt{top:auto;bottom:0}.adPg .mid>*{position:absolute;left:0;right:0;margin:0;white-space:nowrap;text-shadow:0 2px 12px #0006}.adPg .mid .lg{right:auto;top:calc(50*var(--u));left:calc(143*var(--u));width:calc(104*var(--u));height:calc(104*var(--u));border-radius:50%;overflow:hidden;box-shadow:0 0 0 calc(4*var(--u)) #ffffff22,0 8px 26px #0007}.adPg .lg img{position:absolute;display:block;width:122%;height:122%;left:-11%;top:-11%;max-width:none}.adPg .bt button{all:unset;box-sizing:border-box;cursor:pointer;position:absolute;left:50%;transform:translateX(-50%);text-align:center;white-space:nowrap}.adPg .bt button:focus-visible{outline:2px solid #fff;outline-offset:3px;border-radius:14px}.adPg .bt .mu{bottom:calc(66*var(--u));font-weight:700;font-size:calc(19*var(--u));line-height:1.5}.adPg .mu i{display:grid;place-items:center;width:calc(88*var(--u));height:calc(88*var(--u));border-radius:50%;margin:0 auto calc(16*var(--u));background:linear-gradient(180deg,#ffe7a8,#d9a441);color:#1c1a12;box-shadow:0 0 0 calc(9*var(--u)) #ffffff24,0 10px 26px #0008}.adPg .mu svg{position:static;width:calc(50*var(--u));height:calc(50*var(--u))}.adPg .bt .cl{bottom:calc(18*var(--u));font-size:calc(15*var(--u));padding:calc(9*var(--u)) calc(24*var(--u))!important;opacity:.85}@media (prefers-reduced-motion:reduce){.adPg{animation:none}}`;document.head.appendChild(css);
+let tm=null;
+window.adhanPageDone=function(){clearTimeout(tm);document.querySelectorAll(".adPg").forEach(x=>x.remove())};
+window.adhanPage=function(j,time,opt){adhanPageDone();opt=opt||{};j=j>=0&&j<5?j:1;const o=document.createElement("div");o.className="adPg";o.setAttribute("role","dialog");o.setAttribute("aria-label",title(j));o.dir=document.documentElement.dir||"rtl";o.style.background=`linear-gradient(180deg,${SKY[j][0]} 0%,${SKY[j][1]} 32%,${SKY[j][2]} 60%,${SKY[j][3]} 82%)`;
+ const ln=(x,top,z,w,c)=>`<div data-fit style="top:calc(${top}*var(--u));font-size:calc(${z}*var(--u));font-weight:${w};line-height:1.45;${c||""}">${esc(x)}</div>`;
+ o.innerHTML=scene(j)+`<div class="mid tx"><div class="lg"><img src="${LOGO}" alt=""></div>${ln(appN(),163,27,700)}${ln(S("adhanNow"),220,17,500,"opacity:.93")}${ln(title(j),243,40,700,"color:#ffe3a0")}${ln(time||"",303,56,600,"line-height:1.3").replace(/( [^<\d٠-٩]+)<\/div>$/,`<span style="font-size:.42em">$1</span></div>`)}${ln(cityName(),390,17,500,"opacity:.93")}</div><div class="mid bt"><button class="mu"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6.2 9H3v6h3.2L11 19z" fill="currentColor"/><path d="m16 9.5 5 5M21 9.5l-5 5"/></svg></i>${esc(t(2))}</button><button class="cl">${esc(t(1))}</button></div>`;
+ document.body.appendChild(o);
+ o.querySelectorAll("[data-fit]").forEach(e=>{const r=document.createRange();r.selectNodeContents(e);const w=r.getBoundingClientRect().width,m=e.clientWidth*.94;if(w>m)e.style.fontSize=`calc(${parseFloat(getComputedStyle(e).fontSize)*m/w}px)`});
+ o.querySelector(".mu").onclick=()=>{try{if(!opt.pre){window.NoorAdhan?window.NoorAdhan.stopTest():WAD.stop()}}catch(_){}adhanPageDone()};o.querySelector(".cl").onclick=()=>adhanPageDone();
+ tm=setTimeout(adhanPageDone,opt.pre?60000:420000)};
+/* which prayer is it now? */
+window.adhanPageNow=function(name){try{if(st.adPg===0)return;const pt=prayerToday(),n=cityNow(),h=n.getUTCHours()+n.getUTCMinutes()/60;let j=name?IX.findIndex(i=>String(name).includes(S(PK[i]))):-1;if(j<0){j=0;IX.forEach((i,q)=>{if(pt[i]<=h+.05)j=q});if(h+.05<pt[0])j=4}adhanPage(j,fmtT(pt[IX[j]]))}catch(_){}};
+/* the switch, the preview and (Android 14+) the permission, inside the adhan card */
+try{const _ap=adhanPanel;adhanPanel=function(){const h=_ap.apply(this,arguments),on=st.adPg!==0;let ask="";try{if(on&&window.NoorAdhan&&NoorAdhan.fsOk&&!NoorAdhan.fsOk())ask=`<button class="btn gold" id="adPgAsk">${esc(t(6))}</button>`}catch(_){}
+ const i=h.lastIndexOf("</div>");return h.slice(0,i)+`<div class="stack" style="border-top:1px solid var(--line);padding-top:12px;gap:8px"><div class="row" style="justify-content:space-between"><b>🕌 ${esc(t(3))}</b><button class="chip" id="adPgOn" aria-pressed="${on}">${on?S("silOnB"):S("silOffB")}</button></div><p class="small muted" style="margin:0">${esc(t(4))}</p>${ask}<button class="btn ghost" id="adPgPre">${esc(t(5))}</button></div>`+h.slice(i)}}catch(_){}
+document.addEventListener("click",e=>{const q=s=>e.target.closest&&e.target.closest(s);
+ if(q("#adPgOn")){st.adPg=st.adPg===0?1:0;save();adhanSchedule();render()}
+ else if(q("#adPgPre")){const pt=prayerToday(),nx=nextPrayer(pt),j=Math.max(0,IX.indexOf(PK.indexOf(nx.k)));adhanPage(j,fmtT(nx.t),{pre:1})}
+ else if(q("#adPgAsk")){try{NoorAdhan.fsAsk()}catch(_){}}});
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&document.querySelector("#adPgAsk"))render()});
+window.addEventListener("keydown",e=>{if(e.key==="Escape")adhanPageDone()});
+if(!window.NoorAdhan)WAD.onEnd=adhanPageDone;
+if(window.__ios){const _io=window.__iosOpen;window.__iosOpen=function(r,snd){const x=_io.apply(this,arguments);try{if(snd&&ADHANS.some(a=>a[0]===snd)&&!["beep","vib"].includes(snd))adhanPageNow()}catch(_){}return x}}
+try{adhanSchedule()}catch(_){}
+})();
 </script>
 </body></html>
