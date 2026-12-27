@@ -12013,12 +12013,17 @@ document.addEventListener("click",e=>{const lq=e.target.closest("[data-lq]");if(
 
 /* ---------- 10. full-screen player ---------- */
 let fpSleepT=null,fpSleepAt=0;window.fpOpen=(...a)=>fpOpen(...a);
+const fpI=(d,x="")=>`<svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${d}</g>${x}</svg>`;
+const FPI={play:fpI("",'<path fill="currentColor" d="M8 5.2v13.6a.8.8 0 0 0 1.200.7l11-6.800a.8.8 0 0 0 0-1.400l-11-6.800A.8.8 0 0 0 8 5.200z"/>'),pause:fpI("",'<path fill="currentColor" d="M7.500 5h2a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1h-2a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm7 0h2a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1h-2a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z"/>'),
+ min:fpI('<path d="M5 9l7 7 7-7"/>'),pS:fpI('<path d="M6 6v12"/>','<path fill="currentColor" d="M19 6.500v11L9.500 12z"/>'),nS:fpI('<path d="M18 6v12"/>','<path fill="currentColor" d="M5 6.500v11l9.500-5.500z"/>'),pA:fpI('<path d="M14.500 6l-6 6 6 6"/>'),nA:fpI('<path d="M9.500 6l6 6-6 6"/>'),
+ b10:fpI('<path d="M4.500 12a7.500 7.500 0 1 0 2.300-5.400L4.500 9M4.500 4.500V9H9"/>','<text x="12" y="15.200" text-anchor="middle" font-size="7.500" font-weight="700" fill="currentColor" font-family="sans-serif">10</text>'),f10:fpI('<path d="M19.500 12a7.500 7.500 0 1 1-2.300-5.400L19.500 9M19.500 4.500V9H15"/>','<text x="12" y="15.200" text-anchor="middle" font-size="7.500" font-weight="700" fill="currentColor" font-family="sans-serif">10</text>'),
+ rep:fpI('<path d="M17 3l3 3-3 3M4 11V9a3 3 0 0 1 3-3h13M7 21l-3-3 3-3M20 13v2a3 3 0 0 1-3 3H4"/>'),spd:fpI('<path d="M4 17a8.500 8.500 0 1 1 16 0M12 14l4-5"/>'),slp:fpI('<path d="M19.500 14.500A8 8 0 0 1 9.500 4.500a8 8 0 1 0 10 10z"/>'),stop:fpI("",'<rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor"/>')};
 function fpOpen(){if($("#fpOv"))return fpPaint();document.body.insertAdjacentHTML("beforeend",`<div id="fpOv" class="fpOv" role="dialog"><div class="fpBg" aria-hidden="true">${fpArt()}</div><div class="fpIn">
-  <div class="fpTop"><button class="ib fpX" id="fpMin" aria-label="minimize">⌄</button><span class="fpRec" id="fpRec"></span></div>
+  <div class="fpTop"><button class="ib fpX" id="fpMin" aria-label="minimize">${FPI.min}</button><span class="fpRec" id="fpRec"></span></div>
   <div class="fpMid"><div class="fpSur" id="fpSur"></div><div class="fpAy" id="fpAy"></div><div class="fpTr" id="fpTr"></div></div>
   <div class="fpBot"><input type="range" id="fpSeek" min="0" max="1000" value="0"><div class="fpTm"><span id="fpCur">0:00</span><span id="fpDur">0:00</span></div>
-   <div class="fpCtl"><button class="ib" id="fpPrevS" aria-label="previous surah">⏮</button><button class="ib" id="fpB10" aria-label="-10">↺10</button><button class="ib" id="fpPrevA" aria-label="previous">‹</button><button class="fpPlay" id="fpPlay" aria-label="play">⏸</button><button class="ib" id="fpNextA" aria-label="next">›</button><button class="ib" id="fpF10" aria-label="+10">10↻</button><button class="ib" id="fpNextS" aria-label="next surah">⏭</button></div>
-   <div class="fpOpt"><button class="chip" id="fpRep">🔁 ×${N(Q.rep||1)}</button><button class="chip" id="fpSpd">${esc(S("fpSpeed"))} ×${audio.playbackRate||1}</button><button class="chip" id="fpSlp">⏾ ${esc(S("fpSleep"))}</button><button class="chip" id="fpStop">⏹ ${esc(S("stop"))}</button></div></div>
+   <div class="fpCtl"><button class="ib" id="fpPrevS" aria-label="previous surah">${FPI.pS}</button><button class="ib" id="fpB10" aria-label="-10">${FPI.b10}</button><button class="ib" id="fpPrevA" aria-label="previous">${FPI.pA}</button><button class="fpPlay" id="fpPlay" aria-label="play">${FPI.pause}</button><button class="ib" id="fpNextA" aria-label="next">${FPI.nA}</button><button class="ib" id="fpF10" aria-label="+10">${FPI.f10}</button><button class="ib" id="fpNextS" aria-label="next surah">${FPI.nS}</button></div>
+   <div class="fpOpt"><button class="chip" id="fpRep">${FPI.rep}<b>×${N(Q.rep||1)}</b></button><button class="chip" id="fpSpd">${FPI.spd}<b>${esc(S("fpSpeed"))} ×${N(audio.playbackRate||1)}</b></button><button class="chip" id="fpSlp">${FPI.slp}<b>${esc(S("fpSleep"))}</b></button><button class="chip" id="fpStop">${FPI.stop}<b>${esc(S("stop"))}</b></button></div></div>
   </div></div>`);document.body.classList.add("fpOn");fpPaint()}
 function fpClose(){const o=$("#fpOv");if(o)o.remove();document.body.classList.remove("fpOn")}
 function fpArt(){let g="";for(let i=0;i<7;i++)for(let j=0;j<12;j++){const x=i*60+(j%2?30:0),y=j*52;g+=`<path d="M${x} ${y-24}l${8} 16h17l-13 11 6 17-18-10-18 10 6-17-13-11h17z" fill="none" stroke="rgba(214,178,94,.13)" stroke-width="1.2"/>`}
@@ -12029,10 +12034,10 @@ function fpPaint(){const o=$("#fpOv");if(!o)return;const it=Q.list[Q.i];if(!it){
   $("#fpSur").textContent=SURAHS[it.s-1][1].replace(/^سُوْرَةُ\s*/,"");
   const full=Q.full||Q.lq;const d=QC[it.s];
   if(!full&&d){$("#fpAy").innerHTML=`${qtext(d,it.a-1)} <span class="vn">${N(it.a)}</span>`;const tk=trKey();$("#fpTr").textContent=(st.tr!==0&&d[tk])?d[tk][it.a-1]:""}
-  else{$("#fpAy").textContent=surahName(it.s);$("#fpTr").textContent=`${N(SURAHS[it.s-1][5])} ${S("verses")}`}
-  $("#fpPlay").textContent=audio.paused?"▶":"⏸";$("#fpRep").textContent="🔁 ×"+N(Q.rep||1);
-  $("#fpSpd").textContent=S("fpSpeed")+" ×"+(audio.playbackRate||1);
-  $("#fpSlp").textContent="⏾ "+S("fpSleep")+(fpSleepAt?" · "+N(Math.max(0,Math.round((fpSleepAt-Date.now())/60000)))+"′":"");
+  else{$("#fpAy").textContent="";$("#fpTr").textContent=`${N(SURAHS[it.s-1][5])} ${S("verses")}`}
+  {const pk=audio.paused?"play":"pause",pb=$("#fpPlay");if(pb.dataset.k!==pk){pb.dataset.k=pk;pb.innerHTML=FPI[pk]}}$("#fpRep b").textContent="×"+N(Q.rep||1);
+  $("#fpSpd b").textContent=S("fpSpeed")+" ×"+N(audio.playbackRate||1);
+  $("#fpSlp b").textContent=S("fpSleep")+(fpSleepAt?" · "+N(Math.max(0,Math.round((fpSleepAt-Date.now())/60000)))+"′":"");
   if(!d&&it)loadSurah(it.s).then(()=>fpPaint()).catch(()=>{});
 }
 function fpTime(){const o=$("#fpOv");if(!o)return;const du=audio.duration||0,cu=audio.currentTime||0;$("#fpCur").textContent=fmt(cu);$("#fpDur").textContent=fmt(du);const sk=$("#fpSeek");if(sk&&!sk.dataset.drag)sk.value=du?Math.round(cu/du*1000):0}
@@ -12110,6 +12115,25 @@ document.head.insertAdjacentHTML("beforeend",`<style>
 .fpPlay{width:72px;height:72px;border-radius:50%;border:0;background:#e8c77a;color:#0b2530;font-size:30px}
 .fpOpt{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}.fpOpt .chip{background:rgba(255,255,255,.1);color:#f4ecd8;border-color:rgba(232,199,122,.4)}
 body.fpOn #abar{display:none}
+/* M170: player fits every screen (car units, tablets, landscape phones); slider runs the same way as its times; drawn icons, no emoji */
+.fpIn{min-height:0;height:100%}.fpMid{min-height:0;justify-content:flex-start}.fpMid::before,.fpMid::after{content:"";flex:1 1 0}.fpMid>*{flex:none}.fpAy:empty,.fpTr:empty{display:none}.fpBot{flex:none}
+.fpBot input[type=range]{direction:ltr;min-height:32px;margin:0}
+.fpOv svg{width:1.35em;height:1.35em;flex:none;display:block}.fpBg svg{width:100%;height:100%}
+.fpX,.fpCtl .ib,.fpPlay{display:flex;align-items:center;justify-content:center;padding:0}.fpX{min-width:48px;min-height:48px}.fpX svg{width:26px;height:26px}
+.fpCtl .ib{border:1px solid rgba(232,199,122,.35)}.fpCtl .ib svg{width:24px;height:24px}#fpB10 svg,#fpF10 svg{width:30px;height:30px}.fpPlay svg{width:36px;height:36px}
+.fpOpt .chip{display:inline-flex;align-items:center;gap:6px;min-height:44px}.fpOpt .chip b{font-weight:600}
+.fpSur,.fpAy,.fpTr,.fpRec{text-shadow:0 2px 10px rgba(0,0,0,.65)}
+@media (min-width:700px){.fpIn{max-width:720px}}
+@media (orientation:landscape){
+ .fpIn{max-width:min(860px,94vw);height:auto;margin:10px auto;padding:10px 26px 14px;background:rgba(5,18,28,.62);border:1px solid rgba(232,199,122,.28);border-radius:26px;overflow:hidden}
+ .fpMid{padding:2px 0;gap:8px}.fpSur{font-size:clamp(30px,9vh,54px);line-height:1.5}.fpAy{font-size:clamp(22px,6vh,34px);line-height:1.85}
+ .fpCtl{justify-content:center;gap:16px;margin:6px 0 10px}.fpCtl .ib{min-width:54px;min-height:54px}.fpOpt{gap:10px}
+}
+@media (orientation:landscape) and (max-height:430px){
+ .fpIn{margin:4px auto;padding:4px 18px 8px}.fpSur{font-size:26px;line-height:1.35}.fpAy{font-size:21px;line-height:1.7}.fpTr{font-size:14px;line-height:1.5}.fpMid{gap:2px}
+ .fpX{min-width:44px;min-height:44px}.fpCtl{margin:0 0 5px;gap:12px}.fpCtl .ib{min-width:46px;min-height:44px}.fpPlay{width:54px;height:54px}.fpPlay svg{width:28px;height:28px}
+ .fpBot input[type=range]{min-height:24px}.fpTm{margin-top:-4px}.fpOpt .chip{min-height:40px;padding-top:4px;padding-bottom:4px}
+}
 #abar .in span{cursor:pointer;text-decoration:underline dotted rgba(127,127,127,.6)}
 </style>`);
 })();
@@ -13285,7 +13309,9 @@ const css=document.createElement("style");css.textContent=`
 #lsn .lsBar{position:relative;z-index:1;height:5px;margin:0 22px;background:rgba(255,255,255,.18);border-radius:4px;overflow:hidden}
 #lsn .lsBar i{display:block;height:100%;background:#c9a24a;width:0;transition:width .4s}
 #lsn .lsN{position:relative;z-index:1;padding:12px 18px calc(18px + env(safe-area-inset-bottom));font-size:14px;opacity:.85;text-align:center}
-#lsn .lsS{position:relative;z-index:1;align-self:center;margin-bottom:10px;min-width:160px;min-height:48px;border-radius:24px;border:0;background:#c9a24a;color:#2a1d00;font-weight:800;font-size:16px}`;document.head.appendChild(css);
+#lsn .lsS{position:relative;z-index:1;align-self:center;margin-bottom:10px;min-width:160px;min-height:48px;border-radius:24px;border:0;background:#c9a24a;color:#2a1d00;font-weight:800;font-size:16px}
+#lsn .lsB{min-height:0}#lsn .lsS,#lsn .lsT,#lsn .lsN,#lsn .lsBar{flex:none}
+@media (orientation:landscape){#lsn .lsT{padding-top:6px;padding-bottom:4px}#lsn .lsAr{max-height:none;flex:0 1 auto;min-height:0;max-width:900px}#lsn .lsName{margin-bottom:4px}#lsn .lsC{margin-top:4px}#lsn .lsN{padding-top:4px;padding-bottom:6px}#lsn .lsBar{margin-bottom:8px}#lsn .lsS{margin-bottom:2px;min-height:44px}#lsn::after{content:"";position:absolute;inset:0;background:rgba(4,16,22,.45)}}`;document.head.appendChild(css);
 /* C23: «a · b» → each dua on its own line, numbered */
 window.arJoin=function(t,plain){const P=String(t).split(" · ");if(P.length<2)return plain?t:"«"+t+"»";return P.map((p,i)=>`<span class="arP"><span class="arN">${N(i+1)}</span>${plain?p:"«"+p+"»"}</span>`).join("")};
 /* C24: listening screen */
@@ -13479,6 +13505,7 @@ function sync(){const o=document.getElementById("fpOv");if(!o){if(cur){try{TSC.s
  try{const sk=document.getElementById("fpSeek");if(sk&&!still())TSC.set(.25+.75*(+sk.value/1000))}catch(_){}}
 const mo=new MutationObserver(()=>{clearTimeout(window._fpsT);window._fpsT=setTimeout(sync,60)});mo.observe(document.body,{childList:true,subtree:true,characterData:true});
 setInterval(()=>{if(document.getElementById("fpOv"))sync()},4000);
+addEventListener("resize",()=>{clearTimeout(window._fpzT);window._fpzT=setTimeout(()=>{cv=null;cur=null;if(document.getElementById("fpOv"))sync()},200)});
 })();
 
 /* v2.22 — C26: «بۆ کۆچکردووان» — authentic du'as for deceased parents and the dead, deeds whose reward reaches them; optional weekly reminder (Thursday evening) */
